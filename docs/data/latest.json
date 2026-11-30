@@ -1,12 +1,12 @@
 {
-  "timestamp": "2026-11-30T10:58:33.878Z",
+  "timestamp": "2026-11-30T23:57:52.204Z",
   "war_day": 275,
   "probabilities": {
-    "1개월 내 (~3월)": 19.5,
-    "2~3개월 (4~5월)": 39.7,
-    "4~6개월 (6~8월)": 25.1,
-    "7~12개월 (9월~27/2월)": 11.8,
-    "1년 초과": 3.9
+    "1개월 내 (~3월)": 16.9,
+    "2~3개월 (4~5월)": 35.6,
+    "4~6개월 (6~8월)": 27.3,
+    "7~12개월 (9월~27/2월)": 14.8,
+    "1년 초과": 5.4
   },
   "factors": [
     {
@@ -45,20 +45,20 @@
       "decay": 0.4
     },
     {
-      "factor": "이란 미사일 능력 급감 (휴전6:확전4)",
-      "impact": "전쟁 지속 능력 약화로 단기 종전 가능성 증가",
-      "weight": "+0.0%p (1개월내), +0.0%p (2~3개월) (잔존40%)",
-      "direction": "shorten",
-      "detail": "이란의 보복 미사일 타격 능력이 약 90% 감소했습니다.",
+      "factor": "확전 뉴스 우세 (확전6:휴전2)",
+      "impact": "전쟁 장기화 가능성 (확전비율 75%)",
+      "weight": "+0.03%p (4~6개월)",
+      "direction": "lengthen",
+      "detail": "언론에서 휴전보다 확전을 더 많이 보도하고 있습니다.",
       "keywords": [
-        "missile",
-        "ballistic",
-        "launch",
-        "strike capab"
+        "escalat",
+        "intensif",
+        "expand",
+        "widen"
       ],
-      "applied": "2026-03-02",
+      "applied": "실시간",
       "active": true,
-      "decay": 0.4
+      "decay": 1
     },
     {
       "factor": "호르무즈 해협 봉쇄 → 국제 경제 압력",
@@ -181,11 +181,11 @@
       "decay": 1
     },
     {
-      "factor": "지역 확산 뉴스 20.4건 감지",
+      "factor": "지역 확산 뉴스 22건 감지",
       "impact": "주변국 대규모 연루 → 장기화 위험 높음",
       "weight": "+0.02%p (4~6개월), +0.02%p (7~12개월)",
       "direction": "lengthen",
-      "detail": "주변국을 언급하는 기사 20.4건이 감지되었습니다.",
+      "detail": "주변국을 언급하는 기사 22건이 감지되었습니다.",
       "keywords": [
         "saudi",
         "uae",
@@ -234,36 +234,6 @@
       "decay": 0.3
     },
     {
-      "factor": "[중대 이벤트] 외교적 돌파구/강대국 중재",
-      "impact": "주요 외교적 돌파구 또는 강대국 중재. 데이턴(1995): 미국 중재 → 3주만에 합의. UN 안보리 결의는 평균 2~4주 내 휴전 이행.",
-      "weight": "+2.0%p (1개월내), +4.0%p (2~3개월), +1.3%p (4~6개월), -1.3%p (7~12개월), -0.7%p (1년초과)",
-      "direction": "shorten",
-      "detail": "주요 외교적 돌파구 또는 강대국 중재. 데이턴(1995): 미국 중재 → 3주만에 합의. UN 안보리 결의는 평균 2~4주 내 휴전 이행.\n\n신뢰도: 높음 (67%), 관련 기사 2건 감지.\n관련: June 10, 2024 Israel-Hamas war",
-      "keywords": [
-        "peace talk",
-        "agree",
-        "diplomatic",
-        "breakthrough",
-        "summit",
-        "peace",
-        "mediati",
-        "accept",
-        "un",
-        "resolution",
-        "ceasefire",
-        "broker",
-        "peace",
-        "negotiat",
-        "breakthrough",
-        "china",
-        "mediat",
-        "peace framework"
-      ],
-      "applied": "2026-11-30",
-      "active": true,
-      "severity": "high"
-    },
-    {
       "factor": "[중대 이벤트] 수도 직접 공격/포위",
       "impact": "수도 직접 공격. 베오그라드(1999): 78일 폭격 후 항복. 바그다드(2003): 21일만에 함락. 수도 타격은 전쟁 지속 의지를 급격히 약화.",
       "weight": "+2.7%p (1개월내), +4.0%p (2~3개월), -1.3%p (4~6개월), -1.3%p (7~12개월), -0.7%p (1년초과)",
@@ -296,11 +266,37 @@
       "severity": "high"
     },
     {
-      "factor": "금값 사상최고 ($3687.5/oz)",
+      "factor": "[중대 이벤트] 전선 확대/신규 참전국",
+      "impact": "분쟁 확대 또는 신규 참전. 역사적으로 참전국 1개 추가 시 평균 전쟁 기간 30~50% 증가 (Correlates of War 데이터).",
+      "weight": "-1.3%p (1개월내), -2.0%p (2~3개월), +2.7%p (4~6개월), +2.0%p (7~12개월), +1.3%p (1년초과)",
+      "direction": "lengthen",
+      "detail": "분쟁 확대 또는 신규 참전. 역사적으로 참전국 1개 추가 시 평균 전쟁 기간 30~50% 증가 (Correlates of War 데이터).\n\n신뢰도: 높음 (67%), 관련 기사 2건 감지.\n관련: Germany, Italy caution Ukraine on widening war after Libya, Baltic strikes",
+      "keywords": [
+        "new front",
+        "war spread",
+        "conflict expand",
+        "join",
+        "war",
+        "enter",
+        "war",
+        "open",
+        "front",
+        "declare war",
+        "widen",
+        "conflict",
+        "second front",
+        "new theater"
+      ],
+      "applied": "2026-11-30",
+      "active": true,
+      "severity": "moderate"
+    },
+    {
+      "factor": "금값 사상최고 ($3650.9/oz)",
       "impact": "안전자산 수요 폭증 → 글로벌 불안 심화",
       "weight": "+2%p (4-6개월)",
       "direction": "lengthen",
-      "detail": "금 가격이 온스당 $3687.5로 사상 최고 수준입니다. 투자자들이 안전자산으로 대거 이동하고 있으며, 이는 전쟁 장기화에 대한 시장의 우려를 반영합니다.",
+      "detail": "금 가격이 온스당 $3650.9로 사상 최고 수준입니다. 투자자들이 안전자산으로 대거 이동하고 있으며, 이는 전쟁 장기화에 대한 시장의 우려를 반영합니다.",
       "keywords": [
         "gold",
         "safe haven",
@@ -311,11 +307,11 @@
       "active": true
     },
     {
-      "factor": "미국 10년 국채금리 4.94% (고금리 지속)",
+      "factor": "미국 10년 국채금리 4.92% (고금리 지속)",
       "impact": "전쟁 자금 조달 비용 증가",
       "weight": "+1%p (4-6개월)",
       "direction": "mixed",
-      "detail": "미국 10년물 국채금리가 4.94%로 높은 수준을 유지하고 있습니다. 전쟁 자금 조달 비용이 증가하며, 장기전의 경제적 부담이 커지고 있습니다.",
+      "detail": "미국 10년물 국채금리가 4.92%로 높은 수준을 유지하고 있습니다. 전쟁 자금 조달 비용이 증가하며, 장기전의 경제적 부담이 커지고 있습니다.",
       "keywords": [
         "treasury",
         "yield",
@@ -328,22 +324,22 @@
     }
   ],
   "news_signals": {
-    "ceasefire_mentions": 6,
-    "escalation_mentions": 4,
+    "ceasefire_mentions": 2,
+    "escalation_mentions": 6,
     "negotiation_mentions": 6,
-    "casualty_mentions": 32.2,
-    "peace_mentions": 4.2,
-    "regional_spread": 20.4,
+    "casualty_mentions": 32,
+    "peace_mentions": 6,
+    "regional_spread": 22,
     "total_articles": 50,
     "new_articles": 50,
-    "unique_events": 47,
-    "duplicates_removed": 3
+    "unique_events": 49,
+    "duplicates_removed": 1
   },
   "latest_news": [
     {
-      "title": "With Gaza Cease-Fire Stalled, Trump Convenes Board of Peace",
+      "title": "Held Back on Gaza Deal, Trump Convenes Board of Peace",
       "link": "https://www.nytimes.com/2026/11/30/world/middleeast/gaza-board-of-peace-trump.html",
-      "pubDate": "Mon, 30 Nov 2026 10:39:45 +0000",
+      "pubDate": "Mon, 30 Nov 2026 23:28:16 +0000",
       "source": "nytimes",
       "snippet": "President Trump’s aides have voiced increasing frustration over delays in his peace plan for Gaza, and have pressed Prime Minister Benjamin Netanyahu of Israel to move ahead with the truce.",
       "isNew": true,
@@ -353,23 +349,11 @@
       "_isDuplicate": false
     },
     {
-      "title": "Is Israel trying to spoil any post-UNIFIL peacekeeping force in Lebanon?",
-      "link": "https://www.aljazeera.com/features/2026/11/30/is-israel-trying-to-spoil-any-post-unifil-peacekeeping-force-in-lebanon?traffic_source=rss",
-      "pubDate": "Mon, 30 Nov 2026 10:15:12 +0000",
+      "title": "US warns of ‘significant deterioration in China’s investment climate’",
+      "link": "https://www.aljazeera.com/economy/2026/11/30/us-warns-of-significant-deterioration-in-chinas-investment-climate?traffic_source=rss",
+      "pubDate": "Mon, 30 Nov 2026 22:10:16 +0000",
       "source": "aljazeera",
-      "snippet": "Israel, with US support, pushes to end UNIFIL&#039;s mandate, but officials worry about vacuum in southern Lebanon.",
-      "isNew": true,
-      "_sourceCount": 2,
-      "_isDuplicated": true,
-      "_clusterSize": 2,
-      "_isDuplicate": false
-    },
-    {
-      "title": "Ex-Philippine leader Duterte pleads not guilty at ICC trial",
-      "link": "https://www.aljazeera.com/news/2026/11/30/ex-philippine-leader-duterte-pleads-not-guilty-at-icc-trial?traffic_source=rss",
-      "pubDate": "Mon, 30 Nov 2026 09:54:06 +0000",
-      "source": "aljazeera",
-      "snippet": "The former president is accused of orchestrating years-long &#039;war on drugs&#039; that rights groups say killed 30,000 people.",
+      "snippet": "US government advisory warns of growing risks for businesses operating in China, citing recent decrees issued by Beijing",
       "isNew": true,
       "_sourceCount": 1,
       "_isDuplicated": false,
@@ -377,11 +361,11 @@
       "_isDuplicate": false
     },
     {
-      "title": "Record-breaking dos Santos, Russell named World Athletes of the Year",
-      "link": "https://www.aljazeera.com/sports/2026/11/30/record-breaking-dos-santos-russell-named-world-athletes-of-the-year?traffic_source=rss",
-      "pubDate": "Mon, 30 Nov 2026 09:20:14 +0000",
+      "title": "US judge rules pro-Palestinian scholar Badar Khan Suri can be deported",
+      "link": "https://www.aljazeera.com/news/2026/11/30/us-judge-rules-pro-palestinian-scholar-badar-khan-suri-can-be-deported?traffic_source=rss",
+      "pubDate": "Mon, 30 Nov 2026 20:51:35 +0000",
       "source": "aljazeera",
-      "snippet": "American Cooper Lutkenhaus and China’s Yan Ziyi received the men&#039;s and women&#039;s Rising Star awards. ",
+      "snippet": "Georgetown academic is subject of several legal challenges, as the Trump administration seeks to deport him.",
       "isNew": true,
       "_sourceCount": 1,
       "_isDuplicated": false,
@@ -389,81 +373,47 @@
       "_isDuplicate": false
     },
     {
-      "title": "Trump hails Sanchez’s defeat as world reacts to Spain’s shift to the right",
-      "link": "https://www.aljazeera.com/news/2026/11/30/trump-hails-sanchezs-defeat-as-world-reacts-to-spains-shift-to-the-right?traffic_source=rss",
-      "pubDate": "Mon, 30 Nov 2026 09:05:50 +0000",
-      "source": "aljazeera",
-      "snippet": "Spain&#039;s election results are being watched as PM Sanchez was the last remaining left-wing leader of a major EU country.",
-      "isNew": true,
-      "_sourceCount": 1,
-      "_isDuplicated": false,
-      "_clusterSize": 1,
-      "_isDuplicate": false
-    },
-    {
-      "title": "Can Shehbaz Sharif’s Moscow visit help Pakistan balance its competing ties?",
-      "link": "https://www.aljazeera.com/news-analysis/2026/11/30/can-shehbaz-sharifs-moscow-visit-help-pakistan-balance-its-competing-ties?traffic_source=rss",
-      "pubDate": "Mon, 30 Nov 2026 08:44:22 +0000",
-      "source": "aljazeera",
-      "snippet": "Sharif’s talks with Putin aim to turn warmer political ties into trade, amid US sanctions and Afghan tensions.",
-      "isNew": true,
-      "_sourceCount": 1,
-      "_isDuplicated": false,
-      "_clusterSize": 1,
-      "_isDuplicate": false
-    },
-    {
-      "title": "Iran’s ‘two-day proposal’ to open Strait of Hormuz on table, Araghchi says",
-      "link": "https://www.aljazeera.com/news/2026/11/30/irans-two-day-proposal-to-open-strait-of-hormuz-on-table-araghchi-says?traffic_source=rss",
-      "pubDate": "Mon, 30 Nov 2026 03:57:40 +0000",
-      "source": "aljazeera",
-      "snippet": "Iran&#039;s navy also says three oil tankers hit mines in the Strait of Hormuz, blaming &#039;misleading assurances&#039; from the US.",
-      "isNew": true,
-      "_sourceCount": 1,
-      "_isDuplicated": false,
-      "_clusterSize": 1,
-      "_isDuplicate": false
-    },
-    {
-      "title": "Israel to seek death penalty for Palestinian in first case under new law",
-      "link": "https://www.aljazeera.com/news/2026/11/30/israel-to-seek-death-penalty-for-palestinian-in-first-case-under-new-law?traffic_source=rss",
-      "pubDate": "Mon, 30 Nov 2026 02:04:11 +0000",
-      "source": "aljazeera",
-      "snippet": "Israel military intends to indict Qadri Samara, accused of killing a settler in occupied West Bank, under amended law.",
-      "isNew": true,
-      "_sourceCount": 1,
-      "_isDuplicated": false,
-      "_clusterSize": 1,
-      "_isDuplicate": false
-    },
-    {
-      "title": "Defending Aden, Yemen’s Holdout Against the Houthis",
-      "link": "https://www.nytimes.com/video/world/middleeast/100000011300541/defending-aden-yemens-holdout-against-the-houthis.html",
-      "pubDate": "Sun, 29 Nov 2026 20:46:10 +0000",
+      "title": "Amid Israel-Hezbollah Conflict, How Life Goes On in Lebanon",
+      "link": "https://www.nytimes.com/2026/11/30/world/middleeast/beyond-resilience-beirut-lebanon.html",
+      "pubDate": "Mon, 30 Nov 2026 20:32:26 +0000",
       "source": "nytimes",
-      "snippet": "The war in Iran has reignited Yemen’s decade-old civil war. Saudi-backed troops are scrambling to defend against advancing Houthi fighters as the wounded are taken to the port city of Aden, the govern",
+      "snippet": "The country’s people are known for enduring through hardship and turmoil, but many are exhausted by the suffering and dread of daily life after another year of conflict.",
       "isNew": true,
-      "_sourceCount": 2,
-      "_isDuplicated": true,
-      "_clusterSize": 2,
+      "_sourceCount": 1,
+      "_isDuplicated": false,
+      "_clusterSize": 1,
       "_isDuplicate": false
     },
     {
-      "title": "No Sign of Unity Deal in Israel as Netanyahu-Eisenkot Talks End",
-      "link": "https://www.nytimes.com/2026/11/29/world/middleeast/unity-government-talks-netanyahu-eisenkot.html",
-      "pubDate": "Sun, 29 Nov 2026 18:03:32 +0000",
-      "source": "nytimes",
-      "snippet": "Prime Minister Benjamin Netanyahu had said he would be open to sharing power with Gadi Eisenkot, his main rival. But no further talks between them have been announced.",
+      "title": "Germany, Italy caution Ukraine on widening war after Libya, Baltic strikes",
+      "link": "https://www.aljazeera.com/news/2026/11/30/germany-italy-caution-ukraine-on-widening-war-after-libya-baltic-strikes?traffic_source=rss",
+      "pubDate": "Mon, 30 Nov 2026 19:50:30 +0000",
+      "source": "aljazeera",
+      "snippet": "European states reiterate support for Kyiv but say they fear broader escalation of conflict with Russia.",
       "isNew": true,
-      "_isDuplicate": true,
-      "_sourceCount": 1
+      "_sourceCount": 1,
+      "_isDuplicated": false,
+      "_clusterSize": 1,
+      "_isDuplicate": false
     },
     {
-      "title": "Israeli leadership rivals discuss differences but no more talks planned, reports say",
-      "link": "https://www.bbc.co.uk/news/articles/c862pnqlx73wo?at_medium=RSS&at_campaign=rss",
-      "pubDate": "Sun, 29 Nov 2026 14:47:03 GMT",
+      "title": "Los Angeles residents receive evacuation warnings ahead of US winter storm",
+      "link": "https://www.aljazeera.com/news/2026/11/30/los-angeles-residents-receive-evacuation-warnings-ahead-of-us-winter-storm?traffic_source=rss",
+      "pubDate": "Mon, 30 Nov 2026 19:27:23 +0000",
+      "source": "aljazeera",
+      "snippet": "Authorities warn residents to take precautions as heavy rain brings potentially dangerous flash flooding to region.",
+      "isNew": true,
+      "_sourceCount": 1,
+      "_isDuplicated": false,
+      "_clusterSize": 1,
+      "_isDuplicate": false
+    },
+    {
+      "title": "New Israeli government is opportunity for reset, Unrwa chief tells BBC",
+      "link": "https://www.bbc.co.uk/news/articles/cm2l5pxvw0xlo?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Mon, 30 Nov 2026 18:41:40 GMT",
       "source": "bbc",
-      "snippet": "Caretaker PM Benjamin Netanyahu and opposition leader Gadi Eisenkot had sought to bridge the \"substantial differences\" between them.",
+      "snippet": "Christian Saunders also says that a pilot project to allow a so-called International Stabilisation Force into Gaza could work if done properly.",
       "isNew": true,
       "_sourceCount": 1,
       "_isDuplicated": false,
@@ -471,23 +421,11 @@
       "_isDuplicate": false
     },
     {
-      "title": "Netanyahu, Under Pressure, Offers Rival Lead in Unity Government",
-      "link": "https://www.nytimes.com/2026/11/28/world/middleeast/israel-netanyahu-eisenkot-unity-government.html",
-      "pubDate": "Sun, 29 Nov 2026 13:33:07 +0000",
-      "source": "nytimes",
-      "snippet": "Prime Minister Benjamin Netanyahu of Israel said he would give Gadi Eisenkot, the man trying to oust him, a first turn as prime minister if they formed a government together.",
-      "isNew": true,
-      "_sourceCount": 1,
-      "_isDuplicated": true,
-      "_clusterSize": 2,
-      "_isDuplicate": false
-    },
-    {
-      "title": "Pakistan Sends Troops to Saudi Arabia for Defense Amid War With Houthis",
-      "link": "https://www.nytimes.com/2026/11/29/world/middleeast/pakistan-defending-saudi-arabia-houthis.html",
-      "pubDate": "Sun, 29 Nov 2026 12:02:04 +0000",
-      "source": "nytimes",
-      "snippet": "The kingdom has sought support from several allies in its intensifying renewed fight with the Yemeni militia, which Iran backs.",
+      "title": "Bolivia deploys army nationwide amid strike over diesel price hike",
+      "link": "https://www.aljazeera.com/news/2026/11/30/bolivia-deploys-army-nationwide-amid-strike-over-diesel-price-hike?traffic_source=rss",
+      "pubDate": "Mon, 30 Nov 2026 18:30:37 +0000",
+      "source": "aljazeera",
+      "snippet": "Bolivia&#039;s ⁠transport unions announce that the strike will be indefinite and ⁠nationwide.",
       "isNew": true,
       "_sourceCount": 1,
       "_isDuplicated": false,
@@ -495,11 +433,11 @@
       "_isDuplicate": false
     },
     {
-      "title": "Israeli Strike Kills 2 Workers at Gaza Clinic, Doctors Without Borders Says",
-      "link": "https://www.nytimes.com/2026/11/28/world/middleeast/israeli-strike-kills-two-workers-at-gaza-clinic.html",
-      "pubDate": "Sat, 28 Nov 2026 17:58:43 +0000",
-      "source": "nytimes",
-      "snippet": "The aid group condemned the attack on a medical facility, which Israel said was a targeted strike that killed security guards it called Hamas operatives.",
+      "title": "Can Eisenkot break Israel’s political deadlock?",
+      "link": "https://www.aljazeera.com/video/inside-story/2026/11/30/can-eisenkot-break-israels-political-deadlock?traffic_source=rss",
+      "pubDate": "Mon, 30 Nov 2026 18:30:09 +0000",
+      "source": "aljazeera",
+      "snippet": "The prime minister-designate faces a December 6 deadline to form a coalition.",
       "isNew": true,
       "_sourceCount": 1,
       "_isDuplicated": false,
@@ -507,11 +445,71 @@
       "_isDuplicate": false
     },
     {
-      "title": "Inside Saudi Arabia, Houthi attacks test kingdom's image of security",
-      "link": "https://www.bbc.co.uk/news/articles/c6ly7jgv7jzdo?at_medium=RSS&at_campaign=rss",
-      "pubDate": "Fri, 27 Nov 2026 06:04:51 GMT",
-      "source": "bbc",
-      "snippet": "Despite the strikes, markets and restaurants in Riyadh remain busy as residents express trust in the government to protect them.",
+      "title": "French court finds MEP Rima Hassan guilty of glorifying ‘terrorism’",
+      "link": "https://www.aljazeera.com/news/2026/11/30/french-court-finds-mep-rima-hassan-guilty-of-glorifying-terrorism?traffic_source=rss",
+      "pubDate": "Mon, 30 Nov 2026 18:19:46 +0000",
+      "source": "aljazeera",
+      "snippet": "Paris court hands down six-month suspended prison sentence over social media post on 1972 airport attack in Israel.",
+      "isNew": true,
+      "_sourceCount": 1,
+      "_isDuplicated": false,
+      "_clusterSize": 1,
+      "_isDuplicate": false
+    },
+    {
+      "title": "Board of Peace officials due to brief Trump on Gaza stabilization force",
+      "link": "https://www.aljazeera.com/news/2026/11/30/kosovo-albania-and-morocco-sign-onto-board-of-peace-gaza-force?traffic_source=rss",
+      "pubDate": "Mon, 30 Nov 2026 18:13:33 +0000",
+      "source": "aljazeera",
+      "snippet": "Board of Peace envoy Mladenov says Israel has approved an initial deployment of the International Stabilization Force. ",
+      "isNew": true,
+      "_sourceCount": 1,
+      "_isDuplicated": false,
+      "_clusterSize": 1,
+      "_isDuplicate": false
+    },
+    {
+      "title": "War-scarred Sudan grapples with silent crisis of suicide and trauma",
+      "link": "https://www.aljazeera.com/features/2026/11/30/war-scarred-sudan-grapples-with-silent-crisis-of-suicide-and-trauma?traffic_source=rss",
+      "pubDate": "Mon, 30 Nov 2026 17:50:11 +0000",
+      "source": "aljazeera",
+      "snippet": "As war drags on, conflict-related psychological trauma fuels despair and suicidal thoughts among survivors.",
+      "isNew": true,
+      "_sourceCount": 1,
+      "_isDuplicated": false,
+      "_clusterSize": 1,
+      "_isDuplicate": false
+    },
+    {
+      "title": "Israeli opposition leader Bennett ‘visited UAE’ amid government talks",
+      "link": "https://www.aljazeera.com/news/2026/11/30/israeli-opposition-leader-bennett-visited-uae-amid-government-talks-report?traffic_source=rss",
+      "pubDate": "Mon, 30 Nov 2026 17:44:09 +0000",
+      "source": "aljazeera",
+      "snippet": "Together leader Naftali Bennet left Abu Dhabi with understanding UAE could back a unity gov&#039;t with Israeli PM Netanyahu.",
+      "isNew": true,
+      "_sourceCount": 1,
+      "_isDuplicated": false,
+      "_clusterSize": 1,
+      "_isDuplicate": false
+    },
+    {
+      "title": "What is Ireland’s ‘triple lock’ on military neutrality?",
+      "link": "https://www.aljazeera.com/news/2026/11/30/what-is-irelands-triple-lock-on-military-neutrality?traffic_source=rss",
+      "pubDate": "Mon, 30 Nov 2026 17:19:22 +0000",
+      "source": "aljazeera",
+      "snippet": "Ireland’s government says reforms will support peacekeeping, but critics fear they could undermine military neutrality.",
+      "isNew": true,
+      "_sourceCount": 1,
+      "_isDuplicated": false,
+      "_clusterSize": 1,
+      "_isDuplicate": false
+    },
+    {
+      "title": "Did Netanyahu avoid clearing the International Stabilization Force?",
+      "link": "https://www.aljazeera.com/video/newsfeed/2026/11/30/did-netanyahu-avoid-clearing-international-stabilization-force?traffic_source=rss",
+      "pubDate": "Mon, 30 Nov 2026 17:14:24 +0000",
+      "source": "aljazeera",
+      "snippet": "Al Jazeera spoke to Israeli analyst Yariv Oppenheimer who questioned the timing of Israel&#039;s approval of the ISF.",
       "isNew": true,
       "_sourceCount": 1,
       "_isDuplicated": false,
@@ -529,25 +527,47 @@
         "new_count": 19,
         "articles": [
           {
-            "title": "Iran’s ‘two-day proposal’ to open Strait of Hormuz on table, Araghchi says",
-            "link": "https://www.aljazeera.com/news/2026/11/30/irans-two-day-proposal-to-open-strait-of-hormuz-on-table-araghchi-says?traffic_source=rss",
+            "title": "Germany, Italy caution Ukraine on widening war after Libya, Baltic strikes",
+            "link": "https://www.aljazeera.com/news/2026/11/30/germany-italy-caution-ukraine-on-widening-war-after-libya-baltic-strikes?traffic_source=rss",
             "source": "aljazeera",
             "sources": [
               "aljazeera"
             ],
-            "pubDate": "Mon, 30 Nov 2026 03:57:40 +0000",
-            "snippet": "Iran&#039;s navy also says three oil tankers hit mines in the Strait of Hormuz, blaming &#039;misleading assurances&#039; from the US.",
+            "pubDate": "Mon, 30 Nov 2026 19:50:30 +0000",
+            "snippet": "European states reiterate support for Kyiv but say they fear broader escalation of conflict with Russia.",
             "isNew": true
           },
           {
-            "title": "Israel to seek death penalty for Palestinian in first case under new law",
-            "link": "https://www.aljazeera.com/news/2026/11/30/israel-to-seek-death-penalty-for-palestinian-in-first-case-under-new-law?traffic_source=rss",
+            "title": "Bolivia deploys army nationwide amid strike over diesel price hike",
+            "link": "https://www.aljazeera.com/news/2026/11/30/bolivia-deploys-army-nationwide-amid-strike-over-diesel-price-hike?traffic_source=rss",
             "source": "aljazeera",
             "sources": [
               "aljazeera"
             ],
-            "pubDate": "Mon, 30 Nov 2026 02:04:11 +0000",
-            "snippet": "Israel military intends to indict Qadri Samara, accused of killing a settler in occupied West Bank, under amended law.",
+            "pubDate": "Mon, 30 Nov 2026 18:30:37 +0000",
+            "snippet": "Bolivia&#039;s ⁠transport unions announce that the strike will be indefinite and ⁠nationwide.",
+            "isNew": true
+          },
+          {
+            "title": "French court finds MEP Rima Hassan guilty of glorifying ‘terrorism’",
+            "link": "https://www.aljazeera.com/news/2026/11/30/french-court-finds-mep-rima-hassan-guilty-of-glorifying-terrorism?traffic_source=rss",
+            "source": "aljazeera",
+            "sources": [
+              "aljazeera"
+            ],
+            "pubDate": "Mon, 30 Nov 2026 18:19:46 +0000",
+            "snippet": "Paris court hands down six-month suspended prison sentence over social media post on 1972 airport attack in Israel.",
+            "isNew": true
+          },
+          {
+            "title": "What is Ireland’s ‘triple lock’ on military neutrality?",
+            "link": "https://www.aljazeera.com/news/2026/11/30/what-is-irelands-triple-lock-on-military-neutrality?traffic_source=rss",
+            "source": "aljazeera",
+            "sources": [
+              "aljazeera"
+            ],
+            "pubDate": "Mon, 30 Nov 2026 17:19:22 +0000",
+            "snippet": "Ireland’s government says reforms will support peacekeeping, but critics fear they could undermine military neutrality.",
             "isNew": true
           },
           {
@@ -555,8 +575,7 @@
             "link": "https://www.nytimes.com/video/world/middleeast/100000011300541/defending-aden-yemens-holdout-against-the-houthis.html",
             "source": "nytimes",
             "sources": [
-              "nytimes",
-              "cnn"
+              "nytimes"
             ],
             "pubDate": "Sun, 29 Nov 2026 20:46:10 +0000",
             "snippet": "The war in Iran has reignited Yemen’s decade-old civil war. Saudi-backed troops are scrambling to defend against advancing Houthi fighters as the wounded are taken to the port city of Aden, the govern",
@@ -616,125 +635,6 @@
             "pubDate": "Thu, 26 Nov 2026 10:14:08 GMT",
             "snippet": "The killings are the latest from a series of near daily attacks by Israel against what it says are Hamas targets.",
             "isNew": true
-          },
-          {
-            "title": "Libyan Forces Threaten Retaliation Over Ukraine’s Attack on Russian Ships",
-            "link": "https://www.nytimes.com/2026/11/25/world/middleeast/libya-ukraine-russia-haftar.html",
-            "source": "nytimes",
-            "sources": [
-              "nytimes"
-            ],
-            "pubDate": "Wed, 25 Nov 2026 19:02:51 +0000",
-            "snippet": "The Ukrainian drone strike off Libya’s coast killed two Libyan naval officers, according to the forces controlling the country’s east.",
-            "isNew": true
-          },
-          {
-            "title": "Israeli strike kills senior Hamas security official and family in Gaza City",
-            "link": "https://www.bbc.co.uk/news/articles/cmd718zydz9qo?at_medium=RSS&at_campaign=rss",
-            "source": "bbc",
-            "sources": [
-              "bbc"
-            ],
-            "pubDate": "Wed, 25 Nov 2026 14:06:13 GMT",
-            "snippet": "Mohammed Abu al-Ouf, head of Hamas's internal security service in northern Gaza, was killed with his wife and two teenage daughters, doctors say.",
-            "isNew": true
-          }
-        ]
-      },
-      {
-        "category_id": "politics",
-        "category_name": "국내 정치",
-        "category_icon": "🏛️",
-        "count": 8,
-        "new_count": 8,
-        "articles": [
-          {
-            "title": "With Gaza Cease-Fire Stalled, Trump Convenes Board of Peace",
-            "link": "https://www.nytimes.com/2026/11/30/world/middleeast/gaza-board-of-peace-trump.html",
-            "source": "nytimes",
-            "sources": [
-              "nytimes"
-            ],
-            "pubDate": "Mon, 30 Nov 2026 10:39:45 +0000",
-            "snippet": "President Trump’s aides have voiced increasing frustration over delays in his peace plan for Gaza, and have pressed Prime Minister Benjamin Netanyahu of Israel to move ahead with the truce.",
-            "isNew": true
-          },
-          {
-            "title": "Trump hails Sanchez’s defeat as world reacts to Spain’s shift to the right",
-            "link": "https://www.aljazeera.com/news/2026/11/30/trump-hails-sanchezs-defeat-as-world-reacts-to-spains-shift-to-the-right?traffic_source=rss",
-            "source": "aljazeera",
-            "sources": [
-              "aljazeera"
-            ],
-            "pubDate": "Mon, 30 Nov 2026 09:05:50 +0000",
-            "snippet": "Spain&#039;s election results are being watched as PM Sanchez was the last remaining left-wing leader of a major EU country.",
-            "isNew": true
-          },
-          {
-            "title": "Desperate appeals from women on death row in Iran after protests",
-            "link": "https://www.bbc.co.uk/news/articles/cm8x0ve4yd7wo?at_medium=RSS&at_campaign=rss",
-            "source": "bbc",
-            "sources": [
-              "bbc"
-            ],
-            "pubDate": "Thu, 26 Nov 2026 06:01:58 GMT",
-            "snippet": "Female protesters and dissidents are being sentenced to death in numbers not seen for decades, a rights group says.",
-            "isNew": true
-          },
-          {
-            "title": "Protesters call on Israel to free Palestinian student held without charge",
-            "link": "https://www.bbc.co.uk/news/articles/cw62p8z9edjlo?at_medium=RSS&at_campaign=rss",
-            "source": "bbc",
-            "sources": [
-              "bbc"
-            ],
-            "pubDate": "Wed, 25 Nov 2026 10:03:42 GMT",
-            "snippet": "Mahdi Tunsi, 26, was taken from his university dormitory earlier this month and has since been held without charge.",
-            "isNew": true
-          },
-          {
-            "title": "Could Democrats in Congress end the war in Iran?",
-            "link": "https://www.bbc.co.uk/news/videos/cqg7xkv1rze1o?at_medium=RSS&at_campaign=rss",
-            "source": "bbc",
-            "sources": [
-              "bbc"
-            ],
-            "pubDate": "Wed, 04 Nov 2026 22:14:41 GMT",
-            "snippet": "The BBC's Asma Khalid looks at how the two chambers of the US Congress could put an end to the months-long conflict, which began in February.",
-            "isNew": true
-          },
-          {
-            "title": "How could Israel break election deadlock? Here are four scenarios",
-            "link": "https://www.bbc.co.uk/news/articles/cm62y46d97wwo?at_medium=RSS&at_campaign=rss",
-            "source": "bbc",
-            "sources": [
-              "bbc"
-            ],
-            "pubDate": "Thu, 29 Oct 2026 09:06:48 GMT",
-            "snippet": "With more than 90% of votes counted, all signs point to an impasse. The most likely outcome may be new elections. ",
-            "isNew": true
-          },
-          {
-            "title": "How Arab parties could hold critical balance of power in Israeli election",
-            "link": "https://www.bbc.co.uk/news/articles/cx8dzrp768j8o?at_medium=RSS&at_campaign=rss",
-            "source": "bbc",
-            "sources": [
-              "bbc"
-            ],
-            "pubDate": "Thu, 22 Oct 2026 05:30:22 GMT",
-            "snippet": "Disaffection has often driven down turnout among Arab Israelis, but there is a strong push to get rid of the right-wing governing coalition.",
-            "isNew": true
-          },
-          {
-            "title": "June 17, 2024 - Israel-Gaza news",
-            "link": "https://www.cnn.com/middleeast/live-news/israel-hamas-war-gaza-news-06-17-24/index.html",
-            "source": "cnn",
-            "sources": [
-              "cnn"
-            ],
-            "pubDate": "",
-            "snippet": "Israeli Prime Minister Benjamin Netanyahu has disbanded the country's war cabinet, an Israeli official says, just over a week after opposition leader Benny Gantz withdrew from the body.",
-            "isNew": true
           }
         ]
       },
@@ -742,9 +642,31 @@
         "category_id": "humanitarian",
         "category_name": "인도주의/피해",
         "category_icon": "🏥",
-        "count": 6,
-        "new_count": 6,
+        "count": 8,
+        "new_count": 8,
         "articles": [
+          {
+            "title": "Los Angeles residents receive evacuation warnings ahead of US winter storm",
+            "link": "https://www.aljazeera.com/news/2026/11/30/los-angeles-residents-receive-evacuation-warnings-ahead-of-us-winter-storm?traffic_source=rss",
+            "source": "aljazeera",
+            "sources": [
+              "aljazeera"
+            ],
+            "pubDate": "Mon, 30 Nov 2026 19:27:23 +0000",
+            "snippet": "Authorities warn residents to take precautions as heavy rain brings potentially dangerous flash flooding to region.",
+            "isNew": true
+          },
+          {
+            "title": "War-scarred Sudan grapples with silent crisis of suicide and trauma",
+            "link": "https://www.aljazeera.com/features/2026/11/30/war-scarred-sudan-grapples-with-silent-crisis-of-suicide-and-trauma?traffic_source=rss",
+            "source": "aljazeera",
+            "sources": [
+              "aljazeera"
+            ],
+            "pubDate": "Mon, 30 Nov 2026 17:50:11 +0000",
+            "snippet": "As war drags on, conflict-related psychological trauma fuels despair and suicidal thoughts among survivors.",
+            "isNew": true
+          },
           {
             "title": "Netanyahu, Under Pressure, Offers Rival Lead in Unity Government",
             "link": "https://www.nytimes.com/2026/11/28/world/middleeast/israel-netanyahu-eisenkot-unity-government.html",
@@ -814,108 +736,98 @@
         ]
       },
       {
-        "category_id": "diplomacy",
-        "category_name": "외교/협상",
-        "category_icon": "🤝",
-        "count": 4,
-        "new_count": 4,
+        "category_id": "politics",
+        "category_name": "국내 정치",
+        "category_icon": "🏛️",
+        "count": 8,
+        "new_count": 8,
         "articles": [
           {
-            "title": "Is Israel trying to spoil any post-UNIFIL peacekeeping force in Lebanon?",
-            "link": "https://www.aljazeera.com/features/2026/11/30/is-israel-trying-to-spoil-any-post-unifil-peacekeeping-force-in-lebanon?traffic_source=rss",
-            "source": "aljazeera",
-            "sources": [
-              "aljazeera",
-              "cnn"
-            ],
-            "pubDate": "Mon, 30 Nov 2026 10:15:12 +0000",
-            "snippet": "Israel, with US support, pushes to end UNIFIL&#039;s mandate, but officials worry about vacuum in southern Lebanon.",
-            "isNew": true
-          },
-          {
-            "title": "Israeli leadership rivals discuss differences but no more talks planned, reports say",
-            "link": "https://www.bbc.co.uk/news/articles/c862pnqlx73wo?at_medium=RSS&at_campaign=rss",
-            "source": "bbc",
-            "sources": [
-              "bbc"
-            ],
-            "pubDate": "Sun, 29 Nov 2026 14:47:03 GMT",
-            "snippet": "Caretaker PM Benjamin Netanyahu and opposition leader Gadi Eisenkot had sought to bridge the \"substantial differences\" between them.",
-            "isNew": true
-          },
-          {
-            "title": "June 13, 2024 Israel-Hamas war",
-            "link": "https://www.cnn.com/middleeast/live-news/israel-hamas-war-gaza-news-06-13-24/index.html",
-            "source": "cnn",
-            "sources": [
-              "cnn"
-            ],
-            "pubDate": "",
-            "snippet": "The US-backed Gaza ceasefire proposal doesn't meet Hamas' demands for an end to the war, a senior official has told CNN. Osama Hamdan also said that \"no one has an idea\" how many of the hostages held ",
-            "isNew": true
-          },
-          {
-            "title": "June 10, 2024 Israel-Hamas war",
-            "link": "https://www.cnn.com/middleeast/live-news/israel-hamas-war-gaza-news-06-10-24/index.html",
-            "source": "cnn",
-            "sources": [
-              "cnn"
-            ],
-            "pubDate": "",
-            "snippet": "The UN Security Council adopted a resolution proposed by the United States for a permanent ceasefire and release of the hostages in Gaza.",
-            "isNew": true
-          }
-        ]
-      },
-      {
-        "category_id": "economy",
-        "category_name": "경제 영향",
-        "category_icon": "📊",
-        "count": 4,
-        "new_count": 4,
-        "articles": [
-          {
-            "title": "Ex-Philippine leader Duterte pleads not guilty at ICC trial",
-            "link": "https://www.aljazeera.com/news/2026/11/30/ex-philippine-leader-duterte-pleads-not-guilty-at-icc-trial?traffic_source=rss",
-            "source": "aljazeera",
-            "sources": [
-              "aljazeera"
-            ],
-            "pubDate": "Mon, 30 Nov 2026 09:54:06 +0000",
-            "snippet": "The former president is accused of orchestrating years-long &#039;war on drugs&#039; that rights groups say killed 30,000 people.",
-            "isNew": true
-          },
-          {
-            "title": "Can Shehbaz Sharif’s Moscow visit help Pakistan balance its competing ties?",
-            "link": "https://www.aljazeera.com/news-analysis/2026/11/30/can-shehbaz-sharifs-moscow-visit-help-pakistan-balance-its-competing-ties?traffic_source=rss",
-            "source": "aljazeera",
-            "sources": [
-              "aljazeera"
-            ],
-            "pubDate": "Mon, 30 Nov 2026 08:44:22 +0000",
-            "snippet": "Sharif’s talks with Putin aim to turn warmer political ties into trade, amid US sanctions and Afghan tensions.",
-            "isNew": true
-          },
-          {
-            "title": "Judges in Israel Suggest Dropping Key Corruption Case Against Netanyahu",
-            "link": "https://www.nytimes.com/2026/11/25/world/middleeast/judges-israel-corruption-case-netanyahu.html",
+            "title": "Held Back on Gaza Deal, Trump Convenes Board of Peace",
+            "link": "https://www.nytimes.com/2026/11/30/world/middleeast/gaza-board-of-peace-trump.html",
             "source": "nytimes",
             "sources": [
               "nytimes"
             ],
-            "pubDate": "Thu, 26 Nov 2026 21:23:06 +0000",
-            "snippet": "Prime Minister Benjamin Netanyahu is accused of bribery, fraud and breach of trust in a long-running trial that has divided the country. He denies all wrongdoing.",
+            "pubDate": "Mon, 30 Nov 2026 23:28:16 +0000",
+            "snippet": "President Trump’s aides have voiced increasing frustration over delays in his peace plan for Gaza, and have pressed Prime Minister Benjamin Netanyahu of Israel to move ahead with the truce.",
             "isNew": true
           },
           {
-            "title": "Israeli judges recommend dropping most serious charges against Netanyahu",
-            "link": "https://www.bbc.co.uk/news/articles/cxj05mv723r2o?at_medium=RSS&at_campaign=rss",
+            "title": "US judge rules pro-Palestinian scholar Badar Khan Suri can be deported",
+            "link": "https://www.aljazeera.com/news/2026/11/30/us-judge-rules-pro-palestinian-scholar-badar-khan-suri-can-be-deported?traffic_source=rss",
+            "source": "aljazeera",
+            "sources": [
+              "aljazeera"
+            ],
+            "pubDate": "Mon, 30 Nov 2026 20:51:35 +0000",
+            "snippet": "Georgetown academic is subject of several legal challenges, as the Trump administration seeks to deport him.",
+            "isNew": true
+          },
+          {
+            "title": "Can Eisenkot break Israel’s political deadlock?",
+            "link": "https://www.aljazeera.com/video/inside-story/2026/11/30/can-eisenkot-break-israels-political-deadlock?traffic_source=rss",
+            "source": "aljazeera",
+            "sources": [
+              "aljazeera"
+            ],
+            "pubDate": "Mon, 30 Nov 2026 18:30:09 +0000",
+            "snippet": "The prime minister-designate faces a December 6 deadline to form a coalition.",
+            "isNew": true
+          },
+          {
+            "title": "Desperate appeals from women on death row in Iran after protests",
+            "link": "https://www.bbc.co.uk/news/articles/cm8x0ve4yd7wo?at_medium=RSS&at_campaign=rss",
             "source": "bbc",
             "sources": [
               "bbc"
             ],
-            "pubDate": "Wed, 25 Nov 2026 19:47:39 GMT",
-            "snippet": "The Israeli PM says his trial should end after judges said there was little chance of conviction in one of three cases.",
+            "pubDate": "Thu, 26 Nov 2026 06:01:58 GMT",
+            "snippet": "Female protesters and dissidents are being sentenced to death in numbers not seen for decades, a rights group says.",
+            "isNew": true
+          },
+          {
+            "title": "Protesters call on Israel to free Palestinian student held without charge",
+            "link": "https://www.bbc.co.uk/news/articles/cw62p8z9edjlo?at_medium=RSS&at_campaign=rss",
+            "source": "bbc",
+            "sources": [
+              "bbc"
+            ],
+            "pubDate": "Wed, 25 Nov 2026 10:03:42 GMT",
+            "snippet": "Mahdi Tunsi, 26, was taken from his university dormitory earlier this month and has since been held without charge.",
+            "isNew": true
+          },
+          {
+            "title": "Could Democrats in Congress end the war in Iran?",
+            "link": "https://www.bbc.co.uk/news/videos/cqg7xkv1rze1o?at_medium=RSS&at_campaign=rss",
+            "source": "bbc",
+            "sources": [
+              "bbc"
+            ],
+            "pubDate": "Wed, 04 Nov 2026 22:14:41 GMT",
+            "snippet": "The BBC's Asma Khalid looks at how the two chambers of the US Congress could put an end to the months-long conflict, which began in February.",
+            "isNew": true
+          },
+          {
+            "title": "How could Israel break election deadlock? Here are four scenarios",
+            "link": "https://www.bbc.co.uk/news/articles/cm62y46d97wwo?at_medium=RSS&at_campaign=rss",
+            "source": "bbc",
+            "sources": [
+              "bbc"
+            ],
+            "pubDate": "Thu, 29 Oct 2026 09:06:48 GMT",
+            "snippet": "With more than 90% of votes counted, all signs point to an impasse. The most likely outcome may be new elections. ",
+            "isNew": true
+          },
+          {
+            "title": "How Arab parties could hold critical balance of power in Israeli election",
+            "link": "https://www.bbc.co.uk/news/articles/cx8dzrp768j8o?at_medium=RSS&at_campaign=rss",
+            "source": "bbc",
+            "sources": [
+              "bbc"
+            ],
+            "pubDate": "Thu, 22 Oct 2026 05:30:22 GMT",
+            "snippet": "Disaffection has often driven down turnout among Arab Israelis, but there is a strong push to get rid of the right-wing governing coalition.",
             "isNew": true
           }
         ]
@@ -924,18 +836,29 @@
         "category_id": "regional",
         "category_name": "지역 정세",
         "category_icon": "🌍",
-        "count": 4,
-        "new_count": 4,
+        "count": 5,
+        "new_count": 5,
         "articles": [
           {
-            "title": "Record-breaking dos Santos, Russell named World Athletes of the Year",
-            "link": "https://www.aljazeera.com/sports/2026/11/30/record-breaking-dos-santos-russell-named-world-athletes-of-the-year?traffic_source=rss",
+            "title": "US warns of ‘significant deterioration in China’s investment climate’",
+            "link": "https://www.aljazeera.com/economy/2026/11/30/us-warns-of-significant-deterioration-in-chinas-investment-climate?traffic_source=rss",
             "source": "aljazeera",
             "sources": [
               "aljazeera"
             ],
-            "pubDate": "Mon, 30 Nov 2026 09:20:14 +0000",
-            "snippet": "American Cooper Lutkenhaus and China’s Yan Ziyi received the men&#039;s and women&#039;s Rising Star awards. ",
+            "pubDate": "Mon, 30 Nov 2026 22:10:16 +0000",
+            "snippet": "US government advisory warns of growing risks for businesses operating in China, citing recent decrees issued by Beijing",
+            "isNew": true
+          },
+          {
+            "title": "Amid Israel-Hezbollah Conflict, How Life Goes On in Lebanon",
+            "link": "https://www.nytimes.com/2026/11/30/world/middleeast/beyond-resilience-beirut-lebanon.html",
+            "source": "nytimes",
+            "sources": [
+              "nytimes"
+            ],
+            "pubDate": "Mon, 30 Nov 2026 20:32:26 +0000",
+            "snippet": "The country’s people are known for enduring through hardship and turmoil, but many are exhausted by the suffering and dread of daily life after another year of conflict.",
             "isNew": true
           },
           {
@@ -977,9 +900,31 @@
         "category_id": "other",
         "category_name": "기타",
         "category_icon": "📰",
-        "count": 2,
-        "new_count": 2,
+        "count": 4,
+        "new_count": 4,
         "articles": [
+          {
+            "title": "New Israeli government is opportunity for reset, Unrwa chief tells BBC",
+            "link": "https://www.bbc.co.uk/news/articles/cm2l5pxvw0xlo?at_medium=RSS&at_campaign=rss",
+            "source": "bbc",
+            "sources": [
+              "bbc"
+            ],
+            "pubDate": "Mon, 30 Nov 2026 18:41:40 GMT",
+            "snippet": "Christian Saunders also says that a pilot project to allow a so-called International Stabilisation Force into Gaza could work if done properly.",
+            "isNew": true
+          },
+          {
+            "title": "Did Netanyahu avoid clearing the International Stabilization Force?",
+            "link": "https://www.aljazeera.com/video/newsfeed/2026/11/30/did-netanyahu-avoid-clearing-international-stabilization-force?traffic_source=rss",
+            "source": "aljazeera",
+            "sources": [
+              "aljazeera"
+            ],
+            "pubDate": "Mon, 30 Nov 2026 17:14:24 +0000",
+            "snippet": "Al Jazeera spoke to Israeli analyst Yariv Oppenheimer who questioned the timing of Israel&#039;s approval of the ISF.",
+            "isNew": true
+          },
           {
             "title": "Iranian Singer Receives 74 Lashes for Performing With No Hijab",
             "link": "https://www.nytimes.com/2026/11/24/world/middleeast/iran-singer-parastoo-ahmadi-flogging-lashes.html",
@@ -1003,6 +948,79 @@
             "isNew": true
           }
         ]
+      },
+      {
+        "category_id": "diplomacy",
+        "category_name": "외교/협상",
+        "category_icon": "🤝",
+        "count": 3,
+        "new_count": 3,
+        "articles": [
+          {
+            "title": "Board of Peace officials due to brief Trump on Gaza stabilization force",
+            "link": "https://www.aljazeera.com/news/2026/11/30/kosovo-albania-and-morocco-sign-onto-board-of-peace-gaza-force?traffic_source=rss",
+            "source": "aljazeera",
+            "sources": [
+              "aljazeera"
+            ],
+            "pubDate": "Mon, 30 Nov 2026 18:13:33 +0000",
+            "snippet": "Board of Peace envoy Mladenov says Israel has approved an initial deployment of the International Stabilization Force. ",
+            "isNew": true
+          },
+          {
+            "title": "Israeli opposition leader Bennett ‘visited UAE’ amid government talks",
+            "link": "https://www.aljazeera.com/news/2026/11/30/israeli-opposition-leader-bennett-visited-uae-amid-government-talks-report?traffic_source=rss",
+            "source": "aljazeera",
+            "sources": [
+              "aljazeera"
+            ],
+            "pubDate": "Mon, 30 Nov 2026 17:44:09 +0000",
+            "snippet": "Together leader Naftali Bennet left Abu Dhabi with understanding UAE could back a unity gov&#039;t with Israeli PM Netanyahu.",
+            "isNew": true
+          },
+          {
+            "title": "Israeli leadership rivals discuss differences but no more talks planned, reports say",
+            "link": "https://www.bbc.co.uk/news/articles/c862pnqlx73wo?at_medium=RSS&at_campaign=rss",
+            "source": "bbc",
+            "sources": [
+              "bbc"
+            ],
+            "pubDate": "Sun, 29 Nov 2026 14:47:03 GMT",
+            "snippet": "Caretaker PM Benjamin Netanyahu and opposition leader Gadi Eisenkot had sought to bridge the \"substantial differences\" between them.",
+            "isNew": true
+          }
+        ]
+      },
+      {
+        "category_id": "economy",
+        "category_name": "경제 영향",
+        "category_icon": "📊",
+        "count": 2,
+        "new_count": 2,
+        "articles": [
+          {
+            "title": "Judges in Israel Suggest Dropping Key Corruption Case Against Netanyahu",
+            "link": "https://www.nytimes.com/2026/11/25/world/middleeast/judges-israel-corruption-case-netanyahu.html",
+            "source": "nytimes",
+            "sources": [
+              "nytimes"
+            ],
+            "pubDate": "Thu, 26 Nov 2026 21:23:06 +0000",
+            "snippet": "Prime Minister Benjamin Netanyahu is accused of bribery, fraud and breach of trust in a long-running trial that has divided the country. He denies all wrongdoing.",
+            "isNew": true
+          },
+          {
+            "title": "Israeli judges recommend dropping most serious charges against Netanyahu",
+            "link": "https://www.bbc.co.uk/news/articles/cxj05mv723r2o?at_medium=RSS&at_campaign=rss",
+            "source": "bbc",
+            "sources": [
+              "bbc"
+            ],
+            "pubDate": "Wed, 25 Nov 2026 19:47:39 GMT",
+            "snippet": "The Israeli PM says his trial should end after judges said there was little chance of conviction in one of three cases.",
+            "isNew": true
+          }
+        ]
       }
     ],
     "recent_30min": {
@@ -1012,13 +1030,18 @@
           "count": 8,
           "titles": [
             {
-              "title": "With Gaza Cease-Fire Stalled, Trump Convenes Board of Peace",
+              "title": "Held Back on Gaza Deal, Trump Convenes Board of Peace",
               "link": "https://www.nytimes.com/2026/11/30/world/middleeast/gaza-board-of-peace-trump.html",
               "source": "nytimes"
             },
             {
-              "title": "Trump hails Sanchez’s defeat as world reacts to Spain’s shift to the right",
-              "link": "https://www.aljazeera.com/news/2026/11/30/trump-hails-sanchezs-defeat-as-world-reacts-to-spains-shift-to-the-right?traffic_source=rss",
+              "title": "US judge rules pro-Palestinian scholar Badar Khan Suri can be deported",
+              "link": "https://www.aljazeera.com/news/2026/11/30/us-judge-rules-pro-palestinian-scholar-badar-khan-suri-can-be-deported?traffic_source=rss",
+              "source": "aljazeera"
+            },
+            {
+              "title": "Can Eisenkot break Israel’s political deadlock?",
+              "link": "https://www.aljazeera.com/video/inside-story/2026/11/30/can-eisenkot-break-israels-political-deadlock?traffic_source=rss",
               "source": "aljazeera"
             },
             {
@@ -1030,76 +1053,21 @@
               "title": "Protesters call on Israel to free Palestinian student held without charge",
               "link": "https://www.bbc.co.uk/news/articles/cw62p8z9edjlo?at_medium=RSS&at_campaign=rss",
               "source": "bbc"
-            },
-            {
-              "title": "Could Democrats in Congress end the war in Iran?",
-              "link": "https://www.bbc.co.uk/news/videos/cqg7xkv1rze1o?at_medium=RSS&at_campaign=rss",
-              "source": "bbc"
-            }
-          ]
-        },
-        "diplomacy": {
-          "count": 5,
-          "titles": [
-            {
-              "title": "Is Israel trying to spoil any post-UNIFIL peacekeeping force in Lebanon?",
-              "link": "https://www.aljazeera.com/features/2026/11/30/is-israel-trying-to-spoil-any-post-unifil-peacekeeping-force-in-lebanon?traffic_source=rss",
-              "source": "aljazeera"
-            },
-            {
-              "title": "No Sign of Unity Deal in Israel as Netanyahu-Eisenkot Talks End",
-              "link": "https://www.nytimes.com/2026/11/29/world/middleeast/unity-government-talks-netanyahu-eisenkot.html",
-              "source": "nytimes"
-            },
-            {
-              "title": "Israeli leadership rivals discuss differences but no more talks planned, reports say",
-              "link": "https://www.bbc.co.uk/news/articles/c862pnqlx73wo?at_medium=RSS&at_campaign=rss",
-              "source": "bbc"
-            },
-            {
-              "title": "June 13, 2024 Israel-Hamas war",
-              "link": "https://www.cnn.com/middleeast/live-news/israel-hamas-war-gaza-news-06-13-24/index.html",
-              "source": "cnn"
-            },
-            {
-              "title": "June 10, 2024 Israel-Hamas war",
-              "link": "https://www.cnn.com/middleeast/live-news/israel-hamas-war-gaza-news-06-10-24/index.html",
-              "source": "cnn"
-            }
-          ]
-        },
-        "economy": {
-          "count": 4,
-          "titles": [
-            {
-              "title": "Ex-Philippine leader Duterte pleads not guilty at ICC trial",
-              "link": "https://www.aljazeera.com/news/2026/11/30/ex-philippine-leader-duterte-pleads-not-guilty-at-icc-trial?traffic_source=rss",
-              "source": "aljazeera"
-            },
-            {
-              "title": "Can Shehbaz Sharif’s Moscow visit help Pakistan balance its competing ties?",
-              "link": "https://www.aljazeera.com/news-analysis/2026/11/30/can-shehbaz-sharifs-moscow-visit-help-pakistan-balance-its-competing-ties?traffic_source=rss",
-              "source": "aljazeera"
-            },
-            {
-              "title": "Judges in Israel Suggest Dropping Key Corruption Case Against Netanyahu",
-              "link": "https://www.nytimes.com/2026/11/25/world/middleeast/judges-israel-corruption-case-netanyahu.html",
-              "source": "nytimes"
-            },
-            {
-              "title": "Israeli judges recommend dropping most serious charges against Netanyahu",
-              "link": "https://www.bbc.co.uk/news/articles/cxj05mv723r2o?at_medium=RSS&at_campaign=rss",
-              "source": "bbc"
             }
           ]
         },
         "regional": {
-          "count": 4,
+          "count": 5,
           "titles": [
             {
-              "title": "Record-breaking dos Santos, Russell named World Athletes of the Year",
-              "link": "https://www.aljazeera.com/sports/2026/11/30/record-breaking-dos-santos-russell-named-world-athletes-of-the-year?traffic_source=rss",
+              "title": "US warns of ‘significant deterioration in China’s investment climate’",
+              "link": "https://www.aljazeera.com/economy/2026/11/30/us-warns-of-significant-deterioration-in-chinas-investment-climate?traffic_source=rss",
               "source": "aljazeera"
+            },
+            {
+              "title": "Amid Israel-Hezbollah Conflict, How Life Goes On in Lebanon",
+              "link": "https://www.nytimes.com/2026/11/30/world/middleeast/beyond-resilience-beirut-lebanon.html",
+              "source": "nytimes"
             },
             {
               "title": "Pakistan Sends Troops to Saudi Arabia for Defense Amid War With Houthis",
@@ -1122,35 +1090,45 @@
           "count": 19,
           "titles": [
             {
-              "title": "Iran’s ‘two-day proposal’ to open Strait of Hormuz on table, Araghchi says",
-              "link": "https://www.aljazeera.com/news/2026/11/30/irans-two-day-proposal-to-open-strait-of-hormuz-on-table-araghchi-says?traffic_source=rss",
+              "title": "Germany, Italy caution Ukraine on widening war after Libya, Baltic strikes",
+              "link": "https://www.aljazeera.com/news/2026/11/30/germany-italy-caution-ukraine-on-widening-war-after-libya-baltic-strikes?traffic_source=rss",
               "source": "aljazeera"
             },
             {
-              "title": "Israel to seek death penalty for Palestinian in first case under new law",
-              "link": "https://www.aljazeera.com/news/2026/11/30/israel-to-seek-death-penalty-for-palestinian-in-first-case-under-new-law?traffic_source=rss",
+              "title": "Bolivia deploys army nationwide amid strike over diesel price hike",
+              "link": "https://www.aljazeera.com/news/2026/11/30/bolivia-deploys-army-nationwide-amid-strike-over-diesel-price-hike?traffic_source=rss",
+              "source": "aljazeera"
+            },
+            {
+              "title": "French court finds MEP Rima Hassan guilty of glorifying ‘terrorism’",
+              "link": "https://www.aljazeera.com/news/2026/11/30/french-court-finds-mep-rima-hassan-guilty-of-glorifying-terrorism?traffic_source=rss",
+              "source": "aljazeera"
+            },
+            {
+              "title": "What is Ireland’s ‘triple lock’ on military neutrality?",
+              "link": "https://www.aljazeera.com/news/2026/11/30/what-is-irelands-triple-lock-on-military-neutrality?traffic_source=rss",
               "source": "aljazeera"
             },
             {
               "title": "Defending Aden, Yemen’s Holdout Against the Houthis",
               "link": "https://www.nytimes.com/video/world/middleeast/100000011300541/defending-aden-yemens-holdout-against-the-houthis.html",
               "source": "nytimes"
-            },
-            {
-              "title": "Israeli Strike Kills 2 Workers at Gaza Clinic, Doctors Without Borders Says",
-              "link": "https://www.nytimes.com/2026/11/28/world/middleeast/israeli-strike-kills-two-workers-at-gaza-clinic.html",
-              "source": "nytimes"
-            },
-            {
-              "title": "Inside Saudi Arabia, Houthi attacks test kingdom's image of security",
-              "link": "https://www.bbc.co.uk/news/articles/c6ly7jgv7jzdo?at_medium=RSS&at_campaign=rss",
-              "source": "bbc"
             }
           ]
         },
         "humanitarian": {
-          "count": 6,
+          "count": 8,
           "titles": [
+            {
+              "title": "Los Angeles residents receive evacuation warnings ahead of US winter storm",
+              "link": "https://www.aljazeera.com/news/2026/11/30/los-angeles-residents-receive-evacuation-warnings-ahead-of-us-winter-storm?traffic_source=rss",
+              "source": "aljazeera"
+            },
+            {
+              "title": "War-scarred Sudan grapples with silent crisis of suicide and trauma",
+              "link": "https://www.aljazeera.com/features/2026/11/30/war-scarred-sudan-grapples-with-silent-crisis-of-suicide-and-trauma?traffic_source=rss",
+              "source": "aljazeera"
+            },
             {
               "title": "Netanyahu, Under Pressure, Offers Rival Lead in Unity Government",
               "link": "https://www.nytimes.com/2026/11/28/world/middleeast/israel-netanyahu-eisenkot-unity-government.html",
@@ -1165,22 +1143,22 @@
               "title": "Land mine casualties soar in Syria, two years after war",
               "link": "https://www.bbc.co.uk/news/articles/c893rl37ywdgo?at_medium=RSS&at_campaign=rss",
               "source": "bbc"
-            },
-            {
-              "title": "Iran killed her teenage daughter - now she is facing up to the regime",
-              "link": "https://www.bbc.co.uk/news/articles/c3qjn8117kwjo?at_medium=RSS&at_campaign=rss",
-              "source": "bbc"
-            },
-            {
-              "title": "Israel's election deadlock is a sign of the country's deep divisions",
-              "link": "https://www.bbc.co.uk/news/articles/cqz0ve94ygpjo?at_medium=RSS&at_campaign=rss",
-              "source": "bbc"
             }
           ]
         },
         "other": {
           "count": 4,
           "titles": [
+            {
+              "title": "New Israeli government is opportunity for reset, Unrwa chief tells BBC",
+              "link": "https://www.bbc.co.uk/news/articles/cm2l5pxvw0xlo?at_medium=RSS&at_campaign=rss",
+              "source": "bbc"
+            },
+            {
+              "title": "Did Netanyahu avoid clearing the International Stabilization Force?",
+              "link": "https://www.aljazeera.com/video/newsfeed/2026/11/30/did-netanyahu-avoid-clearing-international-stabilization-force?traffic_source=rss",
+              "source": "aljazeera"
+            },
             {
               "title": "Iranian Singer Receives 74 Lashes for Performing With No Hijab",
               "link": "https://www.nytimes.com/2026/11/24/world/middleeast/iran-singer-parastoo-ahmadi-flogging-lashes.html",
@@ -1190,16 +1168,46 @@
               "title": "US midterm results spark fears in Israel over future of two countries' ties",
               "link": "https://www.bbc.co.uk/news/articles/cx30ee8018lvo?at_medium=RSS&at_campaign=rss",
               "source": "bbc"
+            }
+          ]
+        },
+        "diplomacy": {
+          "count": 4,
+          "titles": [
+            {
+              "title": "Board of Peace officials due to brief Trump on Gaza stabilization force",
+              "link": "https://www.aljazeera.com/news/2026/11/30/kosovo-albania-and-morocco-sign-onto-board-of-peace-gaza-force?traffic_source=rss",
+              "source": "aljazeera"
             },
             {
-              "title": "Iran",
-              "link": "https://www.cnn.com/specials/middleeast/iran?utm_source=section",
-              "source": "cnn"
+              "title": "Israeli opposition leader Bennett ‘visited UAE’ amid government talks",
+              "link": "https://www.aljazeera.com/news/2026/11/30/israeli-opposition-leader-bennett-visited-uae-amid-government-talks-report?traffic_source=rss",
+              "source": "aljazeera"
             },
             {
-              "title": "Israel",
-              "link": "https://www.cnn.com/specials/middleeast/israel?utm_source=section",
-              "source": "cnn"
+              "title": "No Sign of Unity Deal in Israel as Netanyahu-Eisenkot Talks End",
+              "link": "https://www.nytimes.com/2026/11/29/world/middleeast/unity-government-talks-netanyahu-eisenkot.html",
+              "source": "nytimes"
+            },
+            {
+              "title": "Israeli leadership rivals discuss differences but no more talks planned, reports say",
+              "link": "https://www.bbc.co.uk/news/articles/c862pnqlx73wo?at_medium=RSS&at_campaign=rss",
+              "source": "bbc"
+            }
+          ]
+        },
+        "economy": {
+          "count": 2,
+          "titles": [
+            {
+              "title": "Judges in Israel Suggest Dropping Key Corruption Case Against Netanyahu",
+              "link": "https://www.nytimes.com/2026/11/25/world/middleeast/judges-israel-corruption-case-netanyahu.html",
+              "source": "nytimes"
+            },
+            {
+              "title": "Israeli judges recommend dropping most serious charges against Netanyahu",
+              "link": "https://www.bbc.co.uk/news/articles/cxj05mv723r2o?at_medium=RSS&at_campaign=rss",
+              "source": "bbc"
             }
           ]
         }
@@ -1293,58 +1301,50 @@
     }
   ],
   "economic_indicators": {
-    "WTI": {
-      "price": 83.82,
-      "change": 0.74,
-      "changePercent": 0.89,
-      "prev": 83.08
-    },
-    "US2Y": {
-      "price": 4.15,
-      "change": 0,
-      "changePercent": 0,
-      "prev": 4.16
+    "VIX": {
+      "price": 21.96,
+      "change": -1.85,
+      "changePercent": -7.77,
+      "prev": 23.81
     },
     "US10Y": {
-      "price": 4.94,
-      "change": 0.09,
-      "changePercent": 1.86,
-      "prev": 4.85
-    },
-    "DXY": {
-      "price": 104.31,
-      "change": 0.3,
-      "changePercent": 0.29,
-      "prev": 104.01
+      "price": 4.92,
+      "change": -0.01,
+      "changePercent": -0.2,
+      "prev": 4.94
     },
     "GOLD": {
-      "price": 3687.5,
-      "change": 47.9,
-      "changePercent": 1.32,
+      "price": 3650.9,
+      "change": 11.3,
+      "changePercent": 0.31,
       "prev": 3639.6
     },
     "BRENT": {
-      "price": 88.53,
-      "change": -6.91,
-      "changePercent": -7.24,
+      "price": 88,
+      "change": -7.44,
+      "changePercent": -7.8,
       "prev": 95.44
     },
-    "VIX": {
-      "price": 23.42,
-      "change": -0.39,
-      "changePercent": -1.64,
-      "prev": 23.81
+    "DXY": {
+      "price": 104.42,
+      "change": 0.41,
+      "changePercent": 0.39,
+      "prev": 104.01
+    },
+    "US2Y": {
+      "price": 4.15,
+      "change": -0.01,
+      "changePercent": -0.24,
+      "prev": 4.15
+    },
+    "WTI": {
+      "price": 82.37,
+      "change": -0.71,
+      "changePercent": -0.85,
+      "prev": 83.08
     }
   },
   "critical_events": [
-    {
-      "id": "diplomatic_breakthrough",
-      "name": "외교적 돌파구/강대국 중재",
-      "severity": "high",
-      "confidence": 0.6666666666666666,
-      "matchCount": 2,
-      "direction": "shorten"
-    },
     {
       "id": "capital_attack",
       "name": "수도 직접 공격/포위",
@@ -1352,6 +1352,14 @@
       "confidence": 0.6666666666666666,
       "matchCount": 2,
       "direction": "shorten"
+    },
+    {
+      "id": "conflict_expansion",
+      "name": "전선 확대/신규 참전국",
+      "severity": "moderate",
+      "confidence": 0.6666666666666666,
+      "matchCount": 2,
+      "direction": "lengthen"
     }
   ],
   "feeds_loaded": 6,
