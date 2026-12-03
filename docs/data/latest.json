@@ -1,12 +1,12 @@
 {
-  "timestamp": "2026-12-02T13:10:42.644Z",
-  "war_day": 277,
+  "timestamp": "2026-12-03T15:58:51.273Z",
+  "war_day": 278,
   "probabilities": {
-    "1개월 내 (~3월)": 16.8,
-    "2~3개월 (4~5월)": 36.7,
-    "4~6개월 (6~8월)": 26.7,
-    "7~12개월 (9월~27/2월)": 14.5,
-    "1년 초과": 5.3
+    "1개월 내 (~3월)": 20.8,
+    "2~3개월 (4~5월)": 40.7,
+    "4~6개월 (6~8월)": 23.1,
+    "7~12개월 (9월~27/2월)": 11.4,
+    "1년 초과": 4
   },
   "factors": [
     {
@@ -45,7 +45,7 @@
       "decay": 0.4
     },
     {
-      "factor": "확전 뉴스 우세 (확전2:휴전2)",
+      "factor": "확전 뉴스 우세 (확전4:휴전4)",
       "impact": "전쟁 장기화 가능성 (확전비율 50%)",
       "weight": "+0.02%p (4~6개월)",
       "direction": "lengthen",
@@ -164,11 +164,11 @@
       "decay": 1
     },
     {
-      "factor": "협상/외교 뉴스 4건 감지",
+      "factor": "협상/외교 뉴스 8건 감지",
       "impact": "외교적 해결 움직임 포착",
-      "weight": "+0.01%p (1개월내), +0.01%p (2~3개월)",
+      "weight": "+0.02%p (1개월내), +0.01%p (2~3개월)",
       "direction": "shorten",
-      "detail": "실시간 뉴스에서 협상 관련 기사 4건이 감지되었습니다.",
+      "detail": "실시간 뉴스에서 협상 관련 기사 8건이 감지되었습니다.",
       "keywords": [
         "negotiat",
         "talks",
@@ -181,11 +181,11 @@
       "decay": 1
     },
     {
-      "factor": "지역 확산 뉴스 20.4건 감지",
+      "factor": "지역 확산 뉴스 18.2건 감지",
       "impact": "주변국 대규모 연루 → 장기화 위험 높음",
       "weight": "+0.02%p (4~6개월), +0.02%p (7~12개월)",
       "direction": "lengthen",
-      "detail": "주변국을 언급하는 기사 20.4건이 감지되었습니다.",
+      "detail": "주변국을 언급하는 기사 18.2건이 감지되었습니다.",
       "keywords": [
         "saudi",
         "uae",
@@ -234,11 +234,77 @@
       "decay": 0.3
     },
     {
-      "factor": "금값 사상최고 ($3659.9/oz)",
+      "factor": "[중대 이벤트] 일방적 전투 축소/자제 선언",
+      "impact": "교전국의 일방적 전투 축소 또는 자제 선언. 역사적으로 패전국의 자발적 전선 축소는 80% 이상 공식 항복의 전조.",
+      "weight": "+3.3%p (1개월내), +4.7%p (2~3개월), -2.0%p (4~6개월), -2.0%p (7~12개월), -0.7%p (1년초과)",
+      "direction": "shorten",
+      "detail": "교전국의 일방적 전투 축소 또는 자제 선언. 역사적으로 패전국의 자발적 전선 축소는 80% 이상 공식 항복의 전조.\n\n신뢰도: 높음 (67%), 관련 기사 2건 감지.\n관련: Flydubai resumes flights to Israel after ‘terrorist’ axe attack on board",
+      "keywords": [
+        "halt",
+        "attack",
+        "stop",
+        "attack",
+        "neighb",
+        "no more",
+        "attack",
+        "withdraw",
+        "forces",
+        "pull back",
+        "troops",
+        "unilateral",
+        "ceasefire",
+        "reduce",
+        "operation",
+        "de-escalat",
+        "announc",
+        "restrain",
+        "attack",
+        "not attack",
+        "suspend",
+        "operation"
+      ],
+      "applied": "2026-12-03",
+      "active": true,
+      "severity": "high"
+    },
+    {
+      "factor": "[중대 이벤트] 수도 직접 공격/포위",
+      "impact": "수도 직접 공격. 베오그라드(1999): 78일 폭격 후 항복. 바그다드(2003): 21일만에 함락. 수도 타격은 전쟁 지속 의지를 급격히 약화.",
+      "weight": "+2.7%p (1개월내), +4.0%p (2~3개월), -1.3%p (4~6개월), -1.3%p (7~12개월), -0.7%p (1년초과)",
+      "direction": "shorten",
+      "detail": "수도 직접 공격. 베오그라드(1999): 78일 폭격 후 항복. 바그다드(2003): 21일만에 함락. 수도 타격은 전쟁 지속 의지를 급격히 약화.\n\n신뢰도: 높음 (67%), 관련 기사 2건 감지.\n관련: Four killed in Russian attack on Kyiv shopping centre",
+      "keywords": [
+        "capital",
+        "bomb",
+        "capital",
+        "strike",
+        "capital",
+        "attack",
+        "capital",
+        "siege",
+        "capital",
+        "pound",
+        "capital",
+        "explosion",
+        "tehran",
+        "bomb",
+        "tehran",
+        "strike",
+        "tehran",
+        "pound",
+        "tehran",
+        "explosion"
+      ],
+      "applied": "2026-12-03",
+      "active": true,
+      "severity": "high"
+    },
+    {
+      "factor": "금값 사상최고 ($3784.4/oz)",
       "impact": "안전자산 수요 폭증 → 글로벌 불안 심화",
       "weight": "+2%p (4-6개월)",
       "direction": "lengthen",
-      "detail": "금 가격이 온스당 $3659.9로 사상 최고 수준입니다. 투자자들이 안전자산으로 대거 이동하고 있으며, 이는 전쟁 장기화에 대한 시장의 우려를 반영합니다.",
+      "detail": "금 가격이 온스당 $3784.4로 사상 최고 수준입니다. 투자자들이 안전자산으로 대거 이동하고 있으며, 이는 전쟁 장기화에 대한 시장의 우려를 반영합니다.",
       "keywords": [
         "gold",
         "safe haven",
@@ -249,11 +315,11 @@
       "active": true
     },
     {
-      "factor": "미국 10년 국채금리 5.05% (고금리 지속)",
+      "factor": "미국 10년 국채금리 5.07% (고금리 지속)",
       "impact": "전쟁 자금 조달 비용 증가",
       "weight": "+1%p (4-6개월)",
       "direction": "mixed",
-      "detail": "미국 10년물 국채금리가 5.05%로 높은 수준을 유지하고 있습니다. 전쟁 자금 조달 비용이 증가하며, 장기전의 경제적 부담이 커지고 있습니다.",
+      "detail": "미국 10년물 국채금리가 5.07%로 높은 수준을 유지하고 있습니다. 전쟁 자금 조달 비용이 증가하며, 장기전의 경제적 부담이 커지고 있습니다.",
       "keywords": [
         "treasury",
         "yield",
@@ -266,84 +332,24 @@
     }
   ],
   "news_signals": {
-    "ceasefire_mentions": 2,
-    "escalation_mentions": 2,
-    "negotiation_mentions": 4,
-    "casualty_mentions": 20.2,
-    "peace_mentions": 6,
-    "regional_spread": 20.4,
+    "ceasefire_mentions": 4,
+    "escalation_mentions": 4,
+    "negotiation_mentions": 8,
+    "casualty_mentions": 16,
+    "peace_mentions": 4,
+    "regional_spread": 18.2,
     "total_articles": 50,
     "new_articles": 50,
-    "unique_events": 43,
-    "duplicates_removed": 7
+    "unique_events": 45,
+    "duplicates_removed": 5
   },
   "latest_news": [
     {
-      "title": "Why Britain’s stepping up war readiness, and what that means",
-      "link": "https://www.aljazeera.com/news/2026/12/2/why-britains-stepping-up-war-readiness-and-what-that-means?traffic_source=rss",
-      "pubDate": "Wed, 02 Dec 2026 12:26:29 +0000",
-      "source": "aljazeera",
-      "snippet": "The UK has a new Defence Finance and Investment Strategy which includes establishing a new Defence Investment Unit.",
-      "isNew": true,
-      "_sourceCount": 1,
-      "_isDuplicated": false,
-      "_clusterSize": 1,
-      "_isDuplicate": false
-    },
-    {
-      "title": "Rubio warns of growing Russia-Ukraine war spillover threats",
-      "link": "https://www.aljazeera.com/news/2026/12/2/rubio-warns-of-growing-russia-ukraine-war-spillover-threats?traffic_source=rss",
-      "pubDate": "Wed, 02 Dec 2026 12:17:05 +0000",
-      "source": "aljazeera",
-      "snippet": "The US secretary of state says at NATO meeting that any broader conflict would pose &#039;almost unimaginable&#039; dangers.",
-      "isNew": true,
-      "_sourceCount": 1,
-      "_isDuplicated": false,
-      "_clusterSize": 1,
-      "_isDuplicate": false
-    },
-    {
-      "title": "Pope Leo condemns ‘racist’ settler attacks on Palestinian churches",
-      "link": "https://www.aljazeera.com/news/2026/12/2/pope-leo-condemns-racist-settler-attacks-on-palestinian-churches?traffic_source=rss",
-      "pubDate": "Wed, 02 Dec 2026 11:56:59 +0000",
-      "source": "aljazeera",
-      "snippet": "Roman Catholic church leader says Palestinians should have the right to live in peace, with dignity in their own land.",
-      "isNew": true,
-      "_sourceCount": 1,
-      "_isDuplicated": false,
-      "_clusterSize": 1,
-      "_isDuplicate": false
-    },
-    {
-      "title": "Israel’s ‘religious war’ threatens Christian survival in the Holy Land",
-      "link": "https://www.aljazeera.com/opinions/2026/12/2/israels-religious-war-threatens-christian-survival-in-the-holy-land?traffic_source=rss",
-      "pubDate": "Wed, 02 Dec 2026 11:49:45 +0000",
-      "source": "aljazeera",
-      "snippet": "Israeli settler attacks on our churches expose the religious extremism the West continues to enable.",
-      "isNew": true,
-      "_sourceCount": 1,
-      "_isDuplicated": false,
-      "_clusterSize": 1,
-      "_isDuplicate": false
-    },
-    {
-      "title": "Pressure on Hezbollah as Lebanon gov’t refers explosives case to court",
-      "link": "https://www.aljazeera.com/features/2026/12/2/pressure-on-hezbollah-as-beirut-refers-explosives-case-to-judicial-council?traffic_source=rss",
-      "pubDate": "Wed, 02 Dec 2026 11:31:45 +0000",
-      "source": "aljazeera",
-      "snippet": "Hezbollah is under pressure from Israel and the Lebanese government, who have restricted their freedom of movement.",
-      "isNew": true,
-      "_sourceCount": 1,
-      "_isDuplicated": false,
-      "_clusterSize": 1,
-      "_isDuplicate": false
-    },
-    {
-      "title": "The U.S. Is Trying to Keep the Strait of Hormuz Open. China Is Benefiting.",
-      "link": "https://www.nytimes.com/2026/12/02/business/energy-environment/us-strait-of-hormuz-china.html",
-      "pubDate": "Wed, 02 Dec 2026 10:02:23 +0000",
+      "title": "Eisenkot Overcomes Political Snag in Israel in Effort to Oust Netanyahu",
+      "link": "https://www.nytimes.com/2026/12/03/world/middleeast/israel-eisenkot-bennett.html",
+      "pubDate": "Thu, 03 Dec 2026 15:51:24 +0000",
       "source": "nytimes",
-      "snippet": "China’s imports of oil through the strait were higher than before the war. Oil flows to India and South Korea have also bounced back.",
+      "snippet": "Naftali Bennett, a key opposition leader, had threatened to derail Gadi Eisenkot’s efforts to form a government. A mutiny in Mr. Bennett’s party put them back on track.",
       "isNew": true,
       "_sourceCount": 1,
       "_isDuplicated": false,
@@ -351,11 +357,11 @@
       "_isDuplicate": false
     },
     {
-      "title": "What happens to Warren Buffett’s $160bn fortune after his death?",
-      "link": "https://www.aljazeera.com/news/2026/12/2/what-happens-to-warren-buffetts-160bn-fortune-after-his-death?traffic_source=rss",
-      "pubDate": "Wed, 02 Dec 2026 09:41:06 +0000",
+      "title": "Trump denies planning to fire ‘smart’ and ‘tough’ defence secretary Hegseth",
+      "link": "https://www.aljazeera.com/news/2026/12/3/trump-denies-planning-to-fire-smart-and-tough-defence-secretary-hegseth?traffic_source=rss",
+      "pubDate": "Thu, 03 Dec 2026 15:42:21 +0000",
       "source": "aljazeera",
-      "snippet": "Warren Buffett has died at 96, leaving a fortune to be distributed by his three children to family foundations by 2034.",
+      "snippet": "US president says report is ‘false and completely without merit’ as Pentagon chief faces mounting scrutiny.",
       "isNew": true,
       "_sourceCount": 1,
       "_isDuplicated": false,
@@ -363,11 +369,11 @@
       "_isDuplicate": false
     },
     {
-      "title": "At least six killed in Russian strike on Ukraine’s Kharkiv",
-      "link": "https://www.aljazeera.com/news/2026/12/2/russia-says-more-than-850-drones-shot-down-in-massive-ukrainian-attack?traffic_source=rss",
-      "pubDate": "Wed, 02 Dec 2026 09:08:20 +0000",
+      "title": "Flydubai resumes flights to Israel after ‘terrorist’ axe attack on board",
+      "link": "https://www.aljazeera.com/news/2026/12/3/flydubai-resumes-flights-to-israel-after-terrorist-axe-attack-on-board?traffic_source=rss",
+      "pubDate": "Thu, 03 Dec 2026 15:35:08 +0000",
       "source": "aljazeera",
-      "snippet": "Russia also shot down 852 Ukrainian drones overnight, in one of Kyiv&#039;s biggest assaults in the nearly five-year war.",
+      "snippet": "Israel&#039;s transport minister approved flydubai’s operations after two-month halt following talks with officials in Dubai.",
       "isNew": true,
       "_sourceCount": 1,
       "_isDuplicated": false,
@@ -375,11 +381,11 @@
       "_isDuplicate": false
     },
     {
-      "title": "UAE withdraws from Quad group set up to end war in Sudan",
-      "link": "https://www.aljazeera.com/news/2026/12/2/uae-withdraws-from-quad-group-set-up-to-end-war-in-sudan?traffic_source=rss",
-      "pubDate": "Wed, 02 Dec 2026 08:59:25 +0000",
+      "title": "Amid Trump attacks, Nobel Prize panel shake-up puts Israel critic in charge",
+      "link": "https://www.aljazeera.com/news-analysis/2026/12/3/amid-trump-attacks-norway-nobel-panel-shakeup-puts-israel-critic-in-charge?traffic_source=rss",
+      "pubDate": "Thu, 03 Dec 2026 15:23:38 +0000",
       "source": "aljazeera",
-      "snippet": "The four-country Quad ⁠group set up to end the war in Sudan also included the US, Saudi Arabia, and Egypt.",
+      "snippet": "Experts say shuffle reflects Norwegian domestic political dynamics more than a shift within the Nobel Committee itself. ",
       "isNew": true,
       "_sourceCount": 1,
       "_isDuplicated": false,
@@ -387,11 +393,11 @@
       "_isDuplicate": false
     },
     {
-      "title": "Jerusalem bishop fears ‘religious war’ after church attacks",
-      "link": "https://www.aljazeera.com/video/newsfeed/2026/12/2/jerusalem-bishop-fears-religious-war-after-church-attacks?traffic_source=rss",
-      "pubDate": "Wed, 02 Dec 2026 08:33:54 +0000",
+      "title": "Four injured in Riyadh after Houthi missile intercepted",
+      "link": "https://www.aljazeera.com/video/newsfeed/2026/12/3/four-injured-in-riyadh-after-houthi-missile-intercepted?traffic_source=rss",
+      "pubDate": "Thu, 03 Dec 2026 15:03:59 +0000",
       "source": "aljazeera",
-      "snippet": "A bishop in Jerusalem is warning that Israeli settlers are threatening ‘religious war’ against Christians.",
+      "snippet": "Four people were injured after shrapnel from an intercepted missile launched by Houthis fell on a tower in Riyadh.",
       "isNew": true,
       "_sourceCount": 1,
       "_isDuplicated": false,
@@ -399,11 +405,11 @@
       "_isDuplicate": false
     },
     {
-      "title": "Gaza storm live: 20,000 tents flooded, 2,000 buildings at risk of collapse",
-      "link": "https://www.aljazeera.com/news/liveblog/2026/12/2/gaza-storm-live-enclave-facing-worsening-humanitarian-situation?traffic_source=rss",
-      "pubDate": "Wed, 02 Dec 2026 07:42:12 +0000",
+      "title": "Eighty UK MPs sign motion demanding gov’t urgently act to get aid into Gaza",
+      "link": "https://www.aljazeera.com/news/2026/12/3/eighty-uk-mps-sign-motion-demanding-govt-urgently-act-to-get-aid-into-gaza?traffic_source=rss",
+      "pubDate": "Thu, 03 Dec 2026 14:56:18 +0000",
       "source": "aljazeera",
-      "snippet": "A winter storm deepens Gaza&#039;s crisis, leaving displaced families struggling with tents amid relentless war impacts.",
+      "snippet": "Motion also calls for sanctions on every Israeli official responsible for blocking humanitarian deliveries.",
       "isNew": true,
       "_sourceCount": 1,
       "_isDuplicated": false,
@@ -411,11 +417,11 @@
       "_isDuplicate": false
     },
     {
-      "title": "From the ruins of Bara and al-Obeid, Sudan’s shifting front lines",
-      "link": "https://www.aljazeera.com/news/2026/12/2/from-the-ruins-of-bara-sudans-shifting-front?traffic_source=rss",
-      "pubDate": "Wed, 02 Dec 2026 07:26:46 +0000",
+      "title": "‘Tragedy’: Rains flood tents, hospitals in Gaza amid Israeli aid curbs",
+      "link": "https://www.aljazeera.com/news-analysis/2026/12/3/tragedy-rains-flood-tents-hospitals-in-gaza-amid-israeli-aid-curbs?traffic_source=rss",
+      "pubDate": "Thu, 03 Dec 2026 13:52:13 +0000",
       "source": "aljazeera",
-      "snippet": "Residents return to a market town scarred by months of fighting in Sudan&#039;s war.",
+      "snippet": "Aid pleas go unanswered as Gaza reels from torrential rain, resulting in collapsed shelters and overwhelmed hospitals.",
       "isNew": true,
       "_sourceCount": 1,
       "_isDuplicated": false,
@@ -423,23 +429,23 @@
       "_isDuplicate": false
     },
     {
-      "title": "Israeli forces launch West Bank settlements operation after church attacks",
-      "link": "https://www.aljazeera.com/news/2026/12/2/israeli-forces-launch-operation-targeting-six-illegal-west-bank-settlements?traffic_source=rss",
-      "pubDate": "Wed, 02 Dec 2026 06:28:31 +0000",
+      "title": "Race to form new Israeli governing coalition hit by ultimatum",
+      "link": "https://www.bbc.co.uk/news/articles/cxr5g723j55ro?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Thu, 03 Dec 2026 13:51:18 GMT",
+      "source": "bbc",
+      "snippet": "Naftali Bennett says he will not join a government that relies on an Arab party's support and set tough conditions for ultra-Orthodox Jewish parties to join.",
+      "isNew": true,
+      "_sourceCount": 1,
+      "_isDuplicated": false,
+      "_clusterSize": 1,
+      "_isDuplicate": false
+    },
+    {
+      "title": "Spotify Wrapped sparks backlash over data and links to Israel and ICE",
+      "link": "https://www.aljazeera.com/video/newsfeed/2026/12/3/spotify-wrapped-sparks-backlash-over-data-and-links-to-israel-and-ice?traffic_source=rss",
+      "pubDate": "Thu, 03 Dec 2026 13:49:40 +0000",
       "source": "aljazeera",
-      "snippet": "The operation targeting &#039;flashpoints of violence&#039; comes a day after Israeli settlers attacked two Christian churches.",
-      "isNew": true,
-      "_sourceCount": 2,
-      "_isDuplicated": true,
-      "_clusterSize": 2,
-      "_isDuplicate": false
-    },
-    {
-      "title": "Israel’s Eisenkot Poised to Form New Government Without Netanyahu",
-      "link": "https://www.nytimes.com/2026/12/01/world/middleeast/eisenkot-coalition-forming-new-government.html",
-      "pubDate": "Wed, 02 Dec 2026 05:11:23 +0000",
-      "source": "nytimes",
-      "snippet": "Gadi Eisenkot said he had struck coalition agreements with parties opposed to Prime Minister Benjamin Netanyahu. A vote and a transition of power could come within days.",
+      "snippet": "As Spotify Wrapped dominates social media, the platform faces criticism over data privacy, its links to ICE and Israel.",
       "isNew": true,
       "_sourceCount": 1,
       "_isDuplicated": false,
@@ -447,15 +453,75 @@
       "_isDuplicate": false
     },
     {
-      "title": "Israeli Extremists Attack 2 Churches in West Bank",
-      "link": "https://www.nytimes.com/2026/12/01/world/middleeast/west-bank-settlers-violence.html",
-      "pubDate": "Wed, 02 Dec 2026 03:35:59 +0000",
-      "source": "nytimes",
-      "snippet": "The buildings were vandalized and set on fire, local officials said. The U.S. ambassador said “Israeli terrorists” were behind the attacks, and called on Israel to arrest the perpetrators.",
+      "title": "Four killed in Russian attack on Kyiv shopping centre",
+      "link": "https://www.aljazeera.com/news/2026/12/3/four-killed-in-russian-attack-on-kyiv-shopping-centre?traffic_source=rss",
+      "pubDate": "Thu, 03 Dec 2026 13:15:18 +0000",
+      "source": "aljazeera",
+      "snippet": "Missile hits roof of a shopping centre in Obolon in northern Kyiv after days of deadly Russian attacks on the capital.",
       "isNew": true,
-      "_sourceCount": 2,
-      "_isDuplicated": true,
-      "_clusterSize": 3,
+      "_sourceCount": 1,
+      "_isDuplicated": false,
+      "_clusterSize": 1,
+      "_isDuplicate": false
+    },
+    {
+      "title": "UNRWA chief says agency fired 70 Gaza workers over risk of Israeli attacks",
+      "link": "https://www.aljazeera.com/news/2026/12/3/unrwa-chief-says-agency-fired-70-gaza-workers-over-risk-of-israeli-attacks?traffic_source=rss",
+      "pubDate": "Thu, 03 Dec 2026 12:47:07 +0000",
+      "source": "aljazeera",
+      "snippet": "UNRWA’s acting commissioner-general Christian Saunders says there was strong reason to believe they would be targeted.",
+      "isNew": true,
+      "_sourceCount": 1,
+      "_isDuplicated": false,
+      "_clusterSize": 1,
+      "_isDuplicate": false
+    },
+    {
+      "title": "Bennett’s party dumps him: What it means for Eisenkot, Israel gov’t talks",
+      "link": "https://www.aljazeera.com/news/2026/12/3/bennetts-party-dumps-him-what-it-means-for-eisenkot-israel-govt-talks?traffic_source=rss",
+      "pubDate": "Thu, 03 Dec 2026 12:31:55 +0000",
+      "source": "aljazeera",
+      "snippet": "Bennett&#039;s veto leaves Eisenkot with shrinking options to unseat Netanyahu.",
+      "isNew": true,
+      "_sourceCount": 1,
+      "_isDuplicated": false,
+      "_clusterSize": 1,
+      "_isDuplicate": false
+    },
+    {
+      "title": "‘Strongest El Nino on record’ to peak in December-January, UN warns",
+      "link": "https://www.aljazeera.com/news/2026/12/3/strongest-el-nino-on-record-to-peak-in-december-and-january-un-warns?traffic_source=rss",
+      "pubDate": "Thu, 03 Dec 2026 12:01:23 +0000",
+      "source": "aljazeera",
+      "snippet": "Strongest El Nino event since modern records began is expected to persist well into next year, UN weather agency warns.",
+      "isNew": true,
+      "_sourceCount": 1,
+      "_isDuplicated": false,
+      "_clusterSize": 1,
+      "_isDuplicate": false
+    },
+    {
+      "title": "Trump’s cyber chief pick bought Oracle shares before announcing $7bn deal",
+      "link": "https://www.aljazeera.com/news/2026/12/3/trumps-cyber-chief-pick-bought-oracle-shares-before-announcing-7bn-deal?traffic_source=rss",
+      "pubDate": "Thu, 03 Dec 2026 11:50:06 +0000",
+      "source": "aljazeera",
+      "snippet": "An ethics official cautioned Kirsten Davies six times as she traded stocks. Then Trump offered her a promotion.",
+      "isNew": true,
+      "_sourceCount": 1,
+      "_isDuplicated": false,
+      "_clusterSize": 1,
+      "_isDuplicate": false
+    },
+    {
+      "title": "Sudan welcomes UAE’s Quad exit, calls for end to ‘interference’ in affairs",
+      "link": "https://www.aljazeera.com/news/2026/12/3/sudan-welcomes-uaes-quad-exit-calls-for-end-to-interference-in-affairs?traffic_source=rss",
+      "pubDate": "Thu, 03 Dec 2026 11:26:56 +0000",
+      "source": "aljazeera",
+      "snippet": "Sudan says Abu Dhabi’s withdrawal would allow Khartoum to engage more positively with the group&#039;s remaining members.",
+      "isNew": true,
+      "_sourceCount": 1,
+      "_isDuplicated": false,
+      "_clusterSize": 1,
       "_isDuplicate": false
     }
   ],
@@ -465,74 +531,62 @@
         "category_id": "military",
         "category_name": "군사 작전",
         "category_icon": "⚔️",
-        "count": 19,
-        "new_count": 19,
+        "count": 16,
+        "new_count": 16,
         "articles": [
           {
-            "title": "Pope Leo condemns ‘racist’ settler attacks on Palestinian churches",
-            "link": "https://www.aljazeera.com/news/2026/12/2/pope-leo-condemns-racist-settler-attacks-on-palestinian-churches?traffic_source=rss",
+            "title": "Flydubai resumes flights to Israel after ‘terrorist’ axe attack on board",
+            "link": "https://www.aljazeera.com/news/2026/12/3/flydubai-resumes-flights-to-israel-after-terrorist-axe-attack-on-board?traffic_source=rss",
             "source": "aljazeera",
             "sources": [
               "aljazeera"
             ],
-            "pubDate": "Wed, 02 Dec 2026 11:56:59 +0000",
-            "snippet": "Roman Catholic church leader says Palestinians should have the right to live in peace, with dignity in their own land.",
+            "pubDate": "Thu, 03 Dec 2026 15:35:08 +0000",
+            "snippet": "Israel&#039;s transport minister approved flydubai’s operations after two-month halt following talks with officials in Dubai.",
             "isNew": true
           },
           {
-            "title": "Israel’s ‘religious war’ threatens Christian survival in the Holy Land",
-            "link": "https://www.aljazeera.com/opinions/2026/12/2/israels-religious-war-threatens-christian-survival-in-the-holy-land?traffic_source=rss",
+            "title": "Four injured in Riyadh after Houthi missile intercepted",
+            "link": "https://www.aljazeera.com/video/newsfeed/2026/12/3/four-injured-in-riyadh-after-houthi-missile-intercepted?traffic_source=rss",
             "source": "aljazeera",
             "sources": [
               "aljazeera"
             ],
-            "pubDate": "Wed, 02 Dec 2026 11:49:45 +0000",
-            "snippet": "Israeli settler attacks on our churches expose the religious extremism the West continues to enable.",
+            "pubDate": "Thu, 03 Dec 2026 15:03:59 +0000",
+            "snippet": "Four people were injured after shrapnel from an intercepted missile launched by Houthis fell on a tower in Riyadh.",
             "isNew": true
           },
           {
-            "title": "At least six killed in Russian strike on Ukraine’s Kharkiv",
-            "link": "https://www.aljazeera.com/news/2026/12/2/russia-says-more-than-850-drones-shot-down-in-massive-ukrainian-attack?traffic_source=rss",
+            "title": "Four killed in Russian attack on Kyiv shopping centre",
+            "link": "https://www.aljazeera.com/news/2026/12/3/four-killed-in-russian-attack-on-kyiv-shopping-centre?traffic_source=rss",
             "source": "aljazeera",
             "sources": [
               "aljazeera"
             ],
-            "pubDate": "Wed, 02 Dec 2026 09:08:20 +0000",
-            "snippet": "Russia also shot down 852 Ukrainian drones overnight, in one of Kyiv&#039;s biggest assaults in the nearly five-year war.",
+            "pubDate": "Thu, 03 Dec 2026 13:15:18 +0000",
+            "snippet": "Missile hits roof of a shopping centre in Obolon in northern Kyiv after days of deadly Russian attacks on the capital.",
             "isNew": true
           },
           {
-            "title": "Jerusalem bishop fears ‘religious war’ after church attacks",
-            "link": "https://www.aljazeera.com/video/newsfeed/2026/12/2/jerusalem-bishop-fears-religious-war-after-church-attacks?traffic_source=rss",
+            "title": "UNRWA chief says agency fired 70 Gaza workers over risk of Israeli attacks",
+            "link": "https://www.aljazeera.com/news/2026/12/3/unrwa-chief-says-agency-fired-70-gaza-workers-over-risk-of-israeli-attacks?traffic_source=rss",
             "source": "aljazeera",
             "sources": [
               "aljazeera"
             ],
-            "pubDate": "Wed, 02 Dec 2026 08:33:54 +0000",
-            "snippet": "A bishop in Jerusalem is warning that Israeli settlers are threatening ‘religious war’ against Christians.",
+            "pubDate": "Thu, 03 Dec 2026 12:47:07 +0000",
+            "snippet": "UNRWA’s acting commissioner-general Christian Saunders says there was strong reason to believe they would be targeted.",
             "isNew": true
           },
           {
-            "title": "From the ruins of Bara and al-Obeid, Sudan’s shifting front lines",
-            "link": "https://www.aljazeera.com/news/2026/12/2/from-the-ruins-of-bara-sudans-shifting-front?traffic_source=rss",
-            "source": "aljazeera",
+            "title": "Iran Strikes Ships and U.S. Drones in Hormuz as Trump Weighs Next Move",
+            "link": "https://www.nytimes.com/2026/12/02/us/politics/iran-trump-iran-war-hormuz.html",
+            "source": "nytimes",
             "sources": [
-              "aljazeera"
+              "nytimes"
             ],
-            "pubDate": "Wed, 02 Dec 2026 07:26:46 +0000",
-            "snippet": "Residents return to a market town scarred by months of fighting in Sudan&#039;s war.",
-            "isNew": true
-          },
-          {
-            "title": "Israeli forces launch West Bank settlements operation after church attacks",
-            "link": "https://www.aljazeera.com/news/2026/12/2/israeli-forces-launch-operation-targeting-six-illegal-west-bank-settlements?traffic_source=rss",
-            "source": "aljazeera",
-            "sources": [
-              "aljazeera",
-              "cnn"
-            ],
-            "pubDate": "Wed, 02 Dec 2026 06:28:31 +0000",
-            "snippet": "The operation targeting &#039;flashpoints of violence&#039; comes a day after Israeli settlers attacked two Christian churches.",
+            "pubDate": "Wed, 02 Dec 2026 21:42:18 +0000",
+            "snippet": "American officials have described the situation in the Strait of Hormuz as under control and have said little about the drone losses.",
             "isNew": true
           },
           {
@@ -579,6 +633,17 @@
             "pubDate": "Fri, 27 Nov 2026 06:04:51 GMT",
             "snippet": "Despite the strikes, markets and restaurants in Riyadh remain busy as residents express trust in the government to protect them.",
             "isNew": true
+          },
+          {
+            "title": "Two Italians killed in strike in Kuwait, as Iran denies responsibility",
+            "link": "https://www.bbc.co.uk/news/articles/c39w9y5dx4k5o?at_medium=RSS&at_campaign=rss",
+            "source": "bbc",
+            "sources": [
+              "bbc"
+            ],
+            "pubDate": "Thu, 26 Nov 2026 21:17:53 GMT",
+            "snippet": "The pair were technicians for German company Rheinmetall, according to Italy's foreign ministry.",
+            "isNew": true
           }
         ]
       },
@@ -586,9 +651,42 @@
         "category_id": "politics",
         "category_name": "국내 정치",
         "category_icon": "🏛️",
-        "count": 6,
-        "new_count": 6,
+        "count": 8,
+        "new_count": 8,
         "articles": [
+          {
+            "title": "Eisenkot Overcomes Political Snag in Israel in Effort to Oust Netanyahu",
+            "link": "https://www.nytimes.com/2026/12/03/world/middleeast/israel-eisenkot-bennett.html",
+            "source": "nytimes",
+            "sources": [
+              "nytimes"
+            ],
+            "pubDate": "Thu, 03 Dec 2026 15:51:24 +0000",
+            "snippet": "Naftali Bennett, a key opposition leader, had threatened to derail Gadi Eisenkot’s efforts to form a government. A mutiny in Mr. Bennett’s party put them back on track.",
+            "isNew": true
+          },
+          {
+            "title": "Trump denies planning to fire ‘smart’ and ‘tough’ defence secretary Hegseth",
+            "link": "https://www.aljazeera.com/news/2026/12/3/trump-denies-planning-to-fire-smart-and-tough-defence-secretary-hegseth?traffic_source=rss",
+            "source": "aljazeera",
+            "sources": [
+              "aljazeera"
+            ],
+            "pubDate": "Thu, 03 Dec 2026 15:42:21 +0000",
+            "snippet": "US president says report is ‘false and completely without merit’ as Pentagon chief faces mounting scrutiny.",
+            "isNew": true
+          },
+          {
+            "title": "Amid Trump attacks, Nobel Prize panel shake-up puts Israel critic in charge",
+            "link": "https://www.aljazeera.com/news-analysis/2026/12/3/amid-trump-attacks-norway-nobel-panel-shakeup-puts-israel-critic-in-charge?traffic_source=rss",
+            "source": "aljazeera",
+            "sources": [
+              "aljazeera"
+            ],
+            "pubDate": "Thu, 03 Dec 2026 15:23:38 +0000",
+            "snippet": "Experts say shuffle reflects Norwegian domestic political dynamics more than a shift within the Nobel Committee itself. ",
+            "isNew": true
+          },
           {
             "title": "Israel’s Eisenkot Poised to Form New Government Without Netanyahu",
             "link": "https://www.nytimes.com/2026/12/01/world/middleeast/eisenkot-coalition-forming-new-government.html",
@@ -596,7 +694,7 @@
             "sources": [
               "nytimes"
             ],
-            "pubDate": "Wed, 02 Dec 2026 05:11:23 +0000",
+            "pubDate": "Wed, 02 Dec 2026 05:11:24 +0000",
             "snippet": "Gadi Eisenkot said he had struck coalition agreements with parties opposed to Prime Minister Benjamin Netanyahu. A vote and a transition of power could come within days.",
             "isNew": true
           },
@@ -620,17 +718,6 @@
             ],
             "pubDate": "Thu, 26 Nov 2026 06:01:58 GMT",
             "snippet": "Female protesters and dissidents are being sentenced to death in numbers not seen for decades, a rights group says.",
-            "isNew": true
-          },
-          {
-            "title": "Could Democrats in Congress end the war in Iran?",
-            "link": "https://www.bbc.co.uk/news/videos/cqg7xkv1rze1o?at_medium=RSS&at_campaign=rss",
-            "source": "bbc",
-            "sources": [
-              "bbc"
-            ],
-            "pubDate": "Wed, 04 Nov 2026 22:14:41 GMT",
-            "snippet": "The BBC's Asma Khalid looks at how the two chambers of the US Congress could put an end to the months-long conflict, which began in February.",
             "isNew": true
           },
           {
@@ -665,36 +752,36 @@
         "new_count": 6,
         "articles": [
           {
-            "title": "Rubio warns of growing Russia-Ukraine war spillover threats",
-            "link": "https://www.aljazeera.com/news/2026/12/2/rubio-warns-of-growing-russia-ukraine-war-spillover-threats?traffic_source=rss",
-            "source": "aljazeera",
+            "title": "Race to form new Israeli governing coalition hit by ultimatum",
+            "link": "https://www.bbc.co.uk/news/articles/cxr5g723j55ro?at_medium=RSS&at_campaign=rss",
+            "source": "bbc",
             "sources": [
-              "aljazeera"
+              "bbc"
             ],
-            "pubDate": "Wed, 02 Dec 2026 12:17:05 +0000",
-            "snippet": "The US secretary of state says at NATO meeting that any broader conflict would pose &#039;almost unimaginable&#039; dangers.",
+            "pubDate": "Thu, 03 Dec 2026 13:51:18 GMT",
+            "snippet": "Naftali Bennett says he will not join a government that relies on an Arab party's support and set tough conditions for ultra-Orthodox Jewish parties to join.",
             "isNew": true
           },
           {
-            "title": "Pressure on Hezbollah as Lebanon gov’t refers explosives case to court",
-            "link": "https://www.aljazeera.com/features/2026/12/2/pressure-on-hezbollah-as-beirut-refers-explosives-case-to-judicial-council?traffic_source=rss",
+            "title": "Sudan welcomes UAE’s Quad exit, calls for end to ‘interference’ in affairs",
+            "link": "https://www.aljazeera.com/news/2026/12/3/sudan-welcomes-uaes-quad-exit-calls-for-end-to-interference-in-affairs?traffic_source=rss",
             "source": "aljazeera",
             "sources": [
               "aljazeera"
             ],
-            "pubDate": "Wed, 02 Dec 2026 11:31:45 +0000",
-            "snippet": "Hezbollah is under pressure from Israel and the Lebanese government, who have restricted their freedom of movement.",
+            "pubDate": "Thu, 03 Dec 2026 11:26:56 +0000",
+            "snippet": "Sudan says Abu Dhabi’s withdrawal would allow Khartoum to engage more positively with the group&#039;s remaining members.",
             "isNew": true
           },
           {
-            "title": "UAE withdraws from Quad group set up to end war in Sudan",
-            "link": "https://www.aljazeera.com/news/2026/12/2/uae-withdraws-from-quad-group-set-up-to-end-war-in-sudan?traffic_source=rss",
-            "source": "aljazeera",
+            "title": "Lebanon’s Push to Disarm Hezbollah Spills Into Beirut’s Streets",
+            "link": "https://www.nytimes.com/2026/12/02/world/middleeast/lebanon-hezbollah-beirut-protests.html",
+            "source": "nytimes",
             "sources": [
-              "aljazeera"
+              "nytimes"
             ],
-            "pubDate": "Wed, 02 Dec 2026 08:59:25 +0000",
-            "snippet": "The four-country Quad ⁠group set up to end the war in Sudan also included the US, Saudi Arabia, and Egypt.",
+            "pubDate": "Wed, 02 Dec 2026 18:23:29 +0000",
+            "snippet": "Supporters of Hezbollah, the Iranian-backed militia, blocked roads and clashed with the police after the government escalated efforts to rein it in.",
             "isNew": true
           },
           {
@@ -741,14 +828,25 @@
         "new_count": 5,
         "articles": [
           {
-            "title": "Gaza storm live: 20,000 tents flooded, 2,000 buildings at risk of collapse",
-            "link": "https://www.aljazeera.com/news/liveblog/2026/12/2/gaza-storm-live-enclave-facing-worsening-humanitarian-situation?traffic_source=rss",
+            "title": "Eighty UK MPs sign motion demanding gov’t urgently act to get aid into Gaza",
+            "link": "https://www.aljazeera.com/news/2026/12/3/eighty-uk-mps-sign-motion-demanding-govt-urgently-act-to-get-aid-into-gaza?traffic_source=rss",
             "source": "aljazeera",
             "sources": [
               "aljazeera"
             ],
-            "pubDate": "Wed, 02 Dec 2026 07:42:12 +0000",
-            "snippet": "A winter storm deepens Gaza&#039;s crisis, leaving displaced families struggling with tents amid relentless war impacts.",
+            "pubDate": "Thu, 03 Dec 2026 14:56:18 +0000",
+            "snippet": "Motion also calls for sanctions on every Israeli official responsible for blocking humanitarian deliveries.",
+            "isNew": true
+          },
+          {
+            "title": "‘Tragedy’: Rains flood tents, hospitals in Gaza amid Israeli aid curbs",
+            "link": "https://www.aljazeera.com/news-analysis/2026/12/3/tragedy-rains-flood-tents-hospitals-in-gaza-amid-israeli-aid-curbs?traffic_source=rss",
+            "source": "aljazeera",
+            "sources": [
+              "aljazeera"
+            ],
+            "pubDate": "Thu, 03 Dec 2026 13:52:13 +0000",
+            "snippet": "Aid pleas go unanswered as Gaza reels from torrential rain, resulting in collapsed shelters and overwhelmed hospitals.",
             "isNew": true
           },
           {
@@ -760,17 +858,6 @@
             ],
             "pubDate": "Sun, 29 Nov 2026 13:33:07 +0000",
             "snippet": "Prime Minister Benjamin Netanyahu of Israel said he would give Gadi Eisenkot, the man trying to oust him, a first turn as prime minister if they formed a government together.",
-            "isNew": true
-          },
-          {
-            "title": "Opposition Makes Progress Toward Ousting Netanyahu, Party Leader Says",
-            "link": "https://www.nytimes.com/2026/11/25/world/middleeast/israel-opposition-netanyahu-new-government.html",
-            "source": "nytimes",
-            "sources": [
-              "nytimes"
-            ],
-            "pubDate": "Wed, 25 Nov 2026 18:12:36 +0000",
-            "snippet": "Gadi Eisenkot, a former military chief, has set Dec. 6 as the deadline to form a new Israeli government. His ally, Avigdor Liberman, said Mr. Eisenkot was on track.",
             "isNew": true
           },
           {
@@ -798,6 +885,59 @@
         ]
       },
       {
+        "category_id": "economy",
+        "category_name": "경제 영향",
+        "category_icon": "📊",
+        "count": 4,
+        "new_count": 4,
+        "articles": [
+          {
+            "title": "Trump’s cyber chief pick bought Oracle shares before announcing $7bn deal",
+            "link": "https://www.aljazeera.com/news/2026/12/3/trumps-cyber-chief-pick-bought-oracle-shares-before-announcing-7bn-deal?traffic_source=rss",
+            "source": "aljazeera",
+            "sources": [
+              "aljazeera"
+            ],
+            "pubDate": "Thu, 03 Dec 2026 11:50:06 +0000",
+            "snippet": "An ethics official cautioned Kirsten Davies six times as she traded stocks. Then Trump offered her a promotion.",
+            "isNew": true
+          },
+          {
+            "title": "Can Iran break the US economic blockade using the regional ECO group?",
+            "link": "https://www.aljazeera.com/news/2026/12/3/can-iran-break-the-us-economic-blockade-using-the-regional-eco-group?traffic_source=rss",
+            "source": "aljazeera",
+            "sources": [
+              "aljazeera"
+            ],
+            "pubDate": "Thu, 03 Dec 2026 10:46:53 +0000",
+            "snippet": "Iran eyes stronger economic ties with neighbours via ECO to offset maritime trade disruptions caused by US restrictions.",
+            "isNew": true
+          },
+          {
+            "title": "EU force boards suspected Russian 'shadow fleet' ship in Arabian Sea",
+            "link": "https://www.bbc.co.uk/news/articles/ckvg2j1ze5xzo?at_medium=RSS&at_campaign=rss",
+            "source": "bbc",
+            "sources": [
+              "bbc"
+            ],
+            "pubDate": "Wed, 02 Dec 2026 13:50:57 GMT",
+            "snippet": "Analysis of shipping data by BBC Verify shows the tanker also has longstanding links with Iran.",
+            "isNew": true
+          },
+          {
+            "title": "The U.S. Is Trying to Keep the Strait of Hormuz Open. China Is Benefiting.",
+            "link": "https://www.nytimes.com/2026/12/02/business/energy-environment/us-strait-of-hormuz-china.html",
+            "source": "nytimes",
+            "sources": [
+              "nytimes"
+            ],
+            "pubDate": "Wed, 02 Dec 2026 10:02:23 +0000",
+            "snippet": "China’s imports of oil through the strait were higher than before the war. Oil flows to India and South Korea have also bounced back.",
+            "isNew": true
+          }
+        ]
+      },
+      {
         "category_id": "other",
         "category_name": "기타",
         "category_icon": "📰",
@@ -805,25 +945,25 @@
         "new_count": 4,
         "articles": [
           {
-            "title": "Why Britain’s stepping up war readiness, and what that means",
-            "link": "https://www.aljazeera.com/news/2026/12/2/why-britains-stepping-up-war-readiness-and-what-that-means?traffic_source=rss",
+            "title": "Spotify Wrapped sparks backlash over data and links to Israel and ICE",
+            "link": "https://www.aljazeera.com/video/newsfeed/2026/12/3/spotify-wrapped-sparks-backlash-over-data-and-links-to-israel-and-ice?traffic_source=rss",
             "source": "aljazeera",
             "sources": [
               "aljazeera"
             ],
-            "pubDate": "Wed, 02 Dec 2026 12:26:29 +0000",
-            "snippet": "The UK has a new Defence Finance and Investment Strategy which includes establishing a new Defence Investment Unit.",
+            "pubDate": "Thu, 03 Dec 2026 13:49:40 +0000",
+            "snippet": "As Spotify Wrapped dominates social media, the platform faces criticism over data privacy, its links to ICE and Israel.",
             "isNew": true
           },
           {
-            "title": "What happens to Warren Buffett’s $160bn fortune after his death?",
-            "link": "https://www.aljazeera.com/news/2026/12/2/what-happens-to-warren-buffetts-160bn-fortune-after-his-death?traffic_source=rss",
+            "title": "‘Strongest El Nino on record’ to peak in December-January, UN warns",
+            "link": "https://www.aljazeera.com/news/2026/12/3/strongest-el-nino-on-record-to-peak-in-december-and-january-un-warns?traffic_source=rss",
             "source": "aljazeera",
             "sources": [
               "aljazeera"
             ],
-            "pubDate": "Wed, 02 Dec 2026 09:41:06 +0000",
-            "snippet": "Warren Buffett has died at 96, leaving a fortune to be distributed by his three children to family foundations by 2034.",
+            "pubDate": "Thu, 03 Dec 2026 12:01:23 +0000",
+            "snippet": "Strongest El Nino event since modern records began is expected to persist well into next year, UN weather agency warns.",
             "isNew": true
           },
           {
@@ -851,43 +991,23 @@
         ]
       },
       {
-        "category_id": "economy",
-        "category_name": "경제 영향",
-        "category_icon": "📊",
+        "category_id": "diplomacy",
+        "category_name": "외교/협상",
+        "category_icon": "🤝",
         "count": 2,
         "new_count": 2,
         "articles": [
           {
-            "title": "The U.S. Is Trying to Keep the Strait of Hormuz Open. China Is Benefiting.",
-            "link": "https://www.nytimes.com/2026/12/02/business/energy-environment/us-strait-of-hormuz-china.html",
-            "source": "nytimes",
+            "title": "Bennett’s party dumps him: What it means for Eisenkot, Israel gov’t talks",
+            "link": "https://www.aljazeera.com/news/2026/12/3/bennetts-party-dumps-him-what-it-means-for-eisenkot-israel-govt-talks?traffic_source=rss",
+            "source": "aljazeera",
             "sources": [
-              "nytimes"
+              "aljazeera"
             ],
-            "pubDate": "Wed, 02 Dec 2026 10:02:23 +0000",
-            "snippet": "China’s imports of oil through the strait were higher than before the war. Oil flows to India and South Korea have also bounced back.",
+            "pubDate": "Thu, 03 Dec 2026 12:31:55 +0000",
+            "snippet": "Bennett&#039;s veto leaves Eisenkot with shrinking options to unseat Netanyahu.",
             "isNew": true
           },
-          {
-            "title": "Judges in Israel Suggest Dropping Key Corruption Case Against Netanyahu",
-            "link": "https://www.nytimes.com/2026/11/25/world/middleeast/judges-israel-corruption-case-netanyahu.html",
-            "source": "nytimes",
-            "sources": [
-              "nytimes"
-            ],
-            "pubDate": "Thu, 26 Nov 2026 21:23:06 +0000",
-            "snippet": "Prime Minister Benjamin Netanyahu is accused of bribery, fraud and breach of trust in a long-running trial that has divided the country. He denies all wrongdoing.",
-            "isNew": true
-          }
-        ]
-      },
-      {
-        "category_id": "diplomacy",
-        "category_name": "외교/협상",
-        "category_icon": "🤝",
-        "count": 1,
-        "new_count": 1,
-        "articles": [
           {
             "title": "Israeli leadership rivals discuss differences but no more talks planned, reports say",
             "link": "https://www.bbc.co.uk/news/articles/c862pnqlx73wo?at_medium=RSS&at_campaign=rss",
@@ -905,127 +1025,82 @@
     "recent_30min": {
       "total_new": 50,
       "by_category": {
-        "other": {
-          "count": 5,
+        "politics": {
+          "count": 8,
           "titles": [
             {
-              "title": "Why Britain’s stepping up war readiness, and what that means",
-              "link": "https://www.aljazeera.com/news/2026/12/2/why-britains-stepping-up-war-readiness-and-what-that-means?traffic_source=rss",
-              "source": "aljazeera"
-            },
-            {
-              "title": "What happens to Warren Buffett’s $160bn fortune after his death?",
-              "link": "https://www.aljazeera.com/news/2026/12/2/what-happens-to-warren-buffetts-160bn-fortune-after-his-death?traffic_source=rss",
-              "source": "aljazeera"
-            },
-            {
-              "title": "New Israeli government is opportunity for reset, Unrwa chief tells BBC",
-              "link": "https://www.bbc.co.uk/news/articles/cm2l5pxvw0xlo?at_medium=RSS&at_campaign=rss",
-              "source": "bbc"
-            },
-            {
-              "title": "US midterm results spark fears in Israel over future of two countries' ties",
-              "link": "https://www.bbc.co.uk/news/articles/cx30ee8018lvo?at_medium=RSS&at_campaign=rss",
-              "source": "bbc"
-            },
-            {
-              "title": "Iran",
-              "link": "https://www.cnn.com/specials/middleeast/iran?utm_source=section",
-              "source": "cnn"
-            }
-          ]
-        },
-        "regional": {
-          "count": 7,
-          "titles": [
-            {
-              "title": "Rubio warns of growing Russia-Ukraine war spillover threats",
-              "link": "https://www.aljazeera.com/news/2026/12/2/rubio-warns-of-growing-russia-ukraine-war-spillover-threats?traffic_source=rss",
-              "source": "aljazeera"
-            },
-            {
-              "title": "Pressure on Hezbollah as Lebanon gov’t refers explosives case to court",
-              "link": "https://www.aljazeera.com/features/2026/12/2/pressure-on-hezbollah-as-beirut-refers-explosives-case-to-judicial-council?traffic_source=rss",
-              "source": "aljazeera"
-            },
-            {
-              "title": "UAE withdraws from Quad group set up to end war in Sudan",
-              "link": "https://www.aljazeera.com/news/2026/12/2/uae-withdraws-from-quad-group-set-up-to-end-war-in-sudan?traffic_source=rss",
-              "source": "aljazeera"
-            },
-            {
-              "title": "Israel Likely Committed War Crimes in Lebanon During War With Hezbollah, U.N. Investigation Says",
-              "link": "https://www.nytimes.com/2026/12/01/world/middleeast/israel-war-crimes-lebanon-un.html",
+              "title": "Eisenkot Overcomes Political Snag in Israel in Effort to Oust Netanyahu",
+              "link": "https://www.nytimes.com/2026/12/03/world/middleeast/israel-eisenkot-bennett.html",
               "source": "nytimes"
             },
             {
-              "title": "UN says Israel and Hezbollah may have committed war crimes in Lebanon conflict",
-              "link": "https://www.bbc.co.uk/news/articles/cqj6l9z18rn5o?at_medium=RSS&at_campaign=rss",
-              "source": "bbc"
+              "title": "Trump denies planning to fire ‘smart’ and ‘tough’ defence secretary Hegseth",
+              "link": "https://www.aljazeera.com/news/2026/12/3/trump-denies-planning-to-fire-smart-and-tough-defence-secretary-hegseth?traffic_source=rss",
+              "source": "aljazeera"
+            },
+            {
+              "title": "Amid Trump attacks, Nobel Prize panel shake-up puts Israel critic in charge",
+              "link": "https://www.aljazeera.com/news-analysis/2026/12/3/amid-trump-attacks-norway-nobel-panel-shakeup-puts-israel-critic-in-charge?traffic_source=rss",
+              "source": "aljazeera"
+            },
+            {
+              "title": "Israel’s Eisenkot Poised to Form New Government Without Netanyahu",
+              "link": "https://www.nytimes.com/2026/12/01/world/middleeast/eisenkot-coalition-forming-new-government.html",
+              "source": "nytimes"
+            },
+            {
+              "title": "Held Back on Gaza Deal, Trump Convenes Board of Peace",
+              "link": "https://www.nytimes.com/2026/11/30/world/middleeast/gaza-board-of-peace-trump.html",
+              "source": "nytimes"
             }
           ]
         },
         "military": {
-          "count": 22,
+          "count": 19,
           "titles": [
             {
-              "title": "Pope Leo condemns ‘racist’ settler attacks on Palestinian churches",
-              "link": "https://www.aljazeera.com/news/2026/12/2/pope-leo-condemns-racist-settler-attacks-on-palestinian-churches?traffic_source=rss",
+              "title": "Flydubai resumes flights to Israel after ‘terrorist’ axe attack on board",
+              "link": "https://www.aljazeera.com/news/2026/12/3/flydubai-resumes-flights-to-israel-after-terrorist-axe-attack-on-board?traffic_source=rss",
               "source": "aljazeera"
             },
             {
-              "title": "Israel’s ‘religious war’ threatens Christian survival in the Holy Land",
-              "link": "https://www.aljazeera.com/opinions/2026/12/2/israels-religious-war-threatens-christian-survival-in-the-holy-land?traffic_source=rss",
+              "title": "Four injured in Riyadh after Houthi missile intercepted",
+              "link": "https://www.aljazeera.com/video/newsfeed/2026/12/3/four-injured-in-riyadh-after-houthi-missile-intercepted?traffic_source=rss",
               "source": "aljazeera"
             },
             {
-              "title": "At least six killed in Russian strike on Ukraine’s Kharkiv",
-              "link": "https://www.aljazeera.com/news/2026/12/2/russia-says-more-than-850-drones-shot-down-in-massive-ukrainian-attack?traffic_source=rss",
+              "title": "Four killed in Russian attack on Kyiv shopping centre",
+              "link": "https://www.aljazeera.com/news/2026/12/3/four-killed-in-russian-attack-on-kyiv-shopping-centre?traffic_source=rss",
               "source": "aljazeera"
             },
             {
-              "title": "Jerusalem bishop fears ‘religious war’ after church attacks",
-              "link": "https://www.aljazeera.com/video/newsfeed/2026/12/2/jerusalem-bishop-fears-religious-war-after-church-attacks?traffic_source=rss",
+              "title": "UNRWA chief says agency fired 70 Gaza workers over risk of Israeli attacks",
+              "link": "https://www.aljazeera.com/news/2026/12/3/unrwa-chief-says-agency-fired-70-gaza-workers-over-risk-of-israeli-attacks?traffic_source=rss",
               "source": "aljazeera"
             },
             {
-              "title": "From the ruins of Bara and al-Obeid, Sudan’s shifting front lines",
-              "link": "https://www.aljazeera.com/news/2026/12/2/from-the-ruins-of-bara-sudans-shifting-front?traffic_source=rss",
-              "source": "aljazeera"
-            }
-          ]
-        },
-        "economy": {
-          "count": 2,
-          "titles": [
-            {
-              "title": "The U.S. Is Trying to Keep the Strait of Hormuz Open. China Is Benefiting.",
-              "link": "https://www.nytimes.com/2026/12/02/business/energy-environment/us-strait-of-hormuz-china.html",
-              "source": "nytimes"
-            },
-            {
-              "title": "Judges in Israel Suggest Dropping Key Corruption Case Against Netanyahu",
-              "link": "https://www.nytimes.com/2026/11/25/world/middleeast/judges-israel-corruption-case-netanyahu.html",
+              "title": "Iran Strikes Ships and U.S. Drones in Hormuz as Trump Weighs Next Move",
+              "link": "https://www.nytimes.com/2026/12/02/us/politics/iran-trump-iran-war-hormuz.html",
               "source": "nytimes"
             }
           ]
         },
         "humanitarian": {
-          "count": 6,
+          "count": 5,
           "titles": [
             {
-              "title": "Gaza storm live: 20,000 tents flooded, 2,000 buildings at risk of collapse",
-              "link": "https://www.aljazeera.com/news/liveblog/2026/12/2/gaza-storm-live-enclave-facing-worsening-humanitarian-situation?traffic_source=rss",
+              "title": "Eighty UK MPs sign motion demanding gov’t urgently act to get aid into Gaza",
+              "link": "https://www.aljazeera.com/news/2026/12/3/eighty-uk-mps-sign-motion-demanding-govt-urgently-act-to-get-aid-into-gaza?traffic_source=rss",
+              "source": "aljazeera"
+            },
+            {
+              "title": "‘Tragedy’: Rains flood tents, hospitals in Gaza amid Israeli aid curbs",
+              "link": "https://www.aljazeera.com/news-analysis/2026/12/3/tragedy-rains-flood-tents-hospitals-in-gaza-amid-israeli-aid-curbs?traffic_source=rss",
               "source": "aljazeera"
             },
             {
               "title": "Netanyahu, Under Pressure, Offers Rival Lead in Unity Government",
               "link": "https://www.nytimes.com/2026/11/28/world/middleeast/israel-netanyahu-eisenkot-unity-government.html",
-              "source": "nytimes"
-            },
-            {
-              "title": "Opposition Makes Progress Toward Ousting Netanyahu, Party Leader Says",
-              "link": "https://www.nytimes.com/2026/11/25/world/middleeast/israel-opposition-netanyahu-new-government.html",
               "source": "nytimes"
             },
             {
@@ -1040,39 +1115,69 @@
             }
           ]
         },
-        "politics": {
-          "count": 6,
+        "regional": {
+          "count": 7,
           "titles": [
             {
-              "title": "Israel’s Eisenkot Poised to Form New Government Without Netanyahu",
-              "link": "https://www.nytimes.com/2026/12/01/world/middleeast/eisenkot-coalition-forming-new-government.html",
-              "source": "nytimes"
-            },
-            {
-              "title": "Held Back on Gaza Deal, Trump Convenes Board of Peace",
-              "link": "https://www.nytimes.com/2026/11/30/world/middleeast/gaza-board-of-peace-trump.html",
-              "source": "nytimes"
-            },
-            {
-              "title": "Desperate appeals from women on death row in Iran after protests",
-              "link": "https://www.bbc.co.uk/news/articles/cm8x0ve4yd7wo?at_medium=RSS&at_campaign=rss",
+              "title": "Race to form new Israeli governing coalition hit by ultimatum",
+              "link": "https://www.bbc.co.uk/news/articles/cxr5g723j55ro?at_medium=RSS&at_campaign=rss",
               "source": "bbc"
             },
             {
-              "title": "Could Democrats in Congress end the war in Iran?",
-              "link": "https://www.bbc.co.uk/news/videos/cqg7xkv1rze1o?at_medium=RSS&at_campaign=rss",
+              "title": "Sudan welcomes UAE’s Quad exit, calls for end to ‘interference’ in affairs",
+              "link": "https://www.aljazeera.com/news/2026/12/3/sudan-welcomes-uaes-quad-exit-calls-for-end-to-interference-in-affairs?traffic_source=rss",
+              "source": "aljazeera"
+            },
+            {
+              "title": "Lebanon’s Push to Disarm Hezbollah Spills Into Beirut’s Streets",
+              "link": "https://www.nytimes.com/2026/12/02/world/middleeast/lebanon-hezbollah-beirut-protests.html",
+              "source": "nytimes"
+            },
+            {
+              "title": "Israel Likely Committed War Crimes in Lebanon During War With Hezbollah, U.N. Investigation Says",
+              "link": "https://www.nytimes.com/2026/12/01/world/middleeast/israel-war-crimes-lebanon-un.html",
+              "source": "nytimes"
+            },
+            {
+              "title": "UN says Israel and Hezbollah may have committed war crimes in Lebanon conflict",
+              "link": "https://www.bbc.co.uk/news/articles/cqj6l9z18rn5o?at_medium=RSS&at_campaign=rss",
+              "source": "bbc"
+            }
+          ]
+        },
+        "other": {
+          "count": 4,
+          "titles": [
+            {
+              "title": "Spotify Wrapped sparks backlash over data and links to Israel and ICE",
+              "link": "https://www.aljazeera.com/video/newsfeed/2026/12/3/spotify-wrapped-sparks-backlash-over-data-and-links-to-israel-and-ice?traffic_source=rss",
+              "source": "aljazeera"
+            },
+            {
+              "title": "‘Strongest El Nino on record’ to peak in December-January, UN warns",
+              "link": "https://www.aljazeera.com/news/2026/12/3/strongest-el-nino-on-record-to-peak-in-december-and-january-un-warns?traffic_source=rss",
+              "source": "aljazeera"
+            },
+            {
+              "title": "New Israeli government is opportunity for reset, Unrwa chief tells BBC",
+              "link": "https://www.bbc.co.uk/news/articles/cm2l5pxvw0xlo?at_medium=RSS&at_campaign=rss",
               "source": "bbc"
             },
             {
-              "title": "How could Israel break election deadlock? Here are four scenarios",
-              "link": "https://www.bbc.co.uk/news/articles/cm62y46d97wwo?at_medium=RSS&at_campaign=rss",
+              "title": "US midterm results spark fears in Israel over future of two countries' ties",
+              "link": "https://www.bbc.co.uk/news/articles/cx30ee8018lvo?at_medium=RSS&at_campaign=rss",
               "source": "bbc"
             }
           ]
         },
         "diplomacy": {
-          "count": 2,
+          "count": 3,
           "titles": [
+            {
+              "title": "Bennett’s party dumps him: What it means for Eisenkot, Israel gov’t talks",
+              "link": "https://www.aljazeera.com/news/2026/12/3/bennetts-party-dumps-him-what-it-means-for-eisenkot-israel-govt-talks?traffic_source=rss",
+              "source": "aljazeera"
+            },
             {
               "title": "No Sign of Unity Deal in Israel as Netanyahu-Eisenkot Talks End",
               "link": "https://www.nytimes.com/2026/11/29/world/middleeast/unity-government-talks-netanyahu-eisenkot.html",
@@ -1082,6 +1187,31 @@
               "title": "Israeli leadership rivals discuss differences but no more talks planned, reports say",
               "link": "https://www.bbc.co.uk/news/articles/c862pnqlx73wo?at_medium=RSS&at_campaign=rss",
               "source": "bbc"
+            }
+          ]
+        },
+        "economy": {
+          "count": 4,
+          "titles": [
+            {
+              "title": "Trump’s cyber chief pick bought Oracle shares before announcing $7bn deal",
+              "link": "https://www.aljazeera.com/news/2026/12/3/trumps-cyber-chief-pick-bought-oracle-shares-before-announcing-7bn-deal?traffic_source=rss",
+              "source": "aljazeera"
+            },
+            {
+              "title": "Can Iran break the US economic blockade using the regional ECO group?",
+              "link": "https://www.aljazeera.com/news/2026/12/3/can-iran-break-the-us-economic-blockade-using-the-regional-eco-group?traffic_source=rss",
+              "source": "aljazeera"
+            },
+            {
+              "title": "EU force boards suspected Russian 'shadow fleet' ship in Arabian Sea",
+              "link": "https://www.bbc.co.uk/news/articles/ckvg2j1ze5xzo?at_medium=RSS&at_campaign=rss",
+              "source": "bbc"
+            },
+            {
+              "title": "The U.S. Is Trying to Keep the Strait of Hormuz Open. China Is Benefiting.",
+              "link": "https://www.nytimes.com/2026/12/02/business/energy-environment/us-strait-of-hormuz-china.html",
+              "source": "nytimes"
             }
           ]
         }
@@ -1175,50 +1305,67 @@
     }
   ],
   "economic_indicators": {
-    "VIX": {
-      "price": 19.27,
-      "change": 0.01,
-      "changePercent": 0.05,
-      "prev": 19.26
-    },
     "GOLD": {
-      "price": 3659.9,
-      "change": 32.2,
-      "changePercent": 0.89,
-      "prev": 3627.7
+      "price": 3784.4,
+      "change": 104.9,
+      "changePercent": 2.85,
+      "prev": 3679.5
     },
     "BRENT": {
-      "price": 96.02,
-      "change": 1.23,
-      "changePercent": 1.3,
-      "prev": 94.79
+      "price": 90.62,
+      "change": -4.71,
+      "changePercent": -4.94,
+      "prev": 95.33
     },
-    "US10Y": {
-      "price": 5.05,
-      "change": 0.13,
-      "changePercent": 2.64,
-      "prev": 4.92
-    },
-    "DXY": {
-      "price": 104.75,
-      "change": 0.03,
-      "changePercent": 0.03,
-      "prev": 104.72
+    "VIX": {
+      "price": 19.4,
+      "change": 1.02,
+      "changePercent": 5.55,
+      "prev": 18.38
     },
     "US2Y": {
       "price": 4.21,
-      "change": 0.06,
-      "changePercent": 1.45,
-      "prev": 4.15
+      "change": -0.01,
+      "changePercent": -0.24,
+      "prev": 4.22
     },
     "WTI": {
-      "price": 87.68,
-      "change": 1.27,
-      "changePercent": 1.47,
-      "prev": 86.41
+      "price": 84.95,
+      "change": -2.04,
+      "changePercent": -2.35,
+      "prev": 86.99
+    },
+    "DXY": {
+      "price": 104.97,
+      "change": 0.13,
+      "changePercent": 0.12,
+      "prev": 104.84
+    },
+    "US10Y": {
+      "price": 5.07,
+      "change": -0.01,
+      "changePercent": -0.2,
+      "prev": 5.08
     }
   },
-  "critical_events": [],
+  "critical_events": [
+    {
+      "id": "unilateral_deescalation",
+      "name": "일방적 전투 축소/자제 선언",
+      "severity": "high",
+      "confidence": 0.6666666666666666,
+      "matchCount": 2,
+      "direction": "shorten"
+    },
+    {
+      "id": "capital_attack",
+      "name": "수도 직접 공격/포위",
+      "severity": "high",
+      "confidence": 0.6666666666666666,
+      "matchCount": 2,
+      "direction": "shorten"
+    }
+  ],
   "feeds_loaded": 6,
   "feeds_total": 8
 }
