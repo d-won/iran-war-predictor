@@ -1,12 +1,12 @@
 {
-  "timestamp": "2026-12-25T00:33:21.042Z",
+  "timestamp": "2026-12-25T07:21:03.347Z",
   "war_day": 300,
   "probabilities": {
-    "1개월 내 (~3월)": 16,
-    "2~3개월 (4~5월)": 34,
-    "4~6개월 (6~8월)": 28.5,
-    "7~12개월 (9월~27/2월)": 15.7,
-    "1년 초과": 5.8
+    "1개월 내 (~3월)": 20.2,
+    "2~3개월 (4~5월)": 36.9,
+    "4~6개월 (6~8월)": 27.8,
+    "7~12개월 (9월~27/2월)": 11.8,
+    "1년 초과": 3.3
   },
   "factors": [
     {
@@ -45,9 +45,9 @@
       "decay": 0.4
     },
     {
-      "factor": "확전 뉴스 우세 (확전8:휴전6)",
-      "impact": "전쟁 장기화 가능성 (확전비율 57%)",
-      "weight": "+0.02%p (4~6개월)",
+      "factor": "확전 뉴스 우세 (확전8:휴전4)",
+      "impact": "전쟁 장기화 가능성 (확전비율 67%)",
+      "weight": "+0.03%p (4~6개월)",
       "direction": "lengthen",
       "detail": "언론에서 휴전보다 확전을 더 많이 보도하고 있습니다.",
       "keywords": [
@@ -164,11 +164,11 @@
       "decay": 1
     },
     {
-      "factor": "협상/외교 뉴스 6건 감지",
+      "factor": "협상/외교 뉴스 8건 감지",
       "impact": "외교적 해결 움직임 포착",
-      "weight": "+0.01%p (1개월내), +0.01%p (2~3개월)",
+      "weight": "+0.02%p (1개월내), +0.01%p (2~3개월)",
       "direction": "shorten",
-      "detail": "실시간 뉴스에서 협상 관련 기사 6건이 감지되었습니다.",
+      "detail": "실시간 뉴스에서 협상 관련 기사 8건이 감지되었습니다.",
       "keywords": [
         "negotiat",
         "talks",
@@ -181,11 +181,11 @@
       "decay": 1
     },
     {
-      "factor": "지역 확산 뉴스 16건 감지",
-      "impact": "주변국 대규모 연루 → 장기화 위험 높음",
-      "weight": "+0.02%p (4~6개월), +0.02%p (7~12개월)",
+      "factor": "지역 확산 뉴스 12건 감지",
+      "impact": "주변국 연루 확대로 장기화 위험",
+      "weight": "+0.01%p (4~6개월), +0.01%p (7~12개월)",
       "direction": "lengthen",
-      "detail": "주변국을 언급하는 기사 16건이 감지되었습니다.",
+      "detail": "주변국을 언급하는 기사 12건이 감지되었습니다.",
       "keywords": [
         "saudi",
         "uae",
@@ -232,6 +232,60 @@
       "applied": "2026-03-03",
       "active": true,
       "decay": 0.3
+    },
+    {
+      "factor": "[중대 이벤트] 교전국 정권 붕괴/쿠데타",
+      "impact": "교전국 정권 붕괴 또는 쿠데타. 이라크(2003): 바그다드 함락 후 3주 내 주요 전투 종료. 리비아(2011): 트리폴리 함락 후 2개월 내 종전.",
+      "weight": "+6.7%p (1개월내), +5.3%p (2~3개월), +1.3%p (4~6개월), -3.3%p (7~12개월), -2.7%p (1년초과)",
+      "direction": "shorten",
+      "detail": "교전국 정권 붕괴 또는 쿠데타. 이라크(2003): 바그다드 함락 후 3주 내 주요 전투 종료. 리비아(2011): 트리폴리 함락 후 2개월 내 종전.\n\n신뢰도: 높음 (67%), 관련 기사 2건 감지.\n관련: Trump says Rubio talks to Cuba ‘a lot’, calls island a ‘failed nation’",
+      "keywords": [
+        "regime",
+        "collaps",
+        "regime",
+        "fall",
+        "government",
+        "fall",
+        "capital",
+        "fall",
+        "capital",
+        "captur",
+        "coup",
+        "detat",
+        "government",
+        "overthrow",
+        "regime",
+        "change"
+      ],
+      "applied": "2026-12-25",
+      "active": true,
+      "severity": "critical"
+    },
+    {
+      "factor": "[중대 이벤트] 대규모 인도주의 위기",
+      "impact": "대규모 인도주의 위기. 국제사회 개입 압력 증가. 코소보(1999): 난민 위기가 NATO 작전 가속화. 인도적 위기는 국제 종전 압력을 2~3배 강화.",
+      "weight": "+1.3%p (1개월내), +2.7%p (2~3개월), +0.7%p (4~6개월), -0.7%p (7~12개월), -0.7%p (1년초과)",
+      "direction": "shorten",
+      "detail": "대규모 인도주의 위기. 국제사회 개입 압력 증가. 코소보(1999): 난민 위기가 NATO 작전 가속화. 인도적 위기는 국제 종전 압력을 2~3배 강화.\n\n신뢰도: 높음 (67%), 관련 기사 2건 감지.\n관련: Gaza’s Christians mark fourth Christmas amid genocide",
+      "keywords": [
+        "humanitarian",
+        "catastroph",
+        "civilian",
+        "massacre",
+        "genocide",
+        "refugee",
+        "crisis",
+        "humanitarian",
+        "crisis",
+        "war crime",
+        "evidence",
+        "civilian death",
+        "thousand",
+        "ethnic cleansing"
+      ],
+      "applied": "2026-12-25",
+      "active": true,
+      "severity": "high"
     },
     {
       "factor": "[중대 이벤트] 전선 확대/신규 참전국",
@@ -308,18 +362,150 @@
     }
   ],
   "news_signals": {
-    "ceasefire_mentions": 6,
+    "ceasefire_mentions": 4,
     "escalation_mentions": 8,
-    "negotiation_mentions": 6,
+    "negotiation_mentions": 8,
     "casualty_mentions": 8,
-    "peace_mentions": 12,
-    "regional_spread": 16,
+    "peace_mentions": 10,
+    "regional_spread": 12,
     "total_articles": 50,
     "new_articles": 50,
     "unique_events": 48,
     "duplicates_removed": 2
   },
   "latest_news": [
+    {
+      "title": "Peru landslide death toll climbs to 64 as rescue operations continue",
+      "link": "https://www.aljazeera.com/news/2026/12/25/peru-landslide-death-toll-climbs-to-64-as-rescue-operations-continue?traffic_source=rss",
+      "pubDate": "Fri, 25 Dec 2026 06:55:02 +0000",
+      "source": "aljazeera",
+      "snippet": "The landslide is the second in as many weeks to strike the country, following heavy rains linked to El Nino phenomenon.",
+      "isNew": true,
+      "_sourceCount": 1,
+      "_isDuplicated": false,
+      "_clusterSize": 1,
+      "_isDuplicate": false
+    },
+    {
+      "title": "Did Iran use smuggled Nvidia chips on its drones to target US bases?",
+      "link": "https://www.aljazeera.com/news/2026/12/25/did-iran-use-smuggled-nvidia-chips-on-its-drones-to-target-us-bases?traffic_source=rss",
+      "pubDate": "Fri, 25 Dec 2026 06:47:54 +0000",
+      "source": "aljazeera",
+      "snippet": "Nvidia chips have found their way into Iran despite a US ban on semiconductor sales to Tehran, the NY Times reports.",
+      "isNew": true,
+      "_sourceCount": 1,
+      "_isDuplicated": false,
+      "_clusterSize": 1,
+      "_isDuplicate": false
+    },
+    {
+      "title": "A Ukrainian soldier prays for peace on Christmas",
+      "link": "https://www.aljazeera.com/video/newsfeed/2026/12/25/25-12-clip-ukrainian-soldier-truce?traffic_source=rss",
+      "pubDate": "Fri, 25 Dec 2026 05:47:58 +0000",
+      "source": "aljazeera",
+      "snippet": "A 37-year-old Ukrainian soldier with the callsign &quot;Loki&quot; says his greatest Christmas wish is for the war to end.",
+      "isNew": true,
+      "_sourceCount": 1,
+      "_isDuplicated": false,
+      "_clusterSize": 1,
+      "_isDuplicate": false
+    },
+    {
+      "title": "Khartoum’s Christians look to church for hope after years of Sudan war",
+      "link": "https://www.aljazeera.com/news/2026/12/25/khartoums-christians-look-to-church-for-hope-after-years-of-sudan-war?traffic_source=rss",
+      "pubDate": "Fri, 25 Dec 2026 05:28:55 +0000",
+      "source": "aljazeera",
+      "snippet": "Scattered congregations make it hard for Christians returning to Sudan&#039;s capital to worship together again.",
+      "isNew": true,
+      "_sourceCount": 1,
+      "_isDuplicated": false,
+      "_clusterSize": 1,
+      "_isDuplicate": false
+    },
+    {
+      "title": "China accuses US of ‘weaponising’ trade as Trump to sign chip export bill",
+      "link": "https://www.aljazeera.com/news/2026/12/25/china-accuses-us-of-weaponising-trade-as-trump-to-sign-chip-export-bill?traffic_source=rss",
+      "pubDate": "Fri, 25 Dec 2026 04:52:42 +0000",
+      "source": "aljazeera",
+      "snippet": "Beijing&#039;s embassy warns of &#039;resolute countermeasures&#039; as Trump says he will sign a bill curbing AI chip sales to China.",
+      "isNew": true,
+      "_sourceCount": 1,
+      "_isDuplicated": false,
+      "_clusterSize": 1,
+      "_isDuplicate": false
+    },
+    {
+      "title": "Christmas Eve flooding hits California’s Bay Area",
+      "link": "https://www.aljazeera.com/video/newsfeed/2026/12/25/christmas-eve-flooding-hits-californias-bay-area?traffic_source=rss",
+      "pubDate": "Fri, 25 Dec 2026 04:23:51 +0000",
+      "source": "aljazeera",
+      "snippet": "Exceptionally high tides flooded streets across California’s Bay Area on Christmas Eve, prompting coastal flood warnings",
+      "isNew": true,
+      "_sourceCount": 1,
+      "_isDuplicated": false,
+      "_clusterSize": 1,
+      "_isDuplicate": false
+    },
+    {
+      "title": "Trump welcomes Russia-Ukraine Christmas ceasefire",
+      "link": "https://www.aljazeera.com/video/newsfeed/2026/12/25/25-12-clip-trump-russia-ukraineceasefire?traffic_source=rss",
+      "pubDate": "Fri, 25 Dec 2026 03:58:01 +0000",
+      "source": "aljazeera",
+      "snippet": "US President Donald Trump says he has spoken with Ukrainian President and Russian President Vladimir Putin.",
+      "isNew": true,
+      "_sourceCount": 1,
+      "_isDuplicated": false,
+      "_clusterSize": 1,
+      "_isDuplicate": false
+    },
+    {
+      "title": "Eisenkot talks with top US Democrats, seeks ‘broad’ support for Israel",
+      "link": "https://www.aljazeera.com/news/2026/12/25/eisenkot-talks-with-top-us-democrats-seeks-broad-support-for-israel?traffic_source=rss",
+      "pubDate": "Fri, 25 Dec 2026 03:07:41 +0000",
+      "source": "aljazeera",
+      "snippet": "Eisenkot speaks separately to Democrat leadership, reiterates commitment to Trump&#039;s 20-point plan for Gaza.",
+      "isNew": true,
+      "_sourceCount": 1,
+      "_isDuplicated": false,
+      "_clusterSize": 1,
+      "_isDuplicate": false
+    },
+    {
+      "title": "Crowds block city entrances amid threat of protest at Arab lawmaker’s home",
+      "link": "https://www.aljazeera.com/video/newsfeed/2026/12/25/crowds-block-city-entrances-amid-threat-of-protest-at-arab-lawmakers-home?traffic_source=rss",
+      "pubDate": "Fri, 25 Dec 2026 02:37:00 +0000",
+      "source": "aljazeera",
+      "snippet": "Crowds blocked entrances to the Israeli city of Taybeh after a protest was allegedly planned outside Ahmad Tibi&#039;s home.",
+      "isNew": true,
+      "_sourceCount": 1,
+      "_isDuplicated": false,
+      "_clusterSize": 1,
+      "_isDuplicate": false
+    },
+    {
+      "title": "Gaza’s Christians mark fourth Christmas amid genocide",
+      "link": "https://www.aljazeera.com/video/newsfeed/2026/12/25/gazas-christians-mark-fourth-christmas-amid-genocide?traffic_source=rss",
+      "pubDate": "Fri, 25 Dec 2026 01:19:07 +0000",
+      "source": "aljazeera",
+      "snippet": "Palestinian Christians gathered for Christmas Eve Mass, praying for peace as the four year long genocide continues.",
+      "isNew": true,
+      "_sourceCount": 1,
+      "_isDuplicated": false,
+      "_clusterSize": 1,
+      "_isDuplicate": false
+    },
+    {
+      "title": "Trump says Rubio talks to Cuba ‘a lot’, calls island a ‘failed nation’",
+      "link": "https://www.aljazeera.com/news/2026/12/25/trump-says-rubio-talks-to-cuba-a-lot-calls-island-a-failed-nation?traffic_source=rss",
+      "pubDate": "Fri, 25 Dec 2026 00:21:25 +0000",
+      "source": "aljazeera",
+      "snippet": "US president does not rule out seeking regime change during remarks on Christmas Eve.",
+      "isNew": true,
+      "_sourceCount": 1,
+      "_isDuplicated": false,
+      "_clusterSize": 1,
+      "_isDuplicate": false
+    },
     {
       "title": "Iran war live: US says Iran ‘lying’ about tankers hitting mines in Hormuz",
       "link": "https://www.aljazeera.com/news/liveblog/2026/12/25/iran-war-live-us-says-iran-lying-about-tankers-hitting-mines-in-hormuz?traffic_source=rss",
@@ -333,143 +519,11 @@
       "_isDuplicate": false
     },
     {
-      "title": "In call with Macron, Iranian president rejects cyberattack accusations",
-      "link": "https://www.aljazeera.com/news/2026/12/24/in-call-with-macron-iranian-president-rejects-cyberattack-accusations?traffic_source=rss",
-      "pubDate": "Thu, 24 Dec 2026 23:37:00 +0000",
-      "source": "aljazeera",
-      "snippet": "French president urges Tehran to stop &#039;hostile actions&#039; as Paris blames the IRGC for hacks on supermarket fridges.",
-      "isNew": true,
-      "_sourceCount": 1,
-      "_isDuplicated": false,
-      "_clusterSize": 1,
-      "_isDuplicate": false
-    },
-    {
       "title": "In Today’s Wars, Prohibition on Striking Civilians Targets is Eroding",
       "link": "https://www.nytimes.com/2026/12/24/world/middleeast/wars-dual-use-targets-civilians.html",
       "pubDate": "Thu, 24 Dec 2026 22:27:55 +0000",
       "source": "nytimes",
       "snippet": "Decades-old laws to protect civilian life are circumvented as belligerents widen the definition of “dual use” targets, which might also have a military role.",
-      "isNew": true,
-      "_sourceCount": 1,
-      "_isDuplicated": false,
-      "_clusterSize": 1,
-      "_isDuplicate": false
-    },
-    {
-      "title": "The UN’s blue helmets: Who risks their lives to keep the peace?",
-      "link": "https://www.aljazeera.com/video/newsfeed/2026/12/24/the-uns-blue-helmets-who-risks-their-lives-to-keep-the-peace?traffic_source=rss",
-      "pubDate": "Thu, 24 Dec 2026 21:29:16 +0000",
-      "source": "aljazeera",
-      "snippet": "The top ten contributors to UN peacekeeping missions are all countries from the Global South. ",
-      "isNew": true,
-      "_sourceCount": 1,
-      "_isDuplicated": false,
-      "_clusterSize": 1,
-      "_isDuplicate": false
-    },
-    {
-      "title": "Could temporary ceasefires lead to lasting peace in Ukraine?",
-      "link": "https://www.aljazeera.com/video/inside-story/2026/12/24/could-temporary-ceasefires-lead-to-lasting-peace-in-ukraine?traffic_source=rss",
-      "pubDate": "Thu, 24 Dec 2026 20:19:29 +0000",
-      "source": "aljazeera",
-      "snippet": "Zelenskyy and EU call for short pauses to become long-term peace. ",
-      "isNew": true,
-      "_sourceCount": 1,
-      "_isDuplicated": false,
-      "_clusterSize": 1,
-      "_isDuplicate": false
-    },
-    {
-      "title": "Explosions rock former Kataib Hezbollah stronghold in Iraq",
-      "link": "https://www.aljazeera.com/news/2026/12/24/drone-strikes-hit-vehicles-in-former-kataib-hezbollah-stronghold-in-iraq?traffic_source=rss",
-      "pubDate": "Thu, 24 Dec 2026 19:36:19 +0000",
-      "source": "aljazeera",
-      "snippet": "Iraqi army reports &#039;explosion&#039; in Jurf al-Sakhar while security sources say Kataib Hezbollah members killed.",
-      "isNew": true,
-      "_sourceCount": 1,
-      "_isDuplicated": false,
-      "_clusterSize": 1,
-      "_isDuplicate": false
-    },
-    {
-      "title": "UFO transparency or political distraction? Critics doubt Trump’s disclosure",
-      "link": "https://www.aljazeera.com/news/2026/12/24/ufo-transparency-or-political-distraction-critics-doubt-trumps-disclosure?traffic_source=rss",
-      "pubDate": "Thu, 24 Dec 2026 19:17:56 +0000",
-      "source": "aljazeera",
-      "snippet": "Critics say the Trump administration has dropped important standards on how to sift through reports of UFO sightings.",
-      "isNew": true,
-      "_sourceCount": 1,
-      "_isDuplicated": false,
-      "_clusterSize": 1,
-      "_isDuplicate": false
-    },
-    {
-      "title": "Hezbollah pauses protests for Christmas as Lebanon’s PM condemns rioters",
-      "link": "https://www.aljazeera.com/news/2026/12/24/hezbollah-pauses-protests-for-christmas-as-lebanons-pm-condemns-rioters?traffic_source=rss",
-      "pubDate": "Thu, 24 Dec 2026 18:38:02 +0000",
-      "source": "aljazeera",
-      "snippet": "Prime Minister Nawaf Salam calls for stricter action against violent protesters after Christmas tree torched. ",
-      "isNew": true,
-      "_sourceCount": 1,
-      "_isDuplicated": false,
-      "_clusterSize": 1,
-      "_isDuplicate": false
-    },
-    {
-      "title": "Ethiopia’s Abiy warns Sudan’s paramilitary RSF to stay away from border",
-      "link": "https://www.aljazeera.com/news/2026/12/24/ethiopias-abiy-warns-sudans-paramilitary-rsf-to-stay-away-from-border?traffic_source=rss",
-      "pubDate": "Thu, 24 Dec 2026 18:01:52 +0000",
-      "source": "aljazeera",
-      "snippet": "Sudan’s army says drones have attacked from Ethiopian territory, stoking fears of a wider regional conflict.",
-      "isNew": true,
-      "_sourceCount": 1,
-      "_isDuplicated": false,
-      "_clusterSize": 1,
-      "_isDuplicate": false
-    },
-    {
-      "title": "Yemen’s children take on the burden of feeding families as war rages",
-      "link": "https://www.aljazeera.com/news/2026/12/24/yemens-children-take-on-the-burden-of-feeding-families-as-war-rages?traffic_source=rss",
-      "pubDate": "Thu, 24 Dec 2026 17:38:04 +0000",
-      "source": "aljazeera",
-      "snippet": "Yemen&#039;s war and economic struggles drive children into labour markets, becoming lifelines for their families.",
-      "isNew": true,
-      "_sourceCount": 1,
-      "_isDuplicated": false,
-      "_clusterSize": 1,
-      "_isDuplicate": false
-    },
-    {
-      "title": "Manchester United need ‘warriors’ in January transfer window: Pochettino",
-      "link": "https://www.aljazeera.com/sports/2026/12/24/pochettino-says-man-utd-need-warriors-in-transfer-window?traffic_source=rss",
-      "pubDate": "Thu, 24 Dec 2026 17:21:51 +0000",
-      "source": "aljazeera",
-      "snippet": "As Manchester United look to rise from the bottom of the Premier League, their manager says January signings are crucial.",
-      "isNew": true,
-      "_sourceCount": 1,
-      "_isDuplicated": false,
-      "_clusterSize": 1,
-      "_isDuplicate": false
-    },
-    {
-      "title": "Two Indian crew missing after tankers struck off Oman coast",
-      "link": "https://www.aljazeera.com/news/2026/12/24/two-indian-crew-missing-after-tankers-struck-off-oman-coast?traffic_source=rss",
-      "pubDate": "Thu, 24 Dec 2026 16:04:11 +0000",
-      "source": "aljazeera",
-      "snippet": "Iran&#039;s military officials say at least three tankers struck naval mines in the Strait of Hormuz on Thursday. ",
-      "isNew": true,
-      "_sourceCount": 1,
-      "_isDuplicated": false,
-      "_clusterSize": 1,
-      "_isDuplicate": false
-    },
-    {
-      "title": "Jerusalem Cardinal delivers peace message on Christmas Eve",
-      "link": "https://www.aljazeera.com/video/newsfeed/2026/12/24/jerusalem-cardinal-delivers-peace-message-on-christmas-eve?traffic_source=rss",
-      "pubDate": "Thu, 24 Dec 2026 15:55:10 +0000",
-      "source": "aljazeera",
-      "snippet": "Jerusalem&#039;s Latin Patriarch Cardinal Pierbattista Pizzaballa called for peace ahead of Christmas celebrations.",
       "isNew": true,
       "_sourceCount": 1,
       "_isDuplicated": false,
@@ -507,29 +561,40 @@
         "category_id": "politics",
         "category_name": "국내 정치",
         "category_icon": "🏛️",
-        "count": 17,
-        "new_count": 17,
+        "count": 18,
+        "new_count": 18,
         "articles": [
           {
-            "title": "UFO transparency or political distraction? Critics doubt Trump’s disclosure",
-            "link": "https://www.aljazeera.com/news/2026/12/24/ufo-transparency-or-political-distraction-critics-doubt-trumps-disclosure?traffic_source=rss",
+            "title": "Trump welcomes Russia-Ukraine Christmas ceasefire",
+            "link": "https://www.aljazeera.com/video/newsfeed/2026/12/25/25-12-clip-trump-russia-ukraineceasefire?traffic_source=rss",
             "source": "aljazeera",
             "sources": [
               "aljazeera"
             ],
-            "pubDate": "Thu, 24 Dec 2026 19:17:56 +0000",
-            "snippet": "Critics say the Trump administration has dropped important standards on how to sift through reports of UFO sightings.",
+            "pubDate": "Fri, 25 Dec 2026 03:58:01 +0000",
+            "snippet": "US President Donald Trump says he has spoken with Ukrainian President and Russian President Vladimir Putin.",
             "isNew": true
           },
           {
-            "title": "Hezbollah pauses protests for Christmas as Lebanon’s PM condemns rioters",
-            "link": "https://www.aljazeera.com/news/2026/12/24/hezbollah-pauses-protests-for-christmas-as-lebanons-pm-condemns-rioters?traffic_source=rss",
+            "title": "Crowds block city entrances amid threat of protest at Arab lawmaker’s home",
+            "link": "https://www.aljazeera.com/video/newsfeed/2026/12/25/crowds-block-city-entrances-amid-threat-of-protest-at-arab-lawmakers-home?traffic_source=rss",
             "source": "aljazeera",
             "sources": [
               "aljazeera"
             ],
-            "pubDate": "Thu, 24 Dec 2026 18:38:02 +0000",
-            "snippet": "Prime Minister Nawaf Salam calls for stricter action against violent protesters after Christmas tree torched. ",
+            "pubDate": "Fri, 25 Dec 2026 02:37:00 +0000",
+            "snippet": "Crowds blocked entrances to the Israeli city of Taybeh after a protest was allegedly planned outside Ahmad Tibi&#039;s home.",
+            "isNew": true
+          },
+          {
+            "title": "Trump says Rubio talks to Cuba ‘a lot’, calls island a ‘failed nation’",
+            "link": "https://www.aljazeera.com/news/2026/12/25/trump-says-rubio-talks-to-cuba-a-lot-calls-island-a-failed-nation?traffic_source=rss",
+            "source": "aljazeera",
+            "sources": [
+              "aljazeera"
+            ],
+            "pubDate": "Fri, 25 Dec 2026 00:21:25 +0000",
+            "snippet": "US president does not rule out seeking regime change during remarks on Christmas Eve.",
             "isNew": true
           },
           {
@@ -608,17 +673,6 @@
             "pubDate": "Wed, 23 Dec 2026 12:39:32 +0000",
             "snippet": "Thousands of right-wing Israelis have rallied against Prime Minister Gadi Eisenkot’s government, in demonstrations that have often targeted the Arab minority and turned violent.",
             "isNew": true
-          },
-          {
-            "title": "Israel Boosts Security Around Minister Amid Right-Wing Protests",
-            "link": "https://www.nytimes.com/2026/12/21/world/middleeast/israel-protests-security-minister-netanyahu.html",
-            "source": "nytimes",
-            "sources": [
-              "nytimes"
-            ],
-            "pubDate": "Mon, 21 Dec 2026 20:26:17 +0000",
-            "snippet": "Yair Golan, the new police minister, faces “credible threats” of assassination, his office said. Benjamin Netanyahu has called demonstrations against the new Israeli government, and they have turned v",
-            "isNew": true
           }
         ]
       },
@@ -630,14 +684,25 @@
         "new_count": 15,
         "articles": [
           {
-            "title": "In call with Macron, Iranian president rejects cyberattack accusations",
-            "link": "https://www.aljazeera.com/news/2026/12/24/in-call-with-macron-iranian-president-rejects-cyberattack-accusations?traffic_source=rss",
+            "title": "Peru landslide death toll climbs to 64 as rescue operations continue",
+            "link": "https://www.aljazeera.com/news/2026/12/25/peru-landslide-death-toll-climbs-to-64-as-rescue-operations-continue?traffic_source=rss",
             "source": "aljazeera",
             "sources": [
               "aljazeera"
             ],
-            "pubDate": "Thu, 24 Dec 2026 23:37:00 +0000",
-            "snippet": "French president urges Tehran to stop &#039;hostile actions&#039; as Paris blames the IRGC for hacks on supermarket fridges.",
+            "pubDate": "Fri, 25 Dec 2026 06:55:02 +0000",
+            "snippet": "The landslide is the second in as many weeks to strike the country, following heavy rains linked to El Nino phenomenon.",
+            "isNew": true
+          },
+          {
+            "title": "Did Iran use smuggled Nvidia chips on its drones to target US bases?",
+            "link": "https://www.aljazeera.com/news/2026/12/25/did-iran-use-smuggled-nvidia-chips-on-its-drones-to-target-us-bases?traffic_source=rss",
+            "source": "aljazeera",
+            "sources": [
+              "aljazeera"
+            ],
+            "pubDate": "Fri, 25 Dec 2026 06:47:54 +0000",
+            "snippet": "Nvidia chips have found their way into Iran despite a US ban on semiconductor sales to Tehran, the NY Times reports.",
             "isNew": true
           },
           {
@@ -649,28 +714,6 @@
             ],
             "pubDate": "Thu, 24 Dec 2026 22:27:55 +0000",
             "snippet": "Decades-old laws to protect civilian life are circumvented as belligerents widen the definition of “dual use” targets, which might also have a military role.",
-            "isNew": true
-          },
-          {
-            "title": "Ethiopia’s Abiy warns Sudan’s paramilitary RSF to stay away from border",
-            "link": "https://www.aljazeera.com/news/2026/12/24/ethiopias-abiy-warns-sudans-paramilitary-rsf-to-stay-away-from-border?traffic_source=rss",
-            "source": "aljazeera",
-            "sources": [
-              "aljazeera"
-            ],
-            "pubDate": "Thu, 24 Dec 2026 18:01:52 +0000",
-            "snippet": "Sudan’s army says drones have attacked from Ethiopian territory, stoking fears of a wider regional conflict.",
-            "isNew": true
-          },
-          {
-            "title": "Two Indian crew missing after tankers struck off Oman coast",
-            "link": "https://www.aljazeera.com/news/2026/12/24/two-indian-crew-missing-after-tankers-struck-off-oman-coast?traffic_source=rss",
-            "source": "aljazeera",
-            "sources": [
-              "aljazeera"
-            ],
-            "pubDate": "Thu, 24 Dec 2026 16:04:11 +0000",
-            "snippet": "Iran&#039;s military officials say at least three tankers struck naval mines in the Strait of Hormuz on Thursday. ",
             "isNew": true
           },
           {
@@ -738,6 +781,17 @@
             "pubDate": "Tue, 22 Dec 2026 08:46:11 +0000",
             "snippet": "An analysis of years of public spending reveals how generals built an arsenal that could ensure their survival at any cost. Ordinary Iranians paid the price.",
             "isNew": true
+          },
+          {
+            "title": "Drone Strike in Iraq Kills Several Iranians",
+            "link": "https://www.nytimes.com/2026/12/21/world/middleeast/iraq-drone-strike.html",
+            "source": "nytimes",
+            "sources": [
+              "nytimes"
+            ],
+            "pubDate": "Tue, 22 Dec 2026 03:32:58 +0000",
+            "snippet": "Iraq’s prime minister condemned the attack on a civilian vehicle as a violation of the country’s sovereignty, but did not say who might be responsible.",
+            "isNew": true
           }
         ]
       },
@@ -745,18 +799,29 @@
         "category_id": "other",
         "category_name": "기타",
         "category_icon": "📰",
-        "count": 5,
-        "new_count": 5,
+        "count": 6,
+        "new_count": 6,
         "articles": [
           {
-            "title": "Manchester United need ‘warriors’ in January transfer window: Pochettino",
-            "link": "https://www.aljazeera.com/sports/2026/12/24/pochettino-says-man-utd-need-warriors-in-transfer-window?traffic_source=rss",
+            "title": "Khartoum’s Christians look to church for hope after years of Sudan war",
+            "link": "https://www.aljazeera.com/news/2026/12/25/khartoums-christians-look-to-church-for-hope-after-years-of-sudan-war?traffic_source=rss",
             "source": "aljazeera",
             "sources": [
               "aljazeera"
             ],
-            "pubDate": "Thu, 24 Dec 2026 17:21:51 +0000",
-            "snippet": "As Manchester United look to rise from the bottom of the Premier League, their manager says January signings are crucial.",
+            "pubDate": "Fri, 25 Dec 2026 05:28:55 +0000",
+            "snippet": "Scattered congregations make it hard for Christians returning to Sudan&#039;s capital to worship together again.",
+            "isNew": true
+          },
+          {
+            "title": "Christmas Eve flooding hits California’s Bay Area",
+            "link": "https://www.aljazeera.com/video/newsfeed/2026/12/25/christmas-eve-flooding-hits-californias-bay-area?traffic_source=rss",
+            "source": "aljazeera",
+            "sources": [
+              "aljazeera"
+            ],
+            "pubDate": "Fri, 25 Dec 2026 04:23:51 +0000",
+            "snippet": "Exceptionally high tides flooded streets across California’s Bay Area on Christmas Eve, prompting coastal flood warnings",
             "isNew": true
           },
           {
@@ -791,17 +856,6 @@
             "pubDate": "Tue, 22 Dec 2026 06:00:17 GMT",
             "snippet": "Rights groups say Iran has intensified its use of torture against detainees since the January crackdown.",
             "isNew": true
-          },
-          {
-            "title": "Iran Bans Grand Theft Auto VI, Citing Violence and Criminal Themes",
-            "link": "https://www.nytimes.com/2026/12/20/world/middleeast/iran-grand-theft-auto-ban.html",
-            "source": "nytimes",
-            "sources": [
-              "nytimes"
-            ],
-            "pubDate": "Sun, 20 Dec 2026 23:39:25 +0000",
-            "snippet": "There are about 30 million video gamers in Iran and prior versions of the top-selling game have been popular with Iranians, despite restrictions.",
-            "isNew": true
           }
         ]
       },
@@ -809,51 +863,40 @@
         "category_id": "diplomacy",
         "category_name": "외교/협상",
         "category_icon": "🤝",
-        "count": 4,
-        "new_count": 4,
+        "count": 3,
+        "new_count": 3,
         "articles": [
           {
-            "title": "The UN’s blue helmets: Who risks their lives to keep the peace?",
-            "link": "https://www.aljazeera.com/video/newsfeed/2026/12/24/the-uns-blue-helmets-who-risks-their-lives-to-keep-the-peace?traffic_source=rss",
+            "title": "A Ukrainian soldier prays for peace on Christmas",
+            "link": "https://www.aljazeera.com/video/newsfeed/2026/12/25/25-12-clip-ukrainian-soldier-truce?traffic_source=rss",
             "source": "aljazeera",
             "sources": [
               "aljazeera"
             ],
-            "pubDate": "Thu, 24 Dec 2026 21:29:16 +0000",
-            "snippet": "The top ten contributors to UN peacekeeping missions are all countries from the Global South. ",
+            "pubDate": "Fri, 25 Dec 2026 05:47:58 +0000",
+            "snippet": "A 37-year-old Ukrainian soldier with the callsign &quot;Loki&quot; says his greatest Christmas wish is for the war to end.",
             "isNew": true
           },
           {
-            "title": "Could temporary ceasefires lead to lasting peace in Ukraine?",
-            "link": "https://www.aljazeera.com/video/inside-story/2026/12/24/could-temporary-ceasefires-lead-to-lasting-peace-in-ukraine?traffic_source=rss",
+            "title": "Eisenkot talks with top US Democrats, seeks ‘broad’ support for Israel",
+            "link": "https://www.aljazeera.com/news/2026/12/25/eisenkot-talks-with-top-us-democrats-seeks-broad-support-for-israel?traffic_source=rss",
             "source": "aljazeera",
             "sources": [
               "aljazeera"
             ],
-            "pubDate": "Thu, 24 Dec 2026 20:19:29 +0000",
-            "snippet": "Zelenskyy and EU call for short pauses to become long-term peace. ",
+            "pubDate": "Fri, 25 Dec 2026 03:07:41 +0000",
+            "snippet": "Eisenkot speaks separately to Democrat leadership, reiterates commitment to Trump&#039;s 20-point plan for Gaza.",
             "isNew": true
           },
           {
-            "title": "Jerusalem Cardinal delivers peace message on Christmas Eve",
-            "link": "https://www.aljazeera.com/video/newsfeed/2026/12/24/jerusalem-cardinal-delivers-peace-message-on-christmas-eve?traffic_source=rss",
+            "title": "Gaza’s Christians mark fourth Christmas amid genocide",
+            "link": "https://www.aljazeera.com/video/newsfeed/2026/12/25/gazas-christians-mark-fourth-christmas-amid-genocide?traffic_source=rss",
             "source": "aljazeera",
             "sources": [
               "aljazeera"
             ],
-            "pubDate": "Thu, 24 Dec 2026 15:55:10 +0000",
-            "snippet": "Jerusalem&#039;s Latin Patriarch Cardinal Pierbattista Pizzaballa called for peace ahead of Christmas celebrations.",
-            "isNew": true
-          },
-          {
-            "title": "Britain Urges Israel to Reinstate Consulate as Part of Diplomatic Reset",
-            "link": "https://www.nytimes.com/2026/12/18/world/europe/britain-israel-consulate-eisenkot-netanyahu.html",
-            "source": "nytimes",
-            "sources": [
-              "nytimes"
-            ],
-            "pubDate": "Fri, 18 Dec 2026 05:01:12 +0000",
-            "snippet": "Britain is pushing Prime Minister Gadi Eisenkot to restore its consulate in East Jerusalem. Its near complete closure marked a nadir for U.K.-Israel relations.",
+            "pubDate": "Fri, 25 Dec 2026 01:19:07 +0000",
+            "snippet": "Palestinian Christians gathered for Christmas Eve Mass, praying for peace as the four year long genocide continues.",
             "isNew": true
           }
         ]
@@ -866,6 +909,17 @@
         "new_count": 3,
         "articles": [
           {
+            "title": "China accuses US of ‘weaponising’ trade as Trump to sign chip export bill",
+            "link": "https://www.aljazeera.com/news/2026/12/25/china-accuses-us-of-weaponising-trade-as-trump-to-sign-chip-export-bill?traffic_source=rss",
+            "source": "aljazeera",
+            "sources": [
+              "aljazeera"
+            ],
+            "pubDate": "Fri, 25 Dec 2026 04:52:42 +0000",
+            "snippet": "Beijing&#039;s embassy warns of &#039;resolute countermeasures&#039; as Trump says he will sign a bill curbing AI chip sales to China.",
+            "isNew": true
+          },
+          {
             "title": "Iran war live: US says Iran ‘lying’ about tankers hitting mines in Hormuz",
             "link": "https://www.aljazeera.com/news/liveblog/2026/12/25/iran-war-live-us-says-iran-lying-about-tankers-hitting-mines-in-hormuz?traffic_source=rss",
             "source": "aljazeera",
@@ -874,17 +928,6 @@
             ],
             "pubDate": "Fri, 25 Dec 2026 00:00:00 +0000",
             "snippet": "Iran says 14 tankers have hit mines near the Strait of Hormuz in two days, but the US calls the reports false.",
-            "isNew": true
-          },
-          {
-            "title": "Yemen’s children take on the burden of feeding families as war rages",
-            "link": "https://www.aljazeera.com/news/2026/12/24/yemens-children-take-on-the-burden-of-feeding-families-as-war-rages?traffic_source=rss",
-            "source": "aljazeera",
-            "sources": [
-              "aljazeera"
-            ],
-            "pubDate": "Thu, 24 Dec 2026 17:38:04 +0000",
-            "snippet": "Yemen&#039;s war and economic struggles drive children into labour markets, becoming lifelines for their families.",
             "isNew": true
           },
           {
@@ -904,20 +947,9 @@
         "category_id": "regional",
         "category_name": "지역 정세",
         "category_icon": "🌍",
-        "count": 3,
-        "new_count": 3,
+        "count": 2,
+        "new_count": 2,
         "articles": [
-          {
-            "title": "Explosions rock former Kataib Hezbollah stronghold in Iraq",
-            "link": "https://www.aljazeera.com/news/2026/12/24/drone-strikes-hit-vehicles-in-former-kataib-hezbollah-stronghold-in-iraq?traffic_source=rss",
-            "source": "aljazeera",
-            "sources": [
-              "aljazeera"
-            ],
-            "pubDate": "Thu, 24 Dec 2026 19:36:19 +0000",
-            "snippet": "Iraqi army reports &#039;explosion&#039; in Jurf al-Sakhar while security sources say Kataib Hezbollah members killed.",
-            "isNew": true
-          },
           {
             "title": "Syria’s Rich Diversity: A Source of Strength or Strife?",
             "link": "https://www.nytimes.com/2026/12/23/world/middleeast/syria-population-ethnic-religious-groups.html",
@@ -966,32 +998,17 @@
     "recent_30min": {
       "total_new": 50,
       "by_category": {
-        "economy": {
-          "count": 3,
-          "titles": [
-            {
-              "title": "Iran war live: US says Iran ‘lying’ about tankers hitting mines in Hormuz",
-              "link": "https://www.aljazeera.com/news/liveblog/2026/12/25/iran-war-live-us-says-iran-lying-about-tankers-hitting-mines-in-hormuz?traffic_source=rss",
-              "source": "aljazeera"
-            },
-            {
-              "title": "Yemen’s children take on the burden of feeding families as war rages",
-              "link": "https://www.aljazeera.com/news/2026/12/24/yemens-children-take-on-the-burden-of-feeding-families-as-war-rages?traffic_source=rss",
-              "source": "aljazeera"
-            },
-            {
-              "title": "How the U.S. Blockade Has Crushed Iran’s Oil Exports",
-              "link": "https://www.nytimes.com/2026/12/23/business/iran-oil-exports-blockade.html",
-              "source": "nytimes"
-            }
-          ]
-        },
         "military": {
           "count": 15,
           "titles": [
             {
-              "title": "In call with Macron, Iranian president rejects cyberattack accusations",
-              "link": "https://www.aljazeera.com/news/2026/12/24/in-call-with-macron-iranian-president-rejects-cyberattack-accusations?traffic_source=rss",
+              "title": "Peru landslide death toll climbs to 64 as rescue operations continue",
+              "link": "https://www.aljazeera.com/news/2026/12/25/peru-landslide-death-toll-climbs-to-64-as-rescue-operations-continue?traffic_source=rss",
+              "source": "aljazeera"
+            },
+            {
+              "title": "Did Iran use smuggled Nvidia chips on its drones to target US bases?",
+              "link": "https://www.aljazeera.com/news/2026/12/25/did-iran-use-smuggled-nvidia-chips-on-its-drones-to-target-us-bases?traffic_source=rss",
               "source": "aljazeera"
             },
             {
@@ -1000,103 +1017,48 @@
               "source": "nytimes"
             },
             {
-              "title": "Ethiopia’s Abiy warns Sudan’s paramilitary RSF to stay away from border",
-              "link": "https://www.aljazeera.com/news/2026/12/24/ethiopias-abiy-warns-sudans-paramilitary-rsf-to-stay-away-from-border?traffic_source=rss",
-              "source": "aljazeera"
-            },
-            {
-              "title": "Two Indian crew missing after tankers struck off Oman coast",
-              "link": "https://www.aljazeera.com/news/2026/12/24/two-indian-crew-missing-after-tankers-struck-off-oman-coast?traffic_source=rss",
-              "source": "aljazeera"
-            },
-            {
               "title": "U.S. Chips Powered Iranian Drones That Attacked American Forces",
               "link": "https://www.nytimes.com/2026/12/22/technology/us-chips-iranian-drones.html",
               "source": "nytimes"
+            },
+            {
+              "title": "Houthis and Yemen government trade blame after strike kills 17",
+              "link": "https://www.bbc.co.uk/news/articles/crz99pyd2xn3o?at_medium=RSS&at_campaign=rss",
+              "source": "bbc"
             }
           ]
         },
         "diplomacy": {
-          "count": 4,
-          "titles": [
-            {
-              "title": "The UN’s blue helmets: Who risks their lives to keep the peace?",
-              "link": "https://www.aljazeera.com/video/newsfeed/2026/12/24/the-uns-blue-helmets-who-risks-their-lives-to-keep-the-peace?traffic_source=rss",
-              "source": "aljazeera"
-            },
-            {
-              "title": "Could temporary ceasefires lead to lasting peace in Ukraine?",
-              "link": "https://www.aljazeera.com/video/inside-story/2026/12/24/could-temporary-ceasefires-lead-to-lasting-peace-in-ukraine?traffic_source=rss",
-              "source": "aljazeera"
-            },
-            {
-              "title": "Jerusalem Cardinal delivers peace message on Christmas Eve",
-              "link": "https://www.aljazeera.com/video/newsfeed/2026/12/24/jerusalem-cardinal-delivers-peace-message-on-christmas-eve?traffic_source=rss",
-              "source": "aljazeera"
-            },
-            {
-              "title": "Britain Urges Israel to Reinstate Consulate as Part of Diplomatic Reset",
-              "link": "https://www.nytimes.com/2026/12/18/world/europe/britain-israel-consulate-eisenkot-netanyahu.html",
-              "source": "nytimes"
-            }
-          ]
-        },
-        "regional": {
           "count": 3,
           "titles": [
             {
-              "title": "Explosions rock former Kataib Hezbollah stronghold in Iraq",
-              "link": "https://www.aljazeera.com/news/2026/12/24/drone-strikes-hit-vehicles-in-former-kataib-hezbollah-stronghold-in-iraq?traffic_source=rss",
+              "title": "A Ukrainian soldier prays for peace on Christmas",
+              "link": "https://www.aljazeera.com/video/newsfeed/2026/12/25/25-12-clip-ukrainian-soldier-truce?traffic_source=rss",
               "source": "aljazeera"
             },
             {
-              "title": "Syria’s Rich Diversity: A Source of Strength or Strife?",
-              "link": "https://www.nytimes.com/2026/12/23/world/middleeast/syria-population-ethnic-religious-groups.html",
-              "source": "nytimes"
-            },
-            {
-              "title": "Nightly Clashes in Lebanon Test Whether Hezbollah Still Calls the Shots",
-              "link": "https://www.nytimes.com/2026/12/18/world/middleeast/lebanon-hezbollah.html",
-              "source": "nytimes"
-            }
-          ]
-        },
-        "politics": {
-          "count": 19,
-          "titles": [
-            {
-              "title": "UFO transparency or political distraction? Critics doubt Trump’s disclosure",
-              "link": "https://www.aljazeera.com/news/2026/12/24/ufo-transparency-or-political-distraction-critics-doubt-trumps-disclosure?traffic_source=rss",
+              "title": "Eisenkot talks with top US Democrats, seeks ‘broad’ support for Israel",
+              "link": "https://www.aljazeera.com/news/2026/12/25/eisenkot-talks-with-top-us-democrats-seeks-broad-support-for-israel?traffic_source=rss",
               "source": "aljazeera"
             },
             {
-              "title": "Hezbollah pauses protests for Christmas as Lebanon’s PM condemns rioters",
-              "link": "https://www.aljazeera.com/news/2026/12/24/hezbollah-pauses-protests-for-christmas-as-lebanons-pm-condemns-rioters?traffic_source=rss",
+              "title": "Gaza’s Christians mark fourth Christmas amid genocide",
+              "link": "https://www.aljazeera.com/video/newsfeed/2026/12/25/gazas-christians-mark-fourth-christmas-amid-genocide?traffic_source=rss",
               "source": "aljazeera"
-            },
-            {
-              "title": "Eisenkot Strikes a New Tone to Reset Israel’s Relationship With the U.S.",
-              "link": "https://www.nytimes.com/2026/12/23/world/middleeast/eisenkot-israel-trump-mar-a-lago.html",
-              "source": "nytimes"
-            },
-            {
-              "title": "Emirati-Backed Firm Pulls Trump Crypto Investment Amid Prospect of Probes",
-              "link": "https://www.nytimes.com/2026/12/23/business/tahnoon-uae-world-liberty-financial.html",
-              "source": "nytimes"
-            },
-            {
-              "title": "Protests Bring Beirut to Near Standstill as Hezbollah Supporters Escalate Government Standoff",
-              "link": "https://www.nytimes.com/2026/12/23/world/middleeast/lebanon-beirut-protests-hezbollah.html",
-              "source": "nytimes"
             }
           ]
         },
         "other": {
-          "count": 5,
+          "count": 6,
           "titles": [
             {
-              "title": "Manchester United need ‘warriors’ in January transfer window: Pochettino",
-              "link": "https://www.aljazeera.com/sports/2026/12/24/pochettino-says-man-utd-need-warriors-in-transfer-window?traffic_source=rss",
+              "title": "Khartoum’s Christians look to church for hope after years of Sudan war",
+              "link": "https://www.aljazeera.com/news/2026/12/25/khartoums-christians-look-to-church-for-hope-after-years-of-sudan-war?traffic_source=rss",
+              "source": "aljazeera"
+            },
+            {
+              "title": "Christmas Eve flooding hits California’s Bay Area",
+              "link": "https://www.aljazeera.com/video/newsfeed/2026/12/25/christmas-eve-flooding-hits-californias-bay-area?traffic_source=rss",
               "source": "aljazeera"
             },
             {
@@ -1113,10 +1075,70 @@
               "title": "'They want to traumatise a generation': Iranians tell of escalating torture and executions",
               "link": "https://www.bbc.co.uk/news/articles/c9vg2rj3erdmo?at_medium=RSS&at_campaign=rss",
               "source": "bbc"
+            }
+          ]
+        },
+        "economy": {
+          "count": 3,
+          "titles": [
+            {
+              "title": "China accuses US of ‘weaponising’ trade as Trump to sign chip export bill",
+              "link": "https://www.aljazeera.com/news/2026/12/25/china-accuses-us-of-weaponising-trade-as-trump-to-sign-chip-export-bill?traffic_source=rss",
+              "source": "aljazeera"
             },
             {
-              "title": "Iran Bans Grand Theft Auto VI, Citing Violence and Criminal Themes",
-              "link": "https://www.nytimes.com/2026/12/20/world/middleeast/iran-grand-theft-auto-ban.html",
+              "title": "Iran war live: US says Iran ‘lying’ about tankers hitting mines in Hormuz",
+              "link": "https://www.aljazeera.com/news/liveblog/2026/12/25/iran-war-live-us-says-iran-lying-about-tankers-hitting-mines-in-hormuz?traffic_source=rss",
+              "source": "aljazeera"
+            },
+            {
+              "title": "How the U.S. Blockade Has Crushed Iran’s Oil Exports",
+              "link": "https://www.nytimes.com/2026/12/23/business/iran-oil-exports-blockade.html",
+              "source": "nytimes"
+            }
+          ]
+        },
+        "politics": {
+          "count": 20,
+          "titles": [
+            {
+              "title": "Trump welcomes Russia-Ukraine Christmas ceasefire",
+              "link": "https://www.aljazeera.com/video/newsfeed/2026/12/25/25-12-clip-trump-russia-ukraineceasefire?traffic_source=rss",
+              "source": "aljazeera"
+            },
+            {
+              "title": "Crowds block city entrances amid threat of protest at Arab lawmaker’s home",
+              "link": "https://www.aljazeera.com/video/newsfeed/2026/12/25/crowds-block-city-entrances-amid-threat-of-protest-at-arab-lawmakers-home?traffic_source=rss",
+              "source": "aljazeera"
+            },
+            {
+              "title": "Trump says Rubio talks to Cuba ‘a lot’, calls island a ‘failed nation’",
+              "link": "https://www.aljazeera.com/news/2026/12/25/trump-says-rubio-talks-to-cuba-a-lot-calls-island-a-failed-nation?traffic_source=rss",
+              "source": "aljazeera"
+            },
+            {
+              "title": "Eisenkot Strikes a New Tone to Reset Israel’s Relationship With the U.S.",
+              "link": "https://www.nytimes.com/2026/12/23/world/middleeast/eisenkot-israel-trump-mar-a-lago.html",
+              "source": "nytimes"
+            },
+            {
+              "title": "Emirati-Backed Firm Pulls Trump Crypto Investment Amid Prospect of Probes",
+              "link": "https://www.nytimes.com/2026/12/23/business/tahnoon-uae-world-liberty-financial.html",
+              "source": "nytimes"
+            }
+          ]
+        },
+        "regional": {
+          "count": 2,
+          "titles": [
+            {
+              "title": "Syria’s Rich Diversity: A Source of Strength or Strife?",
+              "link": "https://www.nytimes.com/2026/12/23/world/middleeast/syria-population-ethnic-religious-groups.html",
+              "source": "nytimes"
+            },
+            {
+              "title": "Nightly Clashes in Lebanon Test Whether Hezbollah Still Calls the Shots",
+              "link": "https://www.nytimes.com/2026/12/18/world/middleeast/lebanon-hezbollah.html",
               "source": "nytimes"
             }
           ]
@@ -1227,11 +1249,11 @@
       "changePercent": -0.44,
       "prev": 81.29
     },
-    "DXY": {
-      "price": 106.06,
-      "change": -0.31,
-      "changePercent": -0.29,
-      "prev": 106.37
+    "VIX": {
+      "price": 14.82,
+      "change": -0.86,
+      "changePercent": -5.48,
+      "prev": 15.68
     },
     "US2Y": {
       "price": 4.33,
@@ -1239,17 +1261,17 @@
       "changePercent": -0.23,
       "prev": 4.34
     },
-    "GOLD": {
-      "price": 3646.7,
-      "change": 28.1,
-      "changePercent": 0.78,
-      "prev": 3618.6
-    },
     "US10Y": {
       "price": 5.03,
       "change": 0,
       "changePercent": 0,
       "prev": 5.03
+    },
+    "GOLD": {
+      "price": 3646.7,
+      "change": 28.1,
+      "changePercent": 0.78,
+      "prev": 3618.6
     },
     "BRENT": {
       "price": 88.22,
@@ -1257,14 +1279,30 @@
       "changePercent": -2.68,
       "prev": 90.65
     },
-    "VIX": {
-      "price": 14.82,
-      "change": -0.86,
-      "changePercent": -5.48,
-      "prev": 15.68
+    "DXY": {
+      "price": 106.06,
+      "change": -0.31,
+      "changePercent": -0.29,
+      "prev": 106.37
     }
   },
   "critical_events": [
+    {
+      "id": "regime_collapse",
+      "name": "교전국 정권 붕괴/쿠데타",
+      "severity": "critical",
+      "confidence": 0.6666666666666666,
+      "matchCount": 2,
+      "direction": "shorten"
+    },
+    {
+      "id": "humanitarian_crisis",
+      "name": "대규모 인도주의 위기",
+      "severity": "high",
+      "confidence": 0.6666666666666666,
+      "matchCount": 2,
+      "direction": "shorten"
+    },
     {
       "id": "conflict_expansion",
       "name": "전선 확대/신규 참전국",
