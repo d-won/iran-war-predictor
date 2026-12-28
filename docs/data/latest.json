@@ -1,12 +1,12 @@
 {
-  "timestamp": "2026-12-28T07:41:07.882Z",
+  "timestamp": "2026-12-28T18:29:13.920Z",
   "war_day": 303,
   "probabilities": {
-    "1개월 내 (~3월)": 17.2,
-    "2~3개월 (4~5월)": 36.6,
-    "4~6개월 (6~8월)": 26.9,
-    "7~12개월 (9월~27/2월)": 14.2,
-    "1년 초과": 5.1
+    "1개월 내 (~3월)": 19.7,
+    "2~3개월 (4~5월)": 39.9,
+    "4~6개월 (6~8월)": 24.5,
+    "7~12개월 (9월~27/2월)": 12,
+    "1년 초과": 3.9
   },
   "factors": [
     {
@@ -45,9 +45,9 @@
       "decay": 0.4
     },
     {
-      "factor": "확전 뉴스 우세 (확전8:휴전0)",
-      "impact": "전쟁 장기화 가능성 (확전비율 100%)",
-      "weight": "+0.04%p (4~6개월)",
+      "factor": "확전 뉴스 우세 (확전10:휴전2)",
+      "impact": "전쟁 장기화 가능성 (확전비율 83%)",
+      "weight": "+0.03%p (4~6개월)",
       "direction": "lengthen",
       "detail": "언론에서 휴전보다 확전을 더 많이 보도하고 있습니다.",
       "keywords": [
@@ -181,11 +181,11 @@
       "decay": 1
     },
     {
-      "factor": "지역 확산 뉴스 18건 감지",
+      "factor": "지역 확산 뉴스 16건 감지",
       "impact": "주변국 대규모 연루 → 장기화 위험 높음",
       "weight": "+0.02%p (4~6개월), +0.02%p (7~12개월)",
       "direction": "lengthen",
-      "detail": "주변국을 언급하는 기사 18건이 감지되었습니다.",
+      "detail": "주변국을 언급하는 기사 16건이 감지되었습니다.",
       "keywords": [
         "saudi",
         "uae",
@@ -234,11 +234,45 @@
       "decay": 0.3
     },
     {
+      "factor": "[중대 이벤트] 일방적 전투 축소/자제 선언",
+      "impact": "교전국의 일방적 전투 축소 또는 자제 선언. 역사적으로 패전국의 자발적 전선 축소는 80% 이상 공식 항복의 전조.",
+      "weight": "+3.3%p (1개월내), +4.7%p (2~3개월), -2.0%p (4~6개월), -2.0%p (7~12개월), -0.7%p (1년초과)",
+      "direction": "shorten",
+      "detail": "교전국의 일방적 전투 축소 또는 자제 선언. 역사적으로 패전국의 자발적 전선 축소는 80% 이상 공식 항복의 전조.\n\n신뢰도: 높음 (67%), 관련 기사 2건 감지.\n관련: Major airlines halt flights to Cuba after US air strikes",
+      "keywords": [
+        "halt",
+        "attack",
+        "stop",
+        "attack",
+        "neighb",
+        "no more",
+        "attack",
+        "withdraw",
+        "forces",
+        "pull back",
+        "troops",
+        "unilateral",
+        "ceasefire",
+        "reduce",
+        "operation",
+        "de-escalat",
+        "announc",
+        "restrain",
+        "attack",
+        "not attack",
+        "suspend",
+        "operation"
+      ],
+      "applied": "2026-12-28",
+      "active": true,
+      "severity": "high"
+    },
+    {
       "factor": "[중대 이벤트] 수도 직접 공격/포위",
       "impact": "수도 직접 공격. 베오그라드(1999): 78일 폭격 후 항복. 바그다드(2003): 21일만에 함락. 수도 타격은 전쟁 지속 의지를 급격히 약화.",
-      "weight": "+4.0%p (1개월내), +6.0%p (2~3개월), -2.0%p (4~6개월), -2.0%p (7~12개월), -1.0%p (1년초과)",
+      "weight": "+2.7%p (1개월내), +4.0%p (2~3개월), -1.3%p (4~6개월), -1.3%p (7~12개월), -0.7%p (1년초과)",
       "direction": "shorten",
-      "detail": "수도 직접 공격. 베오그라드(1999): 78일 폭격 후 항복. 바그다드(2003): 21일만에 함락. 수도 타격은 전쟁 지속 의지를 급격히 약화.\n\n신뢰도: 확실 (100%), 관련 기사 4건 감지.\n관련: Iran war live: Tehran to boost defence spending; blasts rock Beirut | Two Killed in Houthi Attack on Saudi Capital, Authorities Say",
+      "detail": "수도 직접 공격. 베오그라드(1999): 78일 폭격 후 항복. 바그다드(2003): 21일만에 함락. 수도 타격은 전쟁 지속 의지를 급격히 약화.\n\n신뢰도: 높음 (67%), 관련 기사 2건 감지.\n관련: Two Killed in Houthi Attack on Saudi Capital, Authorities Say",
       "keywords": [
         "capital",
         "bomb",
@@ -266,37 +300,11 @@
       "severity": "high"
     },
     {
-      "factor": "[중대 이벤트] 전선 확대/신규 참전국",
-      "impact": "분쟁 확대 또는 신규 참전. 역사적으로 참전국 1개 추가 시 평균 전쟁 기간 30~50% 증가 (Correlates of War 데이터).",
-      "weight": "-1.3%p (1개월내), -2.0%p (2~3개월), +2.7%p (4~6개월), +2.0%p (7~12개월), +1.3%p (1년초과)",
-      "direction": "lengthen",
-      "detail": "분쟁 확대 또는 신규 참전. 역사적으로 참전국 1개 추가 시 평균 전쟁 기간 30~50% 증가 (Correlates of War 데이터).\n\n신뢰도: 높음 (67%), 관련 기사 2건 감지.\n관련: The Billionaire at the Center of Russia’s Weapons Deals With Iran",
-      "keywords": [
-        "new front",
-        "war spread",
-        "conflict expand",
-        "join",
-        "war",
-        "enter",
-        "war",
-        "open",
-        "front",
-        "declare war",
-        "widen",
-        "conflict",
-        "second front",
-        "new theater"
-      ],
-      "applied": "2026-12-28",
-      "active": true,
-      "severity": "moderate"
-    },
-    {
-      "factor": "금값 사상최고 ($3611.5/oz)",
+      "factor": "금값 사상최고 ($3602.9/oz)",
       "impact": "안전자산 수요 폭증 → 글로벌 불안 심화",
       "weight": "+2%p (4-6개월)",
       "direction": "lengthen",
-      "detail": "금 가격이 온스당 $3611.5로 사상 최고 수준입니다. 투자자들이 안전자산으로 대거 이동하고 있으며, 이는 전쟁 장기화에 대한 시장의 우려를 반영합니다.",
+      "detail": "금 가격이 온스당 $3602.9로 사상 최고 수준입니다. 투자자들이 안전자산으로 대거 이동하고 있으며, 이는 전쟁 장기화에 대한 시장의 우려를 반영합니다.",
       "keywords": [
         "gold",
         "safe haven",
@@ -307,11 +315,11 @@
       "active": true
     },
     {
-      "factor": "미국 10년 국채금리 5.03% (고금리 지속)",
+      "factor": "미국 10년 국채금리 5.04% (고금리 지속)",
       "impact": "전쟁 자금 조달 비용 증가",
       "weight": "+1%p (4-6개월)",
       "direction": "mixed",
-      "detail": "미국 10년물 국채금리가 5.03%로 높은 수준을 유지하고 있습니다. 전쟁 자금 조달 비용이 증가하며, 장기전의 경제적 부담이 커지고 있습니다.",
+      "detail": "미국 10년물 국채금리가 5.04%로 높은 수준을 유지하고 있습니다. 전쟁 자금 조달 비용이 증가하며, 장기전의 경제적 부담이 커지고 있습니다.",
       "keywords": [
         "treasury",
         "yield",
@@ -323,11 +331,11 @@
       "active": true
     },
     {
-      "factor": "달러 강세 (DXY 106.31)",
+      "factor": "달러 강세 (DXY 106.47)",
       "impact": "이란 경제 추가 압박 → 협상 압력 증가",
       "weight": "+1%p (2-3개월)",
       "direction": "shorten",
-      "detail": "달러 인덱스가 106.31으로 강세를 보이고 있습니다. 달러 강세는 이란 리알화 추가 약세로 이어져 이란 경제에 이중 압박을 가하며 협상 테이블로 이끄는 요인이 됩니다.",
+      "detail": "달러 인덱스가 106.47으로 강세를 보이고 있습니다. 달러 강세는 이란 리알화 추가 약세로 이어져 이란 경제에 이중 압박을 가하며 협상 테이블로 이끄는 요인이 됩니다.",
       "keywords": [
         "dollar",
         "dxy",
@@ -340,58 +348,24 @@
     }
   ],
   "news_signals": {
-    "ceasefire_mentions": 0,
-    "escalation_mentions": 8,
+    "ceasefire_mentions": 2,
+    "escalation_mentions": 10,
     "negotiation_mentions": 4,
-    "casualty_mentions": 10,
+    "casualty_mentions": 12,
     "peace_mentions": 4,
-    "regional_spread": 18,
+    "regional_spread": 16,
     "total_articles": 50,
     "new_articles": 50,
-    "unique_events": 47,
-    "duplicates_removed": 3
+    "unique_events": 49,
+    "duplicates_removed": 1
   },
   "latest_news": [
     {
-      "title": "Hezbollah MP says Beirut shoe factory blast was caused by chemical fire",
-      "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/hezbollah-mp-says-beirut-shoe-factory-blast-was-caused-by-chemical-fire?traffic_source=rss",
-      "pubDate": "Mon, 28 Dec 2026 07:20:59 +0000",
+      "title": "Russian strikes kill 8 in Ukraine as Putin confirms missile entered Finland",
+      "link": "https://www.aljazeera.com/news/2026/12/28/russian-strikes-kill-8-in-ukraine-as-putin-confirms-missile-entered-finland?traffic_source=rss",
+      "pubDate": "Mon, 28 Dec 2026 18:15:48 +0000",
       "source": "aljazeera",
-      "snippet": "Hezbollah MP says a chemical reaction at a shoe factory caused three explosions in Beirut’s Dahiyeh. ",
-      "isNew": true,
-      "_sourceCount": 1,
-      "_isDuplicated": true,
-      "_clusterSize": 2,
-      "_isDuplicate": false
-    },
-    {
-      "title": "LIVE: Trump says US launched strike against Cuba",
-      "link": "https://www.aljazeera.com/news/liveblog/2026/12/28/live-trump-says-us-launched-strike-against-cuba?traffic_source=rss",
-      "pubDate": "Mon, 28 Dec 2026 07:15:58 +0000",
-      "source": "aljazeera",
-      "snippet": "US President Donald Trump has said the United States has launched a strike against Cuba.",
-      "isNew": true,
-      "_sourceCount": 1,
-      "_isDuplicated": true,
-      "_clusterSize": 2,
-      "_isDuplicate": false
-    },
-    {
-      "title": "Trump says US launched strike against Cuba",
-      "link": "https://www.aljazeera.com/news/2026/12/28/trump-says-us-launched-strike-against-cuba?traffic_source=rss",
-      "pubDate": "Mon, 28 Dec 2026 07:14:26 +0000",
-      "source": "aljazeera",
-      "snippet": "This is a breaking news story.",
-      "isNew": true,
-      "_isDuplicate": true,
-      "_sourceCount": 1
-    },
-    {
-      "title": "Israeli air strike interrupts live report in eastern Lebanon",
-      "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/israeli-air-strike-interrupts-live-report-in-eastern-lebanon?traffic_source=rss",
-      "pubDate": "Mon, 28 Dec 2026 07:12:14 +0000",
-      "source": "aljazeera",
-      "snippet": "An Israeli air strike hit a building in Nabi Sheet, eastern Lebanon, interrupting a live television report.",
+      "snippet": "Russian president tells Finnish counterpart a cruise missile crossed into Finland last week in &#039;unintentional&#039; incident.",
       "isNew": true,
       "_sourceCount": 1,
       "_isDuplicated": false,
@@ -399,11 +373,11 @@
       "_isDuplicate": false
     },
     {
-      "title": "Trump says US Federal Reserve more ‘dangerous’ enemy than China or Russia",
-      "link": "https://www.aljazeera.com/economy/2026/12/28/trump-says-us-federal-reserve-more-dangerous-enemy-than-china-or-russia?traffic_source=rss",
-      "pubDate": "Mon, 28 Dec 2026 03:55:21 +0000",
+      "title": "Trump: Cuba was ‘a direct threat to our homeland’",
+      "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/trump-cuba-was-a-direct-threat-to-our?traffic_source=rss",
+      "pubDate": "Mon, 28 Dec 2026 17:52:55 +0000",
       "source": "aljazeera",
-      "snippet": "The US president resumes attacks on the central bank, demanding lower interest rates.",
+      "snippet": "US President Donald Trump says Cuba’s weapons programme threatened US security, Cuba rejects the claim.",
       "isNew": true,
       "_sourceCount": 1,
       "_isDuplicated": false,
@@ -411,21 +385,83 @@
       "_isDuplicate": false
     },
     {
-      "title": "Three explosions in Beirut’s southern suburbs",
-      "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/three-explosions-in-beiruts-southern-suburbs?traffic_source=rss",
-      "pubDate": "Mon, 28 Dec 2026 02:16:37 +0000",
+      "title": "Major airlines halt flights to Cuba after US air strikes",
+      "link": "https://www.aljazeera.com/economy/2026/12/28/major-airlines-halt-flights-to-cuba-after-us-air-strikes?traffic_source=rss",
+      "pubDate": "Mon, 28 Dec 2026 17:12:17 +0000",
       "source": "aljazeera",
-      "snippet": "Three reported explosions have been reported in Beirut’s southern suburbs, a Hezbollah stronghold.",
+      "snippet": "FAA extends airspace restrictions after US attack; airlines reroute flights to avoid Cuban airspace.",
       "isNew": true,
-      "_isDuplicate": true,
-      "_sourceCount": 1
+      "_sourceCount": 1,
+      "_isDuplicated": false,
+      "_clusterSize": 1,
+      "_isDuplicate": false
     },
     {
-      "title": "Netanyahu-Led Unrest Poses Early Test for Israel’s New Government",
-      "link": "https://www.nytimes.com/2026/12/27/world/middleeast/eisenkot-netanyahu-protests-israel.html",
-      "pubDate": "Mon, 28 Dec 2026 01:58:20 +0000",
+      "title": "A happy memory turned into an obituary: The wedding photos of Gaza",
+      "link": "https://www.aljazeera.com/news/2026/12/28/a-happy-memory-turned-into-an-obituary-the-wedding-photos-of-gaza?traffic_source=rss",
+      "pubDate": "Mon, 28 Dec 2026 16:53:12 +0000",
+      "source": "aljazeera",
+      "snippet": "Gaza photographer captures wedding joy, but some of her photographs later become tributes to husbands killed during war.",
+      "isNew": true,
+      "_sourceCount": 1,
+      "_isDuplicated": false,
+      "_clusterSize": 1,
+      "_isDuplicate": false
+    },
+    {
+      "title": "Al Jazeera visits a cafe overlooking the battle for Hormuz",
+      "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/al-jazeera-visits-a-cafe-overlooking-the-battle-for-hormuz?traffic_source=rss",
+      "pubDate": "Mon, 28 Dec 2026 16:45:53 +0000",
+      "source": "aljazeera",
+      "snippet": "Al Jazeera’s Malik Traina visits a cafe where tourists are flocking for a front-row seat of the Strait of Hormuz.",
+      "isNew": true,
+      "_sourceCount": 1,
+      "_isDuplicated": false,
+      "_clusterSize": 1,
+      "_isDuplicate": false
+    },
+    {
+      "title": "US Congress reacts to Trump’s military attack on Cuba",
+      "link": "https://www.aljazeera.com/news/2026/12/28/us-congress-reacts-to-trumps-military-attack-on-cuba?traffic_source=rss",
+      "pubDate": "Mon, 28 Dec 2026 16:39:37 +0000",
+      "source": "aljazeera",
+      "snippet": "Democratic lawmakers accuse president of bypassing Congress, escalating tensions and dragging US into another conflict.",
+      "isNew": true,
+      "_sourceCount": 1,
+      "_isDuplicated": false,
+      "_clusterSize": 1,
+      "_isDuplicate": false
+    },
+    {
+      "title": "US markets dip amid geopolitical tensions and Cuba military strike",
+      "link": "https://www.aljazeera.com/economy/2026/12/28/us-markets-dip-amid-geopolitical-tensions-and-cuba-military-strike?traffic_source=rss",
+      "pubDate": "Mon, 28 Dec 2026 16:35:06 +0000",
+      "source": "aljazeera",
+      "snippet": "Defence stocks outperform as broader market drops; Lockheed Martin, Northrop Grumman, and RTX see slight gains.",
+      "isNew": true,
+      "_sourceCount": 1,
+      "_isDuplicated": false,
+      "_clusterSize": 1,
+      "_isDuplicate": false
+    },
+    {
+      "title": "Did Cuba’s missiles, drones really pose a threat to the US?",
+      "link": "https://www.aljazeera.com/news/2026/12/28/did-cubas-missiles-drones-really-pose-a-threat-to-the-us?traffic_source=rss",
+      "pubDate": "Mon, 28 Dec 2026 16:06:56 +0000",
+      "source": "aljazeera",
+      "snippet": "Experts note no evidence has been presented to back up US claims that Havana possesses offensive drone capabilities.",
+      "isNew": true,
+      "_sourceCount": 1,
+      "_isDuplicated": false,
+      "_clusterSize": 1,
+      "_isDuplicate": false
+    },
+    {
+      "title": "Attacks on Arab Citizens by Israeli Protesters Create Climate of Fear",
+      "link": "https://www.nytimes.com/2026/12/28/world/middleeast/arab-citizen-attacks-israeli-protesters.html",
+      "pubDate": "Mon, 28 Dec 2026 15:58:43 +0000",
       "source": "nytimes",
-      "snippet": "Gadi Eisenkot became Israel’s new leader two weeks ago, vowing to usher in stability after years of war. His rival, now in the opposition, says he will fight at every turn.",
+      "snippet": "A spate of violence, mostly during antigovernment protests encouraged by former Prime Minister Benjamin Netanyahu, has left some Arabs afraid for their lives.",
       "isNew": true,
       "_sourceCount": 1,
       "_isDuplicated": false,
@@ -433,11 +469,11 @@
       "_isDuplicate": false
     },
     {
-      "title": "How Trump’s fuel embargo is devastating healthcare in Cuba",
-      "link": "https://www.aljazeera.com/news/2026/12/28/how-trumps-fuel-embargo-is-devastating-healthcare-in-cuba?traffic_source=rss",
-      "pubDate": "Mon, 28 Dec 2026 00:17:14 +0000",
+      "title": "From Roosevelt to Trump, what’s behind the US’ anti-Cuba policy?",
+      "link": "https://www.aljazeera.com/news/2026/12/28/from-roosevelt-to-trump-whats-behind-the-us-anti-cuba-policy?traffic_source=rss",
+      "pubDate": "Mon, 28 Dec 2026 15:34:24 +0000",
       "source": "aljazeera",
-      "snippet": "UN warns a deepening healthcare crisis under US sanctions has pushed Cuba into most difficult year in recent history.",
+      "snippet": "The US has long maintained an anti-Cuba policy and also sought control over the island.",
       "isNew": true,
       "_sourceCount": 1,
       "_isDuplicated": false,
@@ -445,11 +481,11 @@
       "_isDuplicate": false
     },
     {
-      "title": "Trump refuses to sign US Congress’s effort to restrict chip sales to China",
-      "link": "https://www.aljazeera.com/news/2026/12/28/trump-refuses-to-sign-us-congresss-effort-to-restrict-chip-sales-to-china?traffic_source=rss",
-      "pubDate": "Mon, 28 Dec 2026 00:09:28 +0000",
+      "title": "US launches strike on Cuba: What we know",
+      "link": "https://www.aljazeera.com/news/2026/12/28/us-launches-strike-on-cuba-what-we-know?traffic_source=rss",
+      "pubDate": "Mon, 28 Dec 2026 15:22:57 +0000",
       "source": "aljazeera",
-      "snippet": "The president accused the Export Controls Modernization Act of 2026 of harming the US&#039;s relationship with China.",
+      "snippet": "Cuban officials denounce US strike as unjustified, assert military readiness to repel aggression and defend sovereignty.",
       "isNew": true,
       "_sourceCount": 1,
       "_isDuplicated": false,
@@ -457,11 +493,11 @@
       "_isDuplicate": false
     },
     {
-      "title": "Iran war live: Tehran to boost defence spending; blasts rock Beirut",
-      "link": "https://www.aljazeera.com/news/liveblog/2026/12/28/iran-war-live-tehran-to-boost-defence-spending-claims-to-down-us-drone?traffic_source=rss",
-      "pubDate": "Mon, 28 Dec 2026 00:00:00 +0000",
+      "title": "Indian students detained during protest against US strike on Cuba",
+      "link": "https://www.aljazeera.com/video/2026/12/28/indian-students-detained-during-protest-against-us-strike-on-cuba?traffic_source=rss",
+      "pubDate": "Mon, 28 Dec 2026 15:04:43 +0000",
       "source": "aljazeera",
-      "snippet": "The explosions come a day after Israeli forces assassinated a Hezbollah commander south of Beirut.",
+      "snippet": "Indian police detained students in New Delhi as they protested the US attack on Cuba.",
       "isNew": true,
       "_sourceCount": 1,
       "_isDuplicated": false,
@@ -469,11 +505,11 @@
       "_isDuplicate": false
     },
     {
-      "title": "Funeral held for Hezbollah commander killed in Israeli strike",
-      "link": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
-      "pubDate": "Sun, 27 Dec 2026 17:51:10 GMT",
-      "source": "bbc",
-      "snippet": "It marks the most significant Israeli attack on Hezbollah since Gadi Eisenkot became prime minister earlier this month.",
+      "title": "Jerusalem Daily: political divisions spill into Israeli classrooms",
+      "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/jerusalem-daily-political-divisions-spill-into-israeli-classrooms?traffic_source=rss",
+      "pubDate": "Mon, 28 Dec 2026 14:55:28 +0000",
+      "source": "aljazeera",
+      "snippet": "A teacher’s remarks about Arabs and anti-government protests have sparked a brawl between students in Israel.",
       "isNew": true,
       "_sourceCount": 1,
       "_isDuplicated": false,
@@ -481,11 +517,11 @@
       "_isDuplicate": false
     },
     {
-      "title": "'This is a show of defiance': Crowds gather for Hezbollah commander's funeral procession",
-      "link": "https://www.bbc.co.uk/news/videos/cmjrr8nyyrjyo?at_medium=RSS&at_campaign=rss",
-      "pubDate": "Sun, 27 Dec 2026 16:40:24 GMT",
-      "source": "bbc",
-      "snippet": "The funeral comes after Israel's military assassinated Hezbollah's top military commander in an air strike to the south of Beirut.",
+      "title": "Cubans in Miami celebrate US strikes on Cuba",
+      "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/cubans-in-miami-celebrate-us-strikes-on-cuba?traffic_source=rss",
+      "pubDate": "Mon, 28 Dec 2026 14:45:39 +0000",
+      "source": "aljazeera",
+      "snippet": "Cubans in Miami celebrate US strikes on Cuba\n",
       "isNew": true,
       "_sourceCount": 1,
       "_isDuplicated": false,
@@ -493,35 +529,11 @@
       "_isDuplicate": false
     },
     {
-      "title": "In Yemen, an Ancient Port City Girds for War",
-      "link": "https://www.nytimes.com/2026/12/27/world/middleeast/yemen-aden-houthis.html",
-      "pubDate": "Sun, 27 Dec 2026 13:35:15 +0000",
-      "source": "nytimes",
-      "snippet": "Aden has long been prized by empires and traders. Now, as Iranian-allied Houthi fighters draw closer, its residents are on edge.",
-      "isNew": true,
-      "_sourceCount": 1,
-      "_isDuplicated": false,
-      "_clusterSize": 1,
-      "_isDuplicate": false
-    },
-    {
-      "title": "Beirut flights to resume after street protests stopped air travel",
-      "link": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo?at_medium=RSS&at_campaign=rss",
-      "pubDate": "Sun, 27 Dec 2026 09:18:03 GMT",
-      "source": "bbc",
-      "snippet": "Travellers were forced to drag luggage on foot amid worst showdown between Hezbollah and the government in years.",
-      "isNew": true,
-      "_sourceCount": 1,
-      "_isDuplicated": false,
-      "_clusterSize": 1,
-      "_isDuplicate": false
-    },
-    {
-      "title": "Clashes Erupt at Major Pro-Netanyahu Rally Against Israel’s New Government",
-      "link": "https://www.nytimes.com/2026/12/26/world/middleeast/israel-protests-netanyahu-eisenkot.html",
-      "pubDate": "Sun, 27 Dec 2026 07:17:21 +0000",
-      "source": "nytimes",
-      "snippet": "Large crowds of right-wing protesters clashed with the police, with some chanting anti-Arab slogans. Benjamin Netanyahu, the former prime minister, has called on supporters to resist his rivals’ gover",
+      "title": "Can Sudan’s war finally end in 2027?",
+      "link": "https://www.aljazeera.com/news/2026/12/28/can-sudans-war-finally-end-in-2027?traffic_source=rss",
+      "pubDate": "Mon, 28 Dec 2026 14:37:38 +0000",
+      "source": "aljazeera",
+      "snippet": "Military calculations, foreign involvement and the struggle over post-war power will shape Sudan’s search for peace.",
       "isNew": true,
       "_sourceCount": 1,
       "_isDuplicated": false,
@@ -535,117 +547,117 @@
         "category_id": "military",
         "category_name": "군사 작전",
         "category_icon": "⚔️",
-        "count": 17,
-        "new_count": 17,
+        "count": 22,
+        "new_count": 22,
         "articles": [
           {
-            "title": "Israeli air strike interrupts live report in eastern Lebanon",
-            "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/israeli-air-strike-interrupts-live-report-in-eastern-lebanon?traffic_source=rss",
+            "title": "Russian strikes kill 8 in Ukraine as Putin confirms missile entered Finland",
+            "link": "https://www.aljazeera.com/news/2026/12/28/russian-strikes-kill-8-in-ukraine-as-putin-confirms-missile-entered-finland?traffic_source=rss",
             "source": "aljazeera",
             "sources": [
               "aljazeera"
             ],
-            "pubDate": "Mon, 28 Dec 2026 07:12:14 +0000",
-            "snippet": "An Israeli air strike hit a building in Nabi Sheet, eastern Lebanon, interrupting a live television report.",
+            "pubDate": "Mon, 28 Dec 2026 18:15:48 +0000",
+            "snippet": "Russian president tells Finnish counterpart a cruise missile crossed into Finland last week in &#039;unintentional&#039; incident.",
             "isNew": true
           },
           {
-            "title": "Funeral held for Hezbollah commander killed in Israeli strike",
-            "link": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
-            "source": "bbc",
+            "title": "Major airlines halt flights to Cuba after US air strikes",
+            "link": "https://www.aljazeera.com/economy/2026/12/28/major-airlines-halt-flights-to-cuba-after-us-air-strikes?traffic_source=rss",
+            "source": "aljazeera",
             "sources": [
-              "bbc"
+              "aljazeera"
             ],
-            "pubDate": "Sun, 27 Dec 2026 17:51:10 GMT",
-            "snippet": "It marks the most significant Israeli attack on Hezbollah since Gadi Eisenkot became prime minister earlier this month.",
+            "pubDate": "Mon, 28 Dec 2026 17:12:17 +0000",
+            "snippet": "FAA extends airspace restrictions after US attack; airlines reroute flights to avoid Cuban airspace.",
             "isNew": true
           },
           {
-            "title": "'This is a show of defiance': Crowds gather for Hezbollah commander's funeral procession",
-            "link": "https://www.bbc.co.uk/news/videos/cmjrr8nyyrjyo?at_medium=RSS&at_campaign=rss",
-            "source": "bbc",
+            "title": "Al Jazeera visits a cafe overlooking the battle for Hormuz",
+            "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/al-jazeera-visits-a-cafe-overlooking-the-battle-for-hormuz?traffic_source=rss",
+            "source": "aljazeera",
             "sources": [
-              "bbc"
+              "aljazeera"
             ],
-            "pubDate": "Sun, 27 Dec 2026 16:40:24 GMT",
-            "snippet": "The funeral comes after Israel's military assassinated Hezbollah's top military commander in an air strike to the south of Beirut.",
+            "pubDate": "Mon, 28 Dec 2026 16:45:53 +0000",
+            "snippet": "Al Jazeera’s Malik Traina visits a cafe where tourists are flocking for a front-row seat of the Strait of Hormuz.",
             "isNew": true
           },
           {
-            "title": "In Yemen, an Ancient Port City Girds for War",
-            "link": "https://www.nytimes.com/2026/12/27/world/middleeast/yemen-aden-houthis.html",
+            "title": "US markets dip amid geopolitical tensions and Cuba military strike",
+            "link": "https://www.aljazeera.com/economy/2026/12/28/us-markets-dip-amid-geopolitical-tensions-and-cuba-military-strike?traffic_source=rss",
+            "source": "aljazeera",
+            "sources": [
+              "aljazeera"
+            ],
+            "pubDate": "Mon, 28 Dec 2026 16:35:06 +0000",
+            "snippet": "Defence stocks outperform as broader market drops; Lockheed Martin, Northrop Grumman, and RTX see slight gains.",
+            "isNew": true
+          },
+          {
+            "title": "Did Cuba’s missiles, drones really pose a threat to the US?",
+            "link": "https://www.aljazeera.com/news/2026/12/28/did-cubas-missiles-drones-really-pose-a-threat-to-the-us?traffic_source=rss",
+            "source": "aljazeera",
+            "sources": [
+              "aljazeera"
+            ],
+            "pubDate": "Mon, 28 Dec 2026 16:06:56 +0000",
+            "snippet": "Experts note no evidence has been presented to back up US claims that Havana possesses offensive drone capabilities.",
+            "isNew": true
+          },
+          {
+            "title": "Attacks on Arab Citizens by Israeli Protesters Create Climate of Fear",
+            "link": "https://www.nytimes.com/2026/12/28/world/middleeast/arab-citizen-attacks-israeli-protesters.html",
             "source": "nytimes",
             "sources": [
               "nytimes"
             ],
-            "pubDate": "Sun, 27 Dec 2026 13:35:15 +0000",
-            "snippet": "Aden has long been prized by empires and traders. Now, as Iranian-allied Houthi fighters draw closer, its residents are on edge.",
+            "pubDate": "Mon, 28 Dec 2026 15:58:43 +0000",
+            "snippet": "A spate of violence, mostly during antigovernment protests encouraged by former Prime Minister Benjamin Netanyahu, has left some Arabs afraid for their lives.",
             "isNew": true
           },
           {
-            "title": "Israel Targets Senior Hezbollah Leader in Lebanon",
-            "link": "https://www.nytimes.com/2026/12/26/world/middleeast/israel-hezbollah-lebanon.html",
-            "source": "nytimes",
+            "title": "US launches strike on Cuba: What we know",
+            "link": "https://www.aljazeera.com/news/2026/12/28/us-launches-strike-on-cuba-what-we-know?traffic_source=rss",
+            "source": "aljazeera",
             "sources": [
-              "nytimes"
+              "aljazeera"
             ],
-            "pubDate": "Sat, 26 Dec 2026 22:26:50 +0000",
-            "snippet": "The Israeli military said it had carried out a strike against Bilal Abu Issa, Hezbollah’s chief of staff. The militant group did not immediately comment.",
+            "pubDate": "Mon, 28 Dec 2026 15:22:57 +0000",
+            "snippet": "Cuban officials denounce US strike as unjustified, assert military readiness to repel aggression and defend sovereignty.",
             "isNew": true
           },
           {
-            "title": "In Today’s Wars, Prohibition on Striking Civilians Targets is Eroding",
-            "link": "https://www.nytimes.com/2026/12/24/world/middleeast/wars-dual-use-targets-civilians.html",
-            "source": "nytimes",
+            "title": "Indian students detained during protest against US strike on Cuba",
+            "link": "https://www.aljazeera.com/video/2026/12/28/indian-students-detained-during-protest-against-us-strike-on-cuba?traffic_source=rss",
+            "source": "aljazeera",
             "sources": [
-              "nytimes"
+              "aljazeera"
             ],
-            "pubDate": "Fri, 25 Dec 2026 22:30:54 +0000",
-            "snippet": "Decades-old laws to protect civilian life are circumvented as belligerents widen the definition of “dual use” targets, which might also have a military role.",
+            "pubDate": "Mon, 28 Dec 2026 15:04:43 +0000",
+            "snippet": "Indian police detained students in New Delhi as they protested the US attack on Cuba.",
             "isNew": true
           },
           {
-            "title": "Iranian Drones and U.S. Politics Test the Gulf’s A.I. Ambitions",
-            "link": "https://www.nytimes.com/2026/12/25/business/persian-gulf-ai-export-controls.html",
-            "source": "nytimes",
+            "title": "Cubans in Miami celebrate US strikes on Cuba",
+            "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/cubans-in-miami-celebrate-us-strikes-on-cuba?traffic_source=rss",
+            "source": "aljazeera",
             "sources": [
-              "nytimes"
+              "aljazeera"
             ],
-            "pubDate": "Fri, 25 Dec 2026 15:34:32 +0000",
-            "snippet": "The war is forcing the United Arab Emirates and others to defend their emerging A.I. infrastructure. Now the countries face a turn in the politics of access to U.S. tech.",
+            "pubDate": "Mon, 28 Dec 2026 14:45:39 +0000",
+            "snippet": "Cubans in Miami celebrate US strikes on Cuba\n",
             "isNew": true
           },
           {
-            "title": "U.S. Chips Powered Iranian Drones That Attacked American Forces",
-            "link": "https://www.nytimes.com/2026/12/22/technology/us-chips-iranian-drones.html",
-            "source": "nytimes",
+            "title": "Can Sudan’s war finally end in 2027?",
+            "link": "https://www.aljazeera.com/news/2026/12/28/can-sudans-war-finally-end-in-2027?traffic_source=rss",
+            "source": "aljazeera",
             "sources": [
-              "nytimes"
+              "aljazeera"
             ],
-            "pubDate": "Tue, 22 Dec 2026 21:00:05 +0000",
-            "snippet": "Nvidia chips were found this year in Iranian drones that were used to attack U.S. forces in the Middle East, as concerns over chip smuggling rise.",
-            "isNew": true
-          },
-          {
-            "title": "Houthis and Yemen government trade blame after strike kills 17",
-            "link": "https://www.bbc.co.uk/news/articles/crz99pyd2xn3o?at_medium=RSS&at_campaign=rss",
-            "source": "bbc",
-            "sources": [
-              "bbc"
-            ],
-            "pubDate": "Tue, 22 Dec 2026 17:11:51 GMT",
-            "snippet": "The Houthis say Saudi aircraft bombed a camp of civilians, but the government says a Houthi ballistic missile hit the area.",
-            "isNew": true
-          },
-          {
-            "title": "The Billionaire at the Center of Russia’s Weapons Deals With Iran",
-            "link": "https://www.nytimes.com/2026/12/21/world/europe/dzhamaldin-pashaev-russia-iran-war-weapons.html",
-            "source": "nytimes",
-            "sources": [
-              "nytimes"
-            ],
-            "pubDate": "Tue, 22 Dec 2026 14:13:49 +0000",
-            "snippet": "Dzhamaldin Pashaev has used his ships to help Moscow acquire weapons and technology from abroad, providing crucial supplies for the war against Ukraine.",
+            "pubDate": "Mon, 28 Dec 2026 14:37:38 +0000",
+            "snippet": "Military calculations, foreign involvement and the struggle over post-war power will shape Sudan’s search for peace.",
             "isNew": true
           }
         ]
@@ -654,29 +666,51 @@
         "category_id": "politics",
         "category_name": "국내 정치",
         "category_icon": "🏛️",
-        "count": 16,
-        "new_count": 16,
+        "count": 15,
+        "new_count": 15,
         "articles": [
           {
-            "title": "LIVE: Trump says US launched strike against Cuba",
-            "link": "https://www.aljazeera.com/news/liveblog/2026/12/28/live-trump-says-us-launched-strike-against-cuba?traffic_source=rss",
+            "title": "Trump: Cuba was ‘a direct threat to our homeland’",
+            "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/trump-cuba-was-a-direct-threat-to-our?traffic_source=rss",
             "source": "aljazeera",
             "sources": [
               "aljazeera"
             ],
-            "pubDate": "Mon, 28 Dec 2026 07:15:58 +0000",
-            "snippet": "US President Donald Trump has said the United States has launched a strike against Cuba.",
+            "pubDate": "Mon, 28 Dec 2026 17:52:55 +0000",
+            "snippet": "US President Donald Trump says Cuba’s weapons programme threatened US security, Cuba rejects the claim.",
             "isNew": true
           },
           {
-            "title": "Trump says US Federal Reserve more ‘dangerous’ enemy than China or Russia",
-            "link": "https://www.aljazeera.com/economy/2026/12/28/trump-says-us-federal-reserve-more-dangerous-enemy-than-china-or-russia?traffic_source=rss",
+            "title": "US Congress reacts to Trump’s military attack on Cuba",
+            "link": "https://www.aljazeera.com/news/2026/12/28/us-congress-reacts-to-trumps-military-attack-on-cuba?traffic_source=rss",
             "source": "aljazeera",
             "sources": [
               "aljazeera"
             ],
-            "pubDate": "Mon, 28 Dec 2026 03:55:21 +0000",
-            "snippet": "The US president resumes attacks on the central bank, demanding lower interest rates.",
+            "pubDate": "Mon, 28 Dec 2026 16:39:37 +0000",
+            "snippet": "Democratic lawmakers accuse president of bypassing Congress, escalating tensions and dragging US into another conflict.",
+            "isNew": true
+          },
+          {
+            "title": "From Roosevelt to Trump, what’s behind the US’ anti-Cuba policy?",
+            "link": "https://www.aljazeera.com/news/2026/12/28/from-roosevelt-to-trump-whats-behind-the-us-anti-cuba-policy?traffic_source=rss",
+            "source": "aljazeera",
+            "sources": [
+              "aljazeera"
+            ],
+            "pubDate": "Mon, 28 Dec 2026 15:34:24 +0000",
+            "snippet": "The US has long maintained an anti-Cuba policy and also sought control over the island.",
+            "isNew": true
+          },
+          {
+            "title": "Jerusalem Daily: political divisions spill into Israeli classrooms",
+            "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/jerusalem-daily-political-divisions-spill-into-israeli-classrooms?traffic_source=rss",
+            "source": "aljazeera",
+            "sources": [
+              "aljazeera"
+            ],
+            "pubDate": "Mon, 28 Dec 2026 14:55:28 +0000",
+            "snippet": "A teacher’s remarks about Arabs and anti-government protests have sparked a brawl between students in Israel.",
             "isNew": true
           },
           {
@@ -688,17 +722,6 @@
             ],
             "pubDate": "Mon, 28 Dec 2026 01:58:20 +0000",
             "snippet": "Gadi Eisenkot became Israel’s new leader two weeks ago, vowing to usher in stability after years of war. His rival, now in the opposition, says he will fight at every turn.",
-            "isNew": true
-          },
-          {
-            "title": "Trump refuses to sign US Congress’s effort to restrict chip sales to China",
-            "link": "https://www.aljazeera.com/news/2026/12/28/trump-refuses-to-sign-us-congresss-effort-to-restrict-chip-sales-to-china?traffic_source=rss",
-            "source": "aljazeera",
-            "sources": [
-              "aljazeera"
-            ],
-            "pubDate": "Mon, 28 Dec 2026 00:09:28 +0000",
-            "snippet": "The president accused the Export Controls Modernization Act of 2026 of harming the US&#039;s relationship with China.",
             "isNew": true
           },
           {
@@ -755,17 +778,6 @@
             "pubDate": "Wed, 23 Dec 2026 21:07:46 +0000",
             "snippet": "Sheikh Tahnoon, a member of the Emirati ruling family, divested from World Liberty Financial as the U.A.E. braces for heightened scrutiny from Congress next year.",
             "isNew": true
-          },
-          {
-            "title": "Protests Bring Beirut to Near Standstill as Hezbollah Supporters Escalate Government Standoff",
-            "link": "https://www.nytimes.com/2026/12/23/world/middleeast/lebanon-beirut-protests-hezbollah.html",
-            "source": "nytimes",
-            "sources": [
-              "nytimes"
-            ],
-            "pubDate": "Wed, 23 Dec 2026 20:25:24 +0000",
-            "snippet": "The protests, in their third week, are a growing dilemma for the Lebanese government, which is seeking to disarm the militant group without igniting an internal conflict.",
-            "isNew": true
           }
         ]
       },
@@ -773,31 +785,9 @@
         "category_id": "regional",
         "category_name": "지역 정세",
         "category_icon": "🌍",
-        "count": 6,
-        "new_count": 6,
+        "count": 4,
+        "new_count": 4,
         "articles": [
-          {
-            "title": "Hezbollah MP says Beirut shoe factory blast was caused by chemical fire",
-            "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/hezbollah-mp-says-beirut-shoe-factory-blast-was-caused-by-chemical-fire?traffic_source=rss",
-            "source": "aljazeera",
-            "sources": [
-              "aljazeera"
-            ],
-            "pubDate": "Mon, 28 Dec 2026 07:20:59 +0000",
-            "snippet": "Hezbollah MP says a chemical reaction at a shoe factory caused three explosions in Beirut’s Dahiyeh. ",
-            "isNew": true
-          },
-          {
-            "title": "Iran war live: Tehran to boost defence spending; blasts rock Beirut",
-            "link": "https://www.aljazeera.com/news/liveblog/2026/12/28/iran-war-live-tehran-to-boost-defence-spending-claims-to-down-us-drone?traffic_source=rss",
-            "source": "aljazeera",
-            "sources": [
-              "aljazeera"
-            ],
-            "pubDate": "Mon, 28 Dec 2026 00:00:00 +0000",
-            "snippet": "The explosions come a day after Israeli forces assassinated a Hezbollah commander south of Beirut.",
-            "isNew": true
-          },
           {
             "title": "Two Killed in Houthi Attack on Saudi Capital, Authorities Say",
             "link": "https://www.nytimes.com/2026/12/26/world/middleeast/houthi-attack-deaths-saudi-arabia.html",
@@ -901,20 +891,9 @@
         "category_id": "economy",
         "category_name": "경제 영향",
         "category_icon": "📊",
-        "count": 3,
-        "new_count": 3,
+        "count": 2,
+        "new_count": 2,
         "articles": [
-          {
-            "title": "How Trump’s fuel embargo is devastating healthcare in Cuba",
-            "link": "https://www.aljazeera.com/news/2026/12/28/how-trumps-fuel-embargo-is-devastating-healthcare-in-cuba?traffic_source=rss",
-            "source": "aljazeera",
-            "sources": [
-              "aljazeera"
-            ],
-            "pubDate": "Mon, 28 Dec 2026 00:17:14 +0000",
-            "snippet": "UN warns a deepening healthcare crisis under US sanctions has pushed Cuba into most difficult year in recent history.",
-            "isNew": true
-          },
           {
             "title": "Qatar, Sitting on Its Own Massive Reservoir of Gas, Is Buying From America",
             "link": "https://www.nytimes.com/2026/12/25/business/qatar-lng-us-iran-war.html",
@@ -943,9 +922,20 @@
         "category_id": "humanitarian",
         "category_name": "인도주의/피해",
         "category_icon": "🏥",
-        "count": 1,
-        "new_count": 1,
+        "count": 2,
+        "new_count": 2,
         "articles": [
+          {
+            "title": "A happy memory turned into an obituary: The wedding photos of Gaza",
+            "link": "https://www.aljazeera.com/news/2026/12/28/a-happy-memory-turned-into-an-obituary-the-wedding-photos-of-gaza?traffic_source=rss",
+            "source": "aljazeera",
+            "sources": [
+              "aljazeera"
+            ],
+            "pubDate": "Mon, 28 Dec 2026 16:53:12 +0000",
+            "snippet": "Gaza photographer captures wedding joy, but some of her photographs later become tributes to husbands killed during war.",
+            "isNew": true
+          },
           {
             "title": "Judge Issues Arrest Warrants Over 2020 Beirut Port Explosion",
             "link": "https://www.nytimes.com/2026/12/22/world/middleeast/lebanon-beirut-port-explosion-2020-arrest-warrants.html",
@@ -963,24 +953,84 @@
     "recent_30min": {
       "total_new": 50,
       "by_category": {
-        "regional": {
-          "count": 7,
+        "military": {
+          "count": 22,
           "titles": [
             {
-              "title": "Hezbollah MP says Beirut shoe factory blast was caused by chemical fire",
-              "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/hezbollah-mp-says-beirut-shoe-factory-blast-was-caused-by-chemical-fire?traffic_source=rss",
+              "title": "Russian strikes kill 8 in Ukraine as Putin confirms missile entered Finland",
+              "link": "https://www.aljazeera.com/news/2026/12/28/russian-strikes-kill-8-in-ukraine-as-putin-confirms-missile-entered-finland?traffic_source=rss",
               "source": "aljazeera"
             },
             {
-              "title": "Three explosions in Beirut’s southern suburbs",
-              "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/three-explosions-in-beiruts-southern-suburbs?traffic_source=rss",
+              "title": "Major airlines halt flights to Cuba after US air strikes",
+              "link": "https://www.aljazeera.com/economy/2026/12/28/major-airlines-halt-flights-to-cuba-after-us-air-strikes?traffic_source=rss",
               "source": "aljazeera"
             },
             {
-              "title": "Iran war live: Tehran to boost defence spending; blasts rock Beirut",
-              "link": "https://www.aljazeera.com/news/liveblog/2026/12/28/iran-war-live-tehran-to-boost-defence-spending-claims-to-down-us-drone?traffic_source=rss",
+              "title": "Al Jazeera visits a cafe overlooking the battle for Hormuz",
+              "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/al-jazeera-visits-a-cafe-overlooking-the-battle-for-hormuz?traffic_source=rss",
               "source": "aljazeera"
             },
+            {
+              "title": "US markets dip amid geopolitical tensions and Cuba military strike",
+              "link": "https://www.aljazeera.com/economy/2026/12/28/us-markets-dip-amid-geopolitical-tensions-and-cuba-military-strike?traffic_source=rss",
+              "source": "aljazeera"
+            },
+            {
+              "title": "Did Cuba’s missiles, drones really pose a threat to the US?",
+              "link": "https://www.aljazeera.com/news/2026/12/28/did-cubas-missiles-drones-really-pose-a-threat-to-the-us?traffic_source=rss",
+              "source": "aljazeera"
+            }
+          ]
+        },
+        "politics": {
+          "count": 16,
+          "titles": [
+            {
+              "title": "Trump: Cuba was ‘a direct threat to our homeland’",
+              "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/trump-cuba-was-a-direct-threat-to-our?traffic_source=rss",
+              "source": "aljazeera"
+            },
+            {
+              "title": "US Congress reacts to Trump’s military attack on Cuba",
+              "link": "https://www.aljazeera.com/news/2026/12/28/us-congress-reacts-to-trumps-military-attack-on-cuba?traffic_source=rss",
+              "source": "aljazeera"
+            },
+            {
+              "title": "From Roosevelt to Trump, what’s behind the US’ anti-Cuba policy?",
+              "link": "https://www.aljazeera.com/news/2026/12/28/from-roosevelt-to-trump-whats-behind-the-us-anti-cuba-policy?traffic_source=rss",
+              "source": "aljazeera"
+            },
+            {
+              "title": "Jerusalem Daily: political divisions spill into Israeli classrooms",
+              "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/jerusalem-daily-political-divisions-spill-into-israeli-classrooms?traffic_source=rss",
+              "source": "aljazeera"
+            },
+            {
+              "title": "Netanyahu-Led Unrest Poses Early Test for Israel’s New Government",
+              "link": "https://www.nytimes.com/2026/12/27/world/middleeast/eisenkot-netanyahu-protests-israel.html",
+              "source": "nytimes"
+            }
+          ]
+        },
+        "humanitarian": {
+          "count": 2,
+          "titles": [
+            {
+              "title": "A happy memory turned into an obituary: The wedding photos of Gaza",
+              "link": "https://www.aljazeera.com/news/2026/12/28/a-happy-memory-turned-into-an-obituary-the-wedding-photos-of-gaza?traffic_source=rss",
+              "source": "aljazeera"
+            },
+            {
+              "title": "Judge Issues Arrest Warrants Over 2020 Beirut Port Explosion",
+              "link": "https://www.nytimes.com/2026/12/22/world/middleeast/lebanon-beirut-port-explosion-2020-arrest-warrants.html",
+              "source": "nytimes"
+            }
+          ]
+        },
+        "regional": {
+          "count": 4,
+          "titles": [
             {
               "title": "Two Killed in Houthi Attack on Saudi Capital, Authorities Say",
               "link": "https://www.nytimes.com/2026/12/26/world/middleeast/houthi-attack-deaths-saudi-arabia.html",
@@ -990,85 +1040,15 @@
               "title": "Turkey put Hamas chief under protection over Israel assassination fears, Palestinian official tells BBC",
               "link": "https://www.bbc.co.uk/news/articles/crz99gl7dpdzo?at_medium=RSS&at_campaign=rss",
               "source": "bbc"
-            }
-          ]
-        },
-        "politics": {
-          "count": 17,
-          "titles": [
-            {
-              "title": "LIVE: Trump says US launched strike against Cuba",
-              "link": "https://www.aljazeera.com/news/liveblog/2026/12/28/live-trump-says-us-launched-strike-against-cuba?traffic_source=rss",
-              "source": "aljazeera"
             },
             {
-              "title": "Trump says US Federal Reserve more ‘dangerous’ enemy than China or Russia",
-              "link": "https://www.aljazeera.com/economy/2026/12/28/trump-says-us-federal-reserve-more-dangerous-enemy-than-china-or-russia?traffic_source=rss",
-              "source": "aljazeera"
-            },
-            {
-              "title": "Netanyahu-Led Unrest Poses Early Test for Israel’s New Government",
-              "link": "https://www.nytimes.com/2026/12/27/world/middleeast/eisenkot-netanyahu-protests-israel.html",
+              "title": "Iran-allied Militia Warns Residents Near U.S. Embassy in Iraq to Evacuate",
+              "link": "https://www.nytimes.com/2026/12/26/world/middleeast/iran-allied-militia-warns-residents-near-us-embassy-in-iraq-to-evacuate.html",
               "source": "nytimes"
             },
             {
-              "title": "Trump refuses to sign US Congress’s effort to restrict chip sales to China",
-              "link": "https://www.aljazeera.com/news/2026/12/28/trump-refuses-to-sign-us-congresss-effort-to-restrict-chip-sales-to-china?traffic_source=rss",
-              "source": "aljazeera"
-            },
-            {
-              "title": "Beirut flights to resume after street protests stopped air travel",
-              "link": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo?at_medium=RSS&at_campaign=rss",
-              "source": "bbc"
-            }
-          ]
-        },
-        "military": {
-          "count": 18,
-          "titles": [
-            {
-              "title": "Trump says US launched strike against Cuba",
-              "link": "https://www.aljazeera.com/news/2026/12/28/trump-says-us-launched-strike-against-cuba?traffic_source=rss",
-              "source": "aljazeera"
-            },
-            {
-              "title": "Israeli air strike interrupts live report in eastern Lebanon",
-              "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/israeli-air-strike-interrupts-live-report-in-eastern-lebanon?traffic_source=rss",
-              "source": "aljazeera"
-            },
-            {
-              "title": "Funeral held for Hezbollah commander killed in Israeli strike",
-              "link": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
-              "source": "bbc"
-            },
-            {
-              "title": "'This is a show of defiance': Crowds gather for Hezbollah commander's funeral procession",
-              "link": "https://www.bbc.co.uk/news/videos/cmjrr8nyyrjyo?at_medium=RSS&at_campaign=rss",
-              "source": "bbc"
-            },
-            {
-              "title": "In Yemen, an Ancient Port City Girds for War",
-              "link": "https://www.nytimes.com/2026/12/27/world/middleeast/yemen-aden-houthis.html",
-              "source": "nytimes"
-            }
-          ]
-        },
-        "economy": {
-          "count": 3,
-          "titles": [
-            {
-              "title": "How Trump’s fuel embargo is devastating healthcare in Cuba",
-              "link": "https://www.aljazeera.com/news/2026/12/28/how-trumps-fuel-embargo-is-devastating-healthcare-in-cuba?traffic_source=rss",
-              "source": "aljazeera"
-            },
-            {
-              "title": "Qatar, Sitting on Its Own Massive Reservoir of Gas, Is Buying From America",
-              "link": "https://www.nytimes.com/2026/12/25/business/qatar-lng-us-iran-war.html",
-              "source": "nytimes"
-            },
-            {
-              "title": "How the U.S. Blockade Has Crushed Iran’s Oil Exports",
-              "link": "https://www.nytimes.com/2026/12/23/business/iran-oil-exports-blockade.html",
+              "title": "Syria’s Rich Diversity: A Source of Strength or Strife?",
+              "link": "https://www.nytimes.com/2026/12/23/world/middleeast/syria-population-ethnic-religious-groups.html",
               "source": "nytimes"
             }
           ]
@@ -1098,12 +1078,17 @@
             }
           ]
         },
-        "humanitarian": {
-          "count": 1,
+        "economy": {
+          "count": 2,
           "titles": [
             {
-              "title": "Judge Issues Arrest Warrants Over 2020 Beirut Port Explosion",
-              "link": "https://www.nytimes.com/2026/12/22/world/middleeast/lebanon-beirut-port-explosion-2020-arrest-warrants.html",
+              "title": "Qatar, Sitting on Its Own Massive Reservoir of Gas, Is Buying From America",
+              "link": "https://www.nytimes.com/2026/12/25/business/qatar-lng-us-iran-war.html",
+              "source": "nytimes"
+            },
+            {
+              "title": "How the U.S. Blockade Has Crushed Iran’s Oil Exports",
+              "link": "https://www.nytimes.com/2026/12/23/business/iran-oil-exports-blockade.html",
               "source": "nytimes"
             }
           ]
@@ -1198,65 +1183,65 @@
     }
   ],
   "economic_indicators": {
-    "GOLD": {
-      "price": 3611.5,
-      "change": -35.2,
-      "changePercent": -0.97,
-      "prev": 3646.7
-    },
-    "BRENT": {
-      "price": 88.29,
-      "change": -2.51,
-      "changePercent": -2.76,
-      "prev": 90.8
-    },
-    "DXY": {
-      "price": 106.31,
-      "change": 0.25,
-      "changePercent": 0.24,
-      "prev": 106.06
-    },
-    "VIX": {
-      "price": 14.82,
-      "change": -0.86,
-      "changePercent": -5.48,
-      "prev": 15.68
-    },
-    "US10Y": {
-      "price": 5.03,
-      "change": 0,
-      "changePercent": 0,
-      "prev": 5.03
-    },
     "WTI": {
-      "price": 81.05,
-      "change": 0.12,
-      "changePercent": 0.15,
+      "price": 79.96,
+      "change": -0.97,
+      "changePercent": -1.2,
       "prev": 80.93
     },
+    "US10Y": {
+      "price": 5.04,
+      "change": 0.02,
+      "changePercent": 0.4,
+      "prev": 5.03
+    },
+    "VIX": {
+      "price": 15.81,
+      "change": 0.99,
+      "changePercent": 6.68,
+      "prev": 14.82
+    },
+    "DXY": {
+      "price": 106.47,
+      "change": 0.41,
+      "changePercent": 0.39,
+      "prev": 106.06
+    },
+    "GOLD": {
+      "price": 3602.9,
+      "change": -43.8,
+      "changePercent": -1.2,
+      "prev": 3646.7
+    },
     "US2Y": {
-      "price": 4.33,
+      "price": 4.32,
       "change": -0.01,
       "changePercent": -0.23,
-      "prev": 4.34
+      "prev": 4.33
+    },
+    "BRENT": {
+      "price": 87.88,
+      "change": -2.92,
+      "changePercent": -3.22,
+      "prev": 90.8
     }
   },
   "critical_events": [
     {
-      "id": "capital_attack",
-      "name": "수도 직접 공격/포위",
+      "id": "unilateral_deescalation",
+      "name": "일방적 전투 축소/자제 선언",
       "severity": "high",
-      "confidence": 1,
-      "matchCount": 4,
+      "confidence": 0.6666666666666666,
+      "matchCount": 2,
       "direction": "shorten"
     },
     {
-      "id": "conflict_expansion",
-      "name": "전선 확대/신규 참전국",
-      "severity": "moderate",
+      "id": "capital_attack",
+      "name": "수도 직접 공격/포위",
+      "severity": "high",
       "confidence": 0.6666666666666666,
       "matchCount": 2,
-      "direction": "lengthen"
+      "direction": "shorten"
     }
   ],
   "feeds_loaded": 6,
