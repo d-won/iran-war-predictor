@@ -1,12 +1,12 @@
 {
-  "timestamp": "2027-01-02T04:59:25.433Z",
+  "timestamp": "2027-01-02T12:00:57.346Z",
   "war_day": 308,
   "probabilities": {
-    "1개월 내 (~3월)": 18.8,
-    "2~3개월 (4~5월)": 37.7,
-    "4~6개월 (6~8월)": 25.4,
-    "7~12개월 (9월~27/2월)": 13.2,
-    "1년 초과": 4.9
+    "1개월 내 (~3월)": 22.4,
+    "2~3개월 (4~5월)": 39.9,
+    "4~6개월 (6~8월)": 23.9,
+    "7~12개월 (9월~27/2월)": 10.2,
+    "1년 초과": 3.6
   },
   "factors": [
     {
@@ -45,9 +45,9 @@
       "decay": 0.4
     },
     {
-      "factor": "확전 뉴스 우세 (확전6:휴전2)",
-      "impact": "전쟁 장기화 가능성 (확전비율 75%)",
-      "weight": "+0.03%p (4~6개월)",
+      "factor": "확전 뉴스 우세 (확전4:휴전0)",
+      "impact": "전쟁 장기화 가능성 (확전비율 100%)",
+      "weight": "+0.04%p (4~6개월)",
       "direction": "lengthen",
       "detail": "언론에서 휴전보다 확전을 더 많이 보도하고 있습니다.",
       "keywords": [
@@ -164,11 +164,11 @@
       "decay": 1
     },
     {
-      "factor": "협상/외교 뉴스 4건 감지",
-      "impact": "외교적 해결 움직임 포착",
-      "weight": "+0.01%p (1개월내), +0.01%p (2~3개월)",
+      "factor": "협상/외교 뉴스 0건 감지",
+      "impact": "외교 움직임 부재",
+      "weight": "+0.00%p (1개월내), +0.00%p (2~3개월)",
       "direction": "shorten",
-      "detail": "실시간 뉴스에서 협상 관련 기사 4건이 감지되었습니다.",
+      "detail": "실시간 뉴스에서 협상 관련 기사 0건이 감지되었습니다.",
       "keywords": [
         "negotiat",
         "talks",
@@ -181,11 +181,11 @@
       "decay": 1
     },
     {
-      "factor": "지역 확산 뉴스 18건 감지",
+      "factor": "지역 확산 뉴스 16건 감지",
       "impact": "주변국 대규모 연루 → 장기화 위험 높음",
       "weight": "+0.02%p (4~6개월), +0.02%p (7~12개월)",
       "direction": "lengthen",
-      "detail": "주변국을 언급하는 기사 18건이 감지되었습니다.",
+      "detail": "주변국을 언급하는 기사 16건이 감지되었습니다.",
       "keywords": [
         "saudi",
         "uae",
@@ -234,11 +234,73 @@
       "decay": 0.3
     },
     {
+      "factor": "[중대 이벤트] 교전국 정권 붕괴/쿠데타",
+      "impact": "교전국 정권 붕괴 또는 쿠데타. 이라크(2003): 바그다드 함락 후 3주 내 주요 전투 종료. 리비아(2011): 트리폴리 함락 후 2개월 내 종전.",
+      "weight": "+6.7%p (1개월내), +5.3%p (2~3개월), +1.3%p (4~6개월), -3.3%p (7~12개월), -2.7%p (1년초과)",
+      "direction": "shorten",
+      "detail": "교전국 정권 붕괴 또는 쿠데타. 이라크(2003): 바그다드 함락 후 3주 내 주요 전투 종료. 리비아(2011): 트리폴리 함락 후 2개월 내 종전.\n\n신뢰도: 높음 (67%), 관련 기사 2건 감지.\n관련: Why Targeting Iran’s Leadership Hasn’t Brought Regime Change",
+      "keywords": [
+        "regime",
+        "collaps",
+        "regime",
+        "fall",
+        "government",
+        "fall",
+        "capital",
+        "fall",
+        "capital",
+        "captur",
+        "coup",
+        "detat",
+        "government",
+        "overthrow",
+        "regime",
+        "change"
+      ],
+      "applied": "2027-01-02",
+      "active": true,
+      "severity": "critical"
+    },
+    {
+      "factor": "[중대 이벤트] 일방적 전투 축소/자제 선언",
+      "impact": "교전국의 일방적 전투 축소 또는 자제 선언. 역사적으로 패전국의 자발적 전선 축소는 80% 이상 공식 항복의 전조.",
+      "weight": "+3.3%p (1개월내), +4.7%p (2~3개월), -2.0%p (4~6개월), -2.0%p (7~12개월), -0.7%p (1년초과)",
+      "direction": "shorten",
+      "detail": "교전국의 일방적 전투 축소 또는 자제 선언. 역사적으로 패전국의 자발적 전선 축소는 80% 이상 공식 항복의 전조.\n\n신뢰도: 높음 (67%), 관련 기사 2건 감지.\n관련: World reacts to renewed US-Israeli attacks on Iran",
+      "keywords": [
+        "halt",
+        "attack",
+        "stop",
+        "attack",
+        "neighb",
+        "no more",
+        "attack",
+        "withdraw",
+        "forces",
+        "pull back",
+        "troops",
+        "unilateral",
+        "ceasefire",
+        "reduce",
+        "operation",
+        "de-escalat",
+        "announc",
+        "restrain",
+        "attack",
+        "not attack",
+        "suspend",
+        "operation"
+      ],
+      "applied": "2027-01-02",
+      "active": true,
+      "severity": "high"
+    },
+    {
       "factor": "[중대 이벤트] 수도 직접 공격/포위",
       "impact": "수도 직접 공격. 베오그라드(1999): 78일 폭격 후 항복. 바그다드(2003): 21일만에 함락. 수도 타격은 전쟁 지속 의지를 급격히 약화.",
-      "weight": "+2.7%p (1개월내), +4.0%p (2~3개월), -1.3%p (4~6개월), -1.3%p (7~12개월), -0.7%p (1년초과)",
+      "weight": "+4.0%p (1개월내), +6.0%p (2~3개월), -2.0%p (4~6개월), -2.0%p (7~12개월), -1.0%p (1년초과)",
       "direction": "shorten",
-      "detail": "수도 직접 공격. 베오그라드(1999): 78일 폭격 후 항복. 바그다드(2003): 21일만에 함락. 수도 타격은 전쟁 지속 의지를 급격히 약화.\n\n신뢰도: 높음 (67%), 관련 기사 2건 감지.\n관련: Explosions rock Baghdad’s Green Zone after strikes on PMF headquarters",
+      "detail": "수도 직접 공격. 베오그라드(1999): 78일 폭격 후 항복. 바그다드(2003): 21일만에 함락. 수도 타격은 전쟁 지속 의지를 급격히 약화.\n\n신뢰도: 확실 (100%), 관련 기사 6건 감지.\n관련: What sites have been targeted by the U.S., Israel and Iran? | As US, Israel resume strikes on Iran, what happens next? | Photos: Iranians rally against new wave of US and Israeli strikes",
       "keywords": [
         "capital",
         "bomb",
@@ -266,37 +328,37 @@
       "severity": "high"
     },
     {
-      "factor": "[중대 이벤트] 대규모 인도주의 위기",
-      "impact": "대규모 인도주의 위기. 국제사회 개입 압력 증가. 코소보(1999): 난민 위기가 NATO 작전 가속화. 인도적 위기는 국제 종전 압력을 2~3배 강화.",
-      "weight": "+1.3%p (1개월내), +2.7%p (2~3개월), +0.7%p (4~6개월), -0.7%p (7~12개월), -0.7%p (1년초과)",
-      "direction": "shorten",
-      "detail": "대규모 인도주의 위기. 국제사회 개입 압력 증가. 코소보(1999): 난민 위기가 NATO 작전 가속화. 인도적 위기는 국제 종전 압력을 2~3배 강화.\n\n신뢰도: 높음 (67%), 관련 기사 2건 감지.\n관련: Goma residents cling to hope for 2027 amid persistent insecurity",
+      "factor": "[중대 이벤트] 전선 확대/신규 참전국",
+      "impact": "분쟁 확대 또는 신규 참전. 역사적으로 참전국 1개 추가 시 평균 전쟁 기간 30~50% 증가 (Correlates of War 데이터).",
+      "weight": "-1.3%p (1개월내), -2.0%p (2~3개월), +2.7%p (4~6개월), +2.0%p (7~12개월), +1.3%p (1년초과)",
+      "direction": "lengthen",
+      "detail": "분쟁 확대 또는 신규 참전. 역사적으로 참전국 1개 추가 시 평균 전쟁 기간 30~50% 증가 (Correlates of War 데이터).\n\n신뢰도: 높음 (67%), 관련 기사 2건 감지.\n관련: Who is Mojtaba Khamenei, Iran’s supreme leader amid US-Israeli war?",
       "keywords": [
-        "humanitarian",
-        "catastroph",
-        "civilian",
-        "massacre",
-        "genocide",
-        "refugee",
-        "crisis",
-        "humanitarian",
-        "crisis",
-        "war crime",
-        "evidence",
-        "civilian death",
-        "thousand",
-        "ethnic cleansing"
+        "new front",
+        "war spread",
+        "conflict expand",
+        "join",
+        "war",
+        "enter",
+        "war",
+        "open",
+        "front",
+        "declare war",
+        "widen",
+        "conflict",
+        "second front",
+        "new theater"
       ],
       "applied": "2027-01-02",
       "active": true,
-      "severity": "high"
+      "severity": "moderate"
     },
     {
       "factor": "[중대 이벤트] 대량살상무기(WMD)/핵 위협",
       "impact": "WMD/핵 위협 감지. 핵 위협은 분쟁의 성격을 근본적으로 변화시키며, 국제사회 전체의 개입을 촉발하여 예측 불확실성이 극대화.",
       "weight": "+2.0%p (1개월내), +2.0%p (2~3개월), +3.3%p (4~6개월), +2.7%p (7~12개월), +2.0%p (1년초과)",
       "direction": "lengthen",
-      "detail": "WMD/핵 위협 감지. 핵 위협은 분쟁의 성격을 근본적으로 변화시키며, 국제사회 전체의 개입을 촉발하여 예측 불확실성이 극대화.\n\n신뢰도: 높음 (67%), 관련 기사 2건 감지.\n관련: US-Israel strikes target Iran’s supreme leader and other officials",
+      "detail": "WMD/핵 위협 감지. 핵 위협은 분쟁의 성격을 근본적으로 변화시키며, 국제사회 전체의 개입을 촉발하여 예측 불확실성이 극대화.\n\n신뢰도: 높음 (67%), 관련 기사 2건 감지.\n관련: What we know about US and Israel's latest strikes on Iran",
       "keywords": [
         "nuclear",
         "strike",
@@ -387,24 +449,60 @@
     }
   ],
   "news_signals": {
-    "ceasefire_mentions": 2,
-    "escalation_mentions": 6,
-    "negotiation_mentions": 4,
+    "ceasefire_mentions": 0,
+    "escalation_mentions": 4,
+    "negotiation_mentions": 0,
     "casualty_mentions": 10,
-    "peace_mentions": 6,
-    "regional_spread": 18,
+    "peace_mentions": 4,
+    "regional_spread": 16,
     "total_articles": 50,
     "new_articles": 50,
-    "unique_events": 49,
-    "duplicates_removed": 1
+    "unique_events": 50,
+    "duplicates_removed": 0
   },
   "latest_news": [
     {
-      "title": "US and Israel attack Iran again: What we know so far",
-      "link": "https://www.aljazeera.com/news/2027/1/2/us-and-israel-attack-iran-again-what-we-know-so-far?traffic_source=rss",
-      "pubDate": "Sat, 02 Jan 2027 04:35:53 +0000",
+      "title": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
+      "link": "https://www.bbc.co.uk/news/articles/cv4gg681zw37o?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Sat, 02 Jan 2027 11:58:49 GMT",
+      "source": "bbc",
+      "snippet": "BBC News has been told British bases were not used in the US strikes on Friday evening.",
+      "isNew": true,
+      "_sourceCount": 1,
+      "_isDuplicated": false,
+      "_clusterSize": 1,
+      "_isDuplicate": false
+    },
+    {
+      "title": "What sites have been targeted by the U.S., Israel and Iran?",
+      "link": "https://www.nytimes.com/2027/01/02/world/middleeast/iran-war-us-strikes-israel-targets.html",
+      "pubDate": "Sat, 02 Jan 2027 11:56:17 +0000",
+      "source": "nytimes",
+      "snippet": "After a heavy U.S.-Israeli attack on Iran, Tehran said it launched retaliatory strikes on American military targets in the region. At least six countries reported incoming missile fire.",
+      "isNew": true,
+      "_sourceCount": 1,
+      "_isDuplicated": false,
+      "_clusterSize": 1,
+      "_isDuplicate": false
+    },
+    {
+      "title": "In Iran, Airstrikes Bring a Familiar Sense of Fear and Dread",
+      "link": "https://www.nytimes.com/2027/01/02/world/middleeast/iran-war-us-strikes-mood-iranians.html",
+      "pubDate": "Sat, 02 Jan 2027 11:39:05 +0000",
+      "source": "nytimes",
+      "snippet": "Iranians described confusion and alarm as dozens of sites across the country were attacked by the United States and Israel.",
+      "isNew": true,
+      "_sourceCount": 1,
+      "_isDuplicated": false,
+      "_clusterSize": 1,
+      "_isDuplicate": false
+    },
+    {
+      "title": "World reacts to renewed US-Israeli attacks on Iran",
+      "link": "https://www.aljazeera.com/news/2027/1/2/world-reacts-to-renewed-us-israeli-attacks-on-iran?traffic_source=rss",
+      "pubDate": "Sat, 02 Jan 2027 11:19:59 +0000",
       "source": "aljazeera",
-      "snippet": "Israel reportedly tried to kill Iran&#039;s supreme leader as Tehran fires missiles and Gulf states brace for attacks.",
+      "snippet": "Countries from around the world are calling for restraint as new US-Israeli attacks have triggered an Iranian response.",
       "isNew": true,
       "_sourceCount": 1,
       "_isDuplicated": false,
@@ -412,23 +510,47 @@
       "_isDuplicate": false
     },
     {
-      "title": "Massive Strikes and an Unclear End Game",
-      "link": "https://www.nytimes.com/2027/01/01/us/politics/trump-iran-strikes-end-game.html",
-      "pubDate": "Sat, 02 Jan 2027 04:22:02 +0000",
-      "source": "nytimes",
-      "snippet": "President Trump took the nation back to war against Iran without explaining how this round will achieve what previous bombing did not.",
+      "title": "How fresh attacks on Iran by US and Israel have unfolded",
+      "link": "https://www.bbc.co.uk/news/videos/c699915z3329o?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Sat, 02 Jan 2027 11:15:04 GMT",
+      "source": "bbc",
+      "snippet": "The attacks have sparked a new wave of hostilities across the Gulf, as explosions are heard in Dubai, Qatar, Bahrain, Saudi Arabia, while Israel, Jordan and Kuwait say they are responding to missile t",
       "isNew": true,
-      "_sourceCount": 2,
-      "_isDuplicated": true,
-      "_clusterSize": 2,
+      "_sourceCount": 1,
+      "_isDuplicated": false,
+      "_clusterSize": 1,
       "_isDuplicate": false
     },
     {
-      "title": "Eyewitness captures moment US-Israel strike hits Iran",
-      "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/eyewitness-captures-moment-us-israel-strike-hits-iran?traffic_source=rss",
-      "pubDate": "Sat, 02 Jan 2027 04:03:12 +0000",
+      "title": "What we know about US and Israel's latest strikes on Iran",
+      "link": "https://www.bbc.co.uk/news/articles/ck9ddqxx042do?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Sat, 02 Jan 2027 11:13:58 GMT",
+      "source": "bbc",
+      "snippet": "US says it dropped the 'Mother of All Bombs' on Iran, reported to be their most powerful non-nuclear munition.",
+      "isNew": true,
+      "_sourceCount": 1,
+      "_isDuplicated": false,
+      "_clusterSize": 1,
+      "_isDuplicate": false
+    },
+    {
+      "title": "Gulf States Are Under Fire Again, Despite Efforts to Hold Trump Back",
+      "link": "https://www.nytimes.com/2027/01/02/world/middleeast/iran-war-trump-persian-gulf-allies.html",
+      "pubDate": "Sat, 02 Jan 2027 11:09:06 +0000",
+      "source": "nytimes",
+      "snippet": "America’s Arab allies spent months urging President Trump not to attack Iran again, only to find themselves bearing the brunt of Iranian retaliatory strikes.",
+      "isNew": true,
+      "_sourceCount": 1,
+      "_isDuplicated": false,
+      "_clusterSize": 1,
+      "_isDuplicate": false
+    },
+    {
+      "title": "America’s military supremacy is exposing the limits of its power",
+      "link": "https://www.aljazeera.com/opinions/2027/1/2/americas-military-supremacy-is-exposing-the-limits-of-its-power?traffic_source=rss",
+      "pubDate": "Sat, 02 Jan 2027 11:02:26 +0000",
       "source": "aljazeera",
-      "snippet": "Eyewitness footage from Iran’s northeastern city of Mashhad captures the moment US-Israeli strike hits Iran. ",
+      "snippet": "From Cuba to Iran, Washington is demonstrating its capacity to destroy, but not to secure the political outcomes it wants.",
       "isNew": true,
       "_sourceCount": 1,
       "_isDuplicated": false,
@@ -436,11 +558,11 @@
       "_isDuplicate": false
     },
     {
-      "title": "US-Israel strikes target Iran’s supreme leader and other officials",
-      "link": "https://www.aljazeera.com/news/2027/1/2/us-israel-strikes-target-irans-supreme-leader-and-other-officials-reports?traffic_source=rss",
-      "pubDate": "Sat, 02 Jan 2027 03:52:07 +0000",
+      "title": "New wave of US-Iran strikes disrupts air travel across Middle East",
+      "link": "https://www.aljazeera.com/news/2027/1/2/new-wave-of-us-iran-strikes-disrupts-air-travel-across-middle-east?traffic_source=rss",
+      "pubDate": "Sat, 02 Jan 2027 10:43:57 +0000",
       "source": "aljazeera",
-      "snippet": "Iran’s former chief nuclear negotiator Saeed Jalili is killed in renewed US-Israeli attack.",
+      "snippet": "Gulf and global airlines have delayed and cancelled flights to, from and within the region. ",
       "isNew": true,
       "_sourceCount": 1,
       "_isDuplicated": false,
@@ -448,11 +570,11 @@
       "_isDuplicate": false
     },
     {
-      "title": "Congressional Democrats Vow to Curb Trump’s Use of Military Force",
-      "link": "https://www.nytimes.com/2027/01/01/world/middleeast/iran-war-us-strikes-trump-congress-democrats.html",
-      "pubDate": "Sat, 02 Jan 2027 03:37:19 +0000",
+      "title": "For Eisenkot, a War He Didn’t Want Has Political Advantages",
+      "link": "https://www.nytimes.com/2027/01/02/world/middleeast/eisenkot-netanyahu-iran-israel-trump.html",
+      "pubDate": "Sat, 02 Jan 2027 10:18:34 +0000",
       "source": "nytimes",
-      "snippet": "“The new Senate Democratic majority will use every constitutional tool at our disposal to rein him in,” Senator Chuck Schumer said in a statement.",
+      "snippet": "Without explicitly naming his predecessor, Prime Minister Gadi Eisenkot drew sharp contrasts between his own approach to Iran and that of Benjamin Netanyahu.",
       "isNew": true,
       "_sourceCount": 1,
       "_isDuplicated": false,
@@ -460,47 +582,11 @@
       "_isDuplicate": false
     },
     {
-      "title": "Trump, in Interview, Says He Wants Victory Over Iran, Not a Deal",
-      "link": "https://www.nytimes.com/2027/01/01/world/middleeast/iran-war-us-trump-interview.html",
-      "pubDate": "Sat, 02 Jan 2027 03:34:52 +0000",
-      "source": "nytimes",
-      "snippet": "The president said he did not know yet whether the strikes had killed the supreme leader and that economic sanctions would take too long to sway Iran. “I’m more of a kinetic” person, he said.",
-      "isNew": true,
-      "_sourceCount": 1,
-      "_isDuplicated": false,
-      "_clusterSize": 1,
-      "_isDuplicate": false
-    },
-    {
-      "title": "The incoming chair of the Senate Armed Services Committee criticizes the strikes.",
-      "link": "https://www.nytimes.com/live/2027/01/01/world/iran-war-trump-strikes/the-incoming-chair-of-the-senate-armed-forces-committee-criticizes-the-strikes",
-      "pubDate": "Sat, 02 Jan 2027 03:12:31 +0000",
-      "source": "nytimes",
-      "snippet": "",
-      "isNew": true,
-      "_sourceCount": 1,
-      "_isDuplicated": false,
-      "_clusterSize": 1,
-      "_isDuplicate": false
-    },
-    {
-      "title": "Trump says he will hold a news conference Saturday morning.",
-      "link": "https://www.nytimes.com/live/2027/01/01/world/iran-war-trump-strikes/trump-to-hold-a-news-conference-saturday-morning",
-      "pubDate": "Sat, 02 Jan 2027 03:11:08 +0000",
-      "source": "nytimes",
-      "snippet": "",
-      "isNew": true,
-      "_sourceCount": 1,
-      "_isDuplicated": false,
-      "_clusterSize": 1,
-      "_isDuplicate": false
-    },
-    {
-      "title": "Explosions rock Baghdad’s Green Zone after strikes on PMF headquarters",
-      "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/explosions-rock-baghdads-green-zone-after-strikes-on-pmf-headquarters?traffic_source=rss",
-      "pubDate": "Sat, 02 Jan 2027 02:47:19 +0000",
+      "title": "As US, Israel resume strikes on Iran, what happens next?",
+      "link": "https://www.aljazeera.com/features/2027/1/2/as-us-israel-resume-strikes-on-iran-what-happens-next?traffic_source=rss",
+      "pubDate": "Sat, 02 Jan 2027 10:00:45 +0000",
       "source": "aljazeera",
-      "snippet": "Footage shows smoke rising over Baghdad as explosions and sirens are heard in the Iraqi capital’s Green Zone",
+      "snippet": "Trump says attacks are &#039;not over by a long shot&#039;, while Tehran warns Washington, Israel to face unprecedented strikes.",
       "isNew": true,
       "_sourceCount": 1,
       "_isDuplicated": false,
@@ -508,11 +594,11 @@
       "_isDuplicate": false
     },
     {
-      "title": "Trump Declassifies Sensitive Intelligence on Iran",
-      "link": "https://www.nytimes.com/2027/01/01/us/politics/trump-iran-intelligence.html",
-      "pubDate": "Sat, 02 Jan 2027 02:44:00 +0000",
-      "source": "nytimes",
-      "snippet": "The White House plans to detail some of the material on Saturday as the president seeks to justify renewing the war.",
+      "title": "Colombia’s president says strike on drug trafficking group kills 31",
+      "link": "https://www.aljazeera.com/news/2027/1/2/colombias-president-says-strike-on-drug-trafficking-group-kills-31?traffic_source=rss",
+      "pubDate": "Sat, 02 Jan 2027 09:48:13 +0000",
+      "source": "aljazeera",
+      "snippet": "President Abelardo De la Espriella says a drug trafficking group in the northern La Guajira department was targeted.",
       "isNew": true,
       "_sourceCount": 1,
       "_isDuplicated": false,
@@ -520,11 +606,11 @@
       "_isDuplicate": false
     },
     {
-      "title": "Eisenkot to Israelis: Prepare for ‘Challenging Days’ of War With Iran",
-      "link": "https://www.nytimes.com/2027/01/01/world/middleeast/iran-war-eisenkot-warning.html",
-      "pubDate": "Sat, 02 Jan 2027 02:08:44 +0000",
-      "source": "nytimes",
-      "snippet": "The new prime minister said the attack aimed at “inflicting significant, long-term damage.” He also suggested that the campaign could be a “prolonged effort.”",
+      "title": "Lebanon president warns country cannot be drawn into new ‘confrontation’",
+      "link": "https://www.aljazeera.com/news/2027/1/2/lebanon-president-warns-country-cannot-be-drawn-into-new?traffic_source=rss",
+      "pubDate": "Sat, 02 Jan 2027 09:43:48 +0000",
+      "source": "aljazeera",
+      "snippet": "President Joseph Aoun urges people &#039;not to embroil Lebanon&#039; into other peoples&#039; wars as US and Israel attack Iran again.",
       "isNew": true,
       "_sourceCount": 1,
       "_isDuplicated": false,
@@ -532,11 +618,11 @@
       "_isDuplicate": false
     },
     {
-      "title": "Khanna calls for impeachment articles against Trump.",
-      "link": "https://www.nytimes.com/live/2027/01/01/world/iran-war-trump-strikes/khanna-calls-for-impeachment-articles-against-trump",
-      "pubDate": "Sat, 02 Jan 2027 01:54:29 +0000",
-      "source": "nytimes",
-      "snippet": "",
+      "title": "Iran pledges military response after new US-Israel attacks on key officials",
+      "link": "https://www.aljazeera.com/news/2027/1/2/iran-pledges-military-response-after-new-us-israel-attacks-on-key-officials?traffic_source=rss",
+      "pubDate": "Sat, 02 Jan 2027 09:03:12 +0000",
+      "source": "aljazeera",
+      "snippet": "Senior officials, facilities and civilian infrastructure are being attacked again as the internet is cut off in Iran.",
       "isNew": true,
       "_sourceCount": 1,
       "_isDuplicated": false,
@@ -544,35 +630,11 @@
       "_isDuplicate": false
     },
     {
-      "title": "Hours ago, the de facto Saudi leader tried to stop Trump from resuming major strikes.",
-      "link": "https://www.nytimes.com/live/2027/01/01/world/iran-war-trump-strikes/hours-ago-the-de-facto-saudi-leader-tried-to-stop-trump-from-resuming-major-strikes",
-      "pubDate": "Sat, 02 Jan 2027 01:54:07 +0000",
-      "source": "nytimes",
-      "snippet": "",
-      "isNew": true,
-      "_sourceCount": 1,
-      "_isDuplicated": false,
-      "_clusterSize": 1,
-      "_isDuplicate": false
-    },
-    {
-      "title": "Police and bomb disposal teams scour sites in Israel.",
-      "link": "https://www.nytimes.com/live/2027/01/01/world/iran-war-trump-strikes/police-and-bomb-disposal-teams-scour-sites-in-israel",
-      "pubDate": "Sat, 02 Jan 2027 01:53:42 +0000",
-      "source": "nytimes",
-      "snippet": "",
-      "isNew": true,
-      "_sourceCount": 1,
-      "_isDuplicated": false,
-      "_clusterSize": 1,
-      "_isDuplicate": false
-    },
-    {
-      "title": "Kuwait says it is intercepting missile attacks from Iran.",
-      "link": "https://www.nytimes.com/live/2027/01/01/world/iran-war-trump-strikes/kuwait-says-it-is-intercepting-missile-attacks-from-iran",
-      "pubDate": "Sat, 02 Jan 2027 01:52:20 +0000",
-      "source": "nytimes",
-      "snippet": "",
+      "title": "Photos: Iranians rally against new wave of US and Israeli strikes",
+      "link": "https://www.aljazeera.com/gallery/2027/1/2/photos-tehran-protests-erupt-against-us-and-israeli-strikes-on-iran?traffic_source=rss",
+      "pubDate": "Sat, 02 Jan 2027 08:57:50 +0000",
+      "source": "aljazeera",
+      "snippet": "Demonstrations erupt across Tehran as citizens accuse US and Israel of violating Iran&#039;s sovereignty with recent attacks.",
       "isNew": true,
       "_sourceCount": 1,
       "_isDuplicated": false,
@@ -586,117 +648,277 @@
         "category_id": "military",
         "category_name": "군사 작전",
         "category_icon": "⚔️",
-        "count": 30,
-        "new_count": 30,
+        "count": 33,
+        "new_count": 33,
         "articles": [
           {
-            "title": "US and Israel attack Iran again: What we know so far",
-            "link": "https://www.aljazeera.com/news/2027/1/2/us-and-israel-attack-iran-again-what-we-know-so-far?traffic_source=rss",
-            "source": "aljazeera",
+            "title": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
+            "link": "https://www.bbc.co.uk/news/articles/cv4gg681zw37o?at_medium=RSS&at_campaign=rss",
+            "source": "bbc",
             "sources": [
-              "aljazeera"
+              "bbc"
             ],
-            "pubDate": "Sat, 02 Jan 2027 04:35:53 +0000",
-            "snippet": "Israel reportedly tried to kill Iran&#039;s supreme leader as Tehran fires missiles and Gulf states brace for attacks.",
+            "pubDate": "Sat, 02 Jan 2027 11:58:49 GMT",
+            "snippet": "BBC News has been told British bases were not used in the US strikes on Friday evening.",
             "isNew": true
           },
           {
-            "title": "Massive Strikes and an Unclear End Game",
-            "link": "https://www.nytimes.com/2027/01/01/us/politics/trump-iran-strikes-end-game.html",
-            "source": "nytimes",
-            "sources": [
-              "nytimes",
-              "aljazeera"
-            ],
-            "pubDate": "Sat, 02 Jan 2027 04:22:02 +0000",
-            "snippet": "President Trump took the nation back to war against Iran without explaining how this round will achieve what previous bombing did not.",
-            "isNew": true
-          },
-          {
-            "title": "Eyewitness captures moment US-Israel strike hits Iran",
-            "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/eyewitness-captures-moment-us-israel-strike-hits-iran?traffic_source=rss",
-            "source": "aljazeera",
-            "sources": [
-              "aljazeera"
-            ],
-            "pubDate": "Sat, 02 Jan 2027 04:03:12 +0000",
-            "snippet": "Eyewitness footage from Iran’s northeastern city of Mashhad captures the moment US-Israeli strike hits Iran. ",
-            "isNew": true
-          },
-          {
-            "title": "US-Israel strikes target Iran’s supreme leader and other officials",
-            "link": "https://www.aljazeera.com/news/2027/1/2/us-israel-strikes-target-irans-supreme-leader-and-other-officials-reports?traffic_source=rss",
-            "source": "aljazeera",
-            "sources": [
-              "aljazeera"
-            ],
-            "pubDate": "Sat, 02 Jan 2027 03:52:07 +0000",
-            "snippet": "Iran’s former chief nuclear negotiator Saeed Jalili is killed in renewed US-Israeli attack.",
-            "isNew": true
-          },
-          {
-            "title": "The incoming chair of the Senate Armed Services Committee criticizes the strikes.",
-            "link": "https://www.nytimes.com/live/2027/01/01/world/iran-war-trump-strikes/the-incoming-chair-of-the-senate-armed-forces-committee-criticizes-the-strikes",
+            "title": "What sites have been targeted by the U.S., Israel and Iran?",
+            "link": "https://www.nytimes.com/2027/01/02/world/middleeast/iran-war-us-strikes-israel-targets.html",
             "source": "nytimes",
             "sources": [
               "nytimes"
             ],
-            "pubDate": "Sat, 02 Jan 2027 03:12:31 +0000",
+            "pubDate": "Sat, 02 Jan 2027 11:56:17 +0000",
+            "snippet": "After a heavy U.S.-Israeli attack on Iran, Tehran said it launched retaliatory strikes on American military targets in the region. At least six countries reported incoming missile fire.",
+            "isNew": true
+          },
+          {
+            "title": "In Iran, Airstrikes Bring a Familiar Sense of Fear and Dread",
+            "link": "https://www.nytimes.com/2027/01/02/world/middleeast/iran-war-us-strikes-mood-iranians.html",
+            "source": "nytimes",
+            "sources": [
+              "nytimes"
+            ],
+            "pubDate": "Sat, 02 Jan 2027 11:39:05 +0000",
+            "snippet": "Iranians described confusion and alarm as dozens of sites across the country were attacked by the United States and Israel.",
+            "isNew": true
+          },
+          {
+            "title": "World reacts to renewed US-Israeli attacks on Iran",
+            "link": "https://www.aljazeera.com/news/2027/1/2/world-reacts-to-renewed-us-israeli-attacks-on-iran?traffic_source=rss",
+            "source": "aljazeera",
+            "sources": [
+              "aljazeera"
+            ],
+            "pubDate": "Sat, 02 Jan 2027 11:19:59 +0000",
+            "snippet": "Countries from around the world are calling for restraint as new US-Israeli attacks have triggered an Iranian response.",
+            "isNew": true
+          },
+          {
+            "title": "What we know about US and Israel's latest strikes on Iran",
+            "link": "https://www.bbc.co.uk/news/articles/ck9ddqxx042do?at_medium=RSS&at_campaign=rss",
+            "source": "bbc",
+            "sources": [
+              "bbc"
+            ],
+            "pubDate": "Sat, 02 Jan 2027 11:13:58 GMT",
+            "snippet": "US says it dropped the 'Mother of All Bombs' on Iran, reported to be their most powerful non-nuclear munition.",
+            "isNew": true
+          },
+          {
+            "title": "Gulf States Are Under Fire Again, Despite Efforts to Hold Trump Back",
+            "link": "https://www.nytimes.com/2027/01/02/world/middleeast/iran-war-trump-persian-gulf-allies.html",
+            "source": "nytimes",
+            "sources": [
+              "nytimes"
+            ],
+            "pubDate": "Sat, 02 Jan 2027 11:09:06 +0000",
+            "snippet": "America’s Arab allies spent months urging President Trump not to attack Iran again, only to find themselves bearing the brunt of Iranian retaliatory strikes.",
+            "isNew": true
+          },
+          {
+            "title": "New wave of US-Iran strikes disrupts air travel across Middle East",
+            "link": "https://www.aljazeera.com/news/2027/1/2/new-wave-of-us-iran-strikes-disrupts-air-travel-across-middle-east?traffic_source=rss",
+            "source": "aljazeera",
+            "sources": [
+              "aljazeera"
+            ],
+            "pubDate": "Sat, 02 Jan 2027 10:43:57 +0000",
+            "snippet": "Gulf and global airlines have delayed and cancelled flights to, from and within the region. ",
+            "isNew": true
+          },
+          {
+            "title": "As US, Israel resume strikes on Iran, what happens next?",
+            "link": "https://www.aljazeera.com/features/2027/1/2/as-us-israel-resume-strikes-on-iran-what-happens-next?traffic_source=rss",
+            "source": "aljazeera",
+            "sources": [
+              "aljazeera"
+            ],
+            "pubDate": "Sat, 02 Jan 2027 10:00:45 +0000",
+            "snippet": "Trump says attacks are &#039;not over by a long shot&#039;, while Tehran warns Washington, Israel to face unprecedented strikes.",
+            "isNew": true
+          },
+          {
+            "title": "Colombia’s president says strike on drug trafficking group kills 31",
+            "link": "https://www.aljazeera.com/news/2027/1/2/colombias-president-says-strike-on-drug-trafficking-group-kills-31?traffic_source=rss",
+            "source": "aljazeera",
+            "sources": [
+              "aljazeera"
+            ],
+            "pubDate": "Sat, 02 Jan 2027 09:48:13 +0000",
+            "snippet": "President Abelardo De la Espriella says a drug trafficking group in the northern La Guajira department was targeted.",
+            "isNew": true
+          },
+          {
+            "title": "Lebanon president warns country cannot be drawn into new ‘confrontation’",
+            "link": "https://www.aljazeera.com/news/2027/1/2/lebanon-president-warns-country-cannot-be-drawn-into-new?traffic_source=rss",
+            "source": "aljazeera",
+            "sources": [
+              "aljazeera"
+            ],
+            "pubDate": "Sat, 02 Jan 2027 09:43:48 +0000",
+            "snippet": "President Joseph Aoun urges people &#039;not to embroil Lebanon&#039; into other peoples&#039; wars as US and Israel attack Iran again.",
+            "isNew": true
+          }
+        ]
+      },
+      {
+        "category_id": "politics",
+        "category_name": "국내 정치",
+        "category_icon": "🏛️",
+        "count": 9,
+        "new_count": 9,
+        "articles": [
+          {
+            "title": "America’s military supremacy is exposing the limits of its power",
+            "link": "https://www.aljazeera.com/opinions/2027/1/2/americas-military-supremacy-is-exposing-the-limits-of-its-power?traffic_source=rss",
+            "source": "aljazeera",
+            "sources": [
+              "aljazeera"
+            ],
+            "pubDate": "Sat, 02 Jan 2027 11:02:26 +0000",
+            "snippet": "From Cuba to Iran, Washington is demonstrating its capacity to destroy, but not to secure the political outcomes it wants.",
+            "isNew": true
+          },
+          {
+            "title": "For Eisenkot, a War He Didn’t Want Has Political Advantages",
+            "link": "https://www.nytimes.com/2027/01/02/world/middleeast/eisenkot-netanyahu-iran-israel-trump.html",
+            "source": "nytimes",
+            "sources": [
+              "nytimes"
+            ],
+            "pubDate": "Sat, 02 Jan 2027 10:18:34 +0000",
+            "snippet": "Without explicitly naming his predecessor, Prime Minister Gadi Eisenkot drew sharp contrasts between his own approach to Iran and that of Benjamin Netanyahu.",
+            "isNew": true
+          },
+          {
+            "title": "Who is Mojtaba Khamenei, Iran’s supreme leader amid US-Israeli war?",
+            "link": "https://www.aljazeera.com/features/2027/1/2/who-is-mojtaba-khamenei-a-contender-for-irans-leadership-amid-war?traffic_source=rss",
+            "source": "aljazeera",
+            "sources": [
+              "aljazeera"
+            ],
+            "pubDate": "Sat, 02 Jan 2027 07:00:26 +0000",
+            "snippet": "Mojtaba Khamenei succeeded his father, Ayatollah Ali Khamenei, who was assassinated in joint US-Israeli attacks.",
+            "isNew": true
+          },
+          {
+            "title": "Trump, in Interview, Says He Wants Victory Over Iran, Not a Deal",
+            "link": "https://www.nytimes.com/2027/01/01/world/middleeast/iran-war-us-trump-interview.html",
+            "source": "nytimes",
+            "sources": [
+              "nytimes"
+            ],
+            "pubDate": "Sat, 02 Jan 2027 06:14:06 +0000",
+            "snippet": "The president said he did not know yet whether the strikes had killed the supreme leader and that economic sanctions would take too long to sway Iran. “I’m more of a kinetic” person, he said.",
+            "isNew": true
+          },
+          {
+            "title": "Democrats pledge congressional push against new US-Israeli attacks on Iran",
+            "link": "https://www.aljazeera.com/news/2027/1/2/democrats-pledge-congressional-push-against-new-us-israeli-attacks-on-iran?traffic_source=rss",
+            "source": "aljazeera",
+            "sources": [
+              "aljazeera"
+            ],
+            "pubDate": "Sat, 02 Jan 2027 06:01:19 +0000",
+            "snippet": "Representatives Khanna and Gonzales-Torres to introduce impeachment articles as Congress eyes blocking war funding.",
+            "isNew": true
+          },
+          {
+            "title": "Congressional Democrats Vow to Curb Trump’s Use of Military Force",
+            "link": "https://www.nytimes.com/2027/01/01/world/middleeast/iran-war-us-strikes-trump-congress-democrats.html",
+            "source": "nytimes",
+            "sources": [
+              "nytimes"
+            ],
+            "pubDate": "Sat, 02 Jan 2027 03:37:19 +0000",
+            "snippet": "“The new Senate Democratic majority will use every constitutional tool at our disposal to rein him in,” Senator Chuck Schumer said in a statement.",
+            "isNew": true
+          },
+          {
+            "title": "Analysis: Trump reignites Iran war and readies for fight with Congress",
+            "link": "https://www.bbc.co.uk/news/articles/cmkggry0lkxgo?at_medium=RSS&at_campaign=rss",
+            "source": "bbc",
+            "sources": [
+              "bbc"
+            ],
+            "pubDate": "Sat, 02 Jan 2027 03:28:53 GMT",
+            "snippet": "The president has launched major military actions in Cuba and Iran just days before Democrats take control of Congress, writes Anthony Zurcher.",
+            "isNew": true
+          },
+          {
+            "title": "Trump says he will hold a news conference Saturday morning.",
+            "link": "https://www.nytimes.com/live/2027/01/01/world/iran-war-trump-strikes/trump-to-hold-a-news-conference-saturday-morning",
+            "source": "nytimes",
+            "sources": [
+              "nytimes"
+            ],
+            "pubDate": "Sat, 02 Jan 2027 03:11:08 +0000",
             "snippet": "",
             "isNew": true
           },
           {
-            "title": "Explosions rock Baghdad’s Green Zone after strikes on PMF headquarters",
-            "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/explosions-rock-baghdads-green-zone-after-strikes-on-pmf-headquarters?traffic_source=rss",
+            "title": "Trump Declassifies Sensitive Intelligence on Iran",
+            "link": "https://www.nytimes.com/2027/01/01/us/politics/trump-iran-intelligence.html",
+            "source": "nytimes",
+            "sources": [
+              "nytimes"
+            ],
+            "pubDate": "Sat, 02 Jan 2027 02:44:00 +0000",
+            "snippet": "The White House plans to detail some of the material on Saturday as the president seeks to justify renewing the war.",
+            "isNew": true
+          }
+        ]
+      },
+      {
+        "category_id": "regional",
+        "category_name": "지역 정세",
+        "category_icon": "🌍",
+        "count": 4,
+        "new_count": 4,
+        "articles": [
+          {
+            "title": "How fresh attacks on Iran by US and Israel have unfolded",
+            "link": "https://www.bbc.co.uk/news/videos/c699915z3329o?at_medium=RSS&at_campaign=rss",
+            "source": "bbc",
+            "sources": [
+              "bbc"
+            ],
+            "pubDate": "Sat, 02 Jan 2027 11:15:04 GMT",
+            "snippet": "The attacks have sparked a new wave of hostilities across the Gulf, as explosions are heard in Dubai, Qatar, Bahrain, Saudi Arabia, while Israel, Jordan and Kuwait say they are responding to missile t",
+            "isNew": true
+          },
+          {
+            "title": "Iraq and Lebanon: Is Iran’s regional influence at a turning point?",
+            "link": "https://www.aljazeera.com/news/2027/1/2/iraq-and-lebanon-is-irans-regional-influence-at-a-turning-point?traffic_source=rss",
             "source": "aljazeera",
             "sources": [
               "aljazeera"
             ],
-            "pubDate": "Sat, 02 Jan 2027 02:47:19 +0000",
-            "snippet": "Footage shows smoke rising over Baghdad as explosions and sirens are heard in the Iraqi capital’s Green Zone",
+            "pubDate": "Sat, 02 Jan 2027 08:09:05 +0000",
+            "snippet": "As Baghdad and Beirut try to bring weapons under state control, how much can Tehran still ask of its armed allies?",
             "isNew": true
           },
           {
-            "title": "Eisenkot to Israelis: Prepare for ‘Challenging Days’ of War With Iran",
-            "link": "https://www.nytimes.com/2027/01/01/world/middleeast/iran-war-eisenkot-warning.html",
+            "title": "Condemn loudly, act never: Why the US gets away with striking Cuba",
+            "link": "https://www.aljazeera.com/opinions/2027/1/2/condemn-loudly-act-never-why-the-us-gets-away-with-striking-cuba?traffic_source=rss",
+            "source": "aljazeera",
+            "sources": [
+              "aljazeera"
+            ],
+            "pubDate": "Sat, 02 Jan 2027 07:00:06 +0000",
+            "snippet": "China and Russia&#039;s reluctance to challenge Washington is giving Trump a free hand in Latin America.",
+            "isNew": true
+          },
+          {
+            "title": "Saudi Arabia urges de-escalation.",
+            "link": "https://www.nytimes.com/live/2027/01/01/world/iran-war-trump-strikes/saudi-arabia-urges-de-escalation",
             "source": "nytimes",
             "sources": [
               "nytimes"
             ],
-            "pubDate": "Sat, 02 Jan 2027 02:08:44 +0000",
-            "snippet": "The new prime minister said the attack aimed at “inflicting significant, long-term damage.” He also suggested that the campaign could be a “prolonged effort.”",
-            "isNew": true
-          },
-          {
-            "title": "Hours ago, the de facto Saudi leader tried to stop Trump from resuming major strikes.",
-            "link": "https://www.nytimes.com/live/2027/01/01/world/iran-war-trump-strikes/hours-ago-the-de-facto-saudi-leader-tried-to-stop-trump-from-resuming-major-strikes",
-            "source": "nytimes",
-            "sources": [
-              "nytimes"
-            ],
-            "pubDate": "Sat, 02 Jan 2027 01:54:07 +0000",
-            "snippet": "",
-            "isNew": true
-          },
-          {
-            "title": "Police and bomb disposal teams scour sites in Israel.",
-            "link": "https://www.nytimes.com/live/2027/01/01/world/iran-war-trump-strikes/police-and-bomb-disposal-teams-scour-sites-in-israel",
-            "source": "nytimes",
-            "sources": [
-              "nytimes"
-            ],
-            "pubDate": "Sat, 02 Jan 2027 01:53:42 +0000",
-            "snippet": "",
-            "isNew": true
-          },
-          {
-            "title": "Kuwait says it is intercepting missile attacks from Iran.",
-            "link": "https://www.nytimes.com/live/2027/01/01/world/iran-war-trump-strikes/kuwait-says-it-is-intercepting-missile-attacks-from-iran",
-            "source": "nytimes",
-            "sources": [
-              "nytimes"
-            ],
-            "pubDate": "Sat, 02 Jan 2027 01:52:20 +0000",
+            "pubDate": "Sat, 02 Jan 2027 01:50:24 +0000",
             "snippet": "",
             "isNew": true
           }
@@ -706,8 +928,8 @@
         "category_id": "other",
         "category_name": "기타",
         "category_icon": "📰",
-        "count": 9,
-        "new_count": 9,
+        "count": 3,
+        "new_count": 3,
         "articles": [
           {
             "title": "Hegseth says intelligence shows Iran’s ‘insatiable appetite for terror.’",
@@ -741,143 +963,6 @@
             "pubDate": "Sat, 02 Jan 2027 01:47:32 +0000",
             "snippet": "",
             "isNew": true
-          },
-          {
-            "title": "Iran is under a nearly total internet blackout.",
-            "link": "https://www.nytimes.com/live/2027/01/01/world/iran-war-trump-strikes/iran-is-under-a-nearly-total-internet-blackout",
-            "source": "nytimes",
-            "sources": [
-              "nytimes"
-            ],
-            "pubDate": "Sat, 02 Jan 2027 01:40:31 +0000",
-            "snippet": "",
-            "isNew": true
-          },
-          {
-            "title": "Reports of deaths and injuries begin to surface in Iranian media.",
-            "link": "https://www.nytimes.com/live/2027/01/01/world/iran-war-trump-strikes/reports-of-deaths-and-injuries-begin-to-surface-in-iranian-media",
-            "source": "nytimes",
-            "sources": [
-              "nytimes"
-            ],
-            "pubDate": "Sat, 02 Jan 2027 01:25:57 +0000",
-            "snippet": "",
-            "isNew": true
-          }
-        ]
-      },
-      {
-        "category_id": "politics",
-        "category_name": "국내 정치",
-        "category_icon": "🏛️",
-        "count": 5,
-        "new_count": 5,
-        "articles": [
-          {
-            "title": "Congressional Democrats Vow to Curb Trump’s Use of Military Force",
-            "link": "https://www.nytimes.com/2027/01/01/world/middleeast/iran-war-us-strikes-trump-congress-democrats.html",
-            "source": "nytimes",
-            "sources": [
-              "nytimes"
-            ],
-            "pubDate": "Sat, 02 Jan 2027 03:37:19 +0000",
-            "snippet": "“The new Senate Democratic majority will use every constitutional tool at our disposal to rein him in,” Senator Chuck Schumer said in a statement.",
-            "isNew": true
-          },
-          {
-            "title": "Trump, in Interview, Says He Wants Victory Over Iran, Not a Deal",
-            "link": "https://www.nytimes.com/2027/01/01/world/middleeast/iran-war-us-trump-interview.html",
-            "source": "nytimes",
-            "sources": [
-              "nytimes"
-            ],
-            "pubDate": "Sat, 02 Jan 2027 03:34:52 +0000",
-            "snippet": "The president said he did not know yet whether the strikes had killed the supreme leader and that economic sanctions would take too long to sway Iran. “I’m more of a kinetic” person, he said.",
-            "isNew": true
-          },
-          {
-            "title": "Trump says he will hold a news conference Saturday morning.",
-            "link": "https://www.nytimes.com/live/2027/01/01/world/iran-war-trump-strikes/trump-to-hold-a-news-conference-saturday-morning",
-            "source": "nytimes",
-            "sources": [
-              "nytimes"
-            ],
-            "pubDate": "Sat, 02 Jan 2027 03:11:08 +0000",
-            "snippet": "",
-            "isNew": true
-          },
-          {
-            "title": "Trump Declassifies Sensitive Intelligence on Iran",
-            "link": "https://www.nytimes.com/2027/01/01/us/politics/trump-iran-intelligence.html",
-            "source": "nytimes",
-            "sources": [
-              "nytimes"
-            ],
-            "pubDate": "Sat, 02 Jan 2027 02:44:00 +0000",
-            "snippet": "The White House plans to detail some of the material on Saturday as the president seeks to justify renewing the war.",
-            "isNew": true
-          },
-          {
-            "title": "Khanna calls for impeachment articles against Trump.",
-            "link": "https://www.nytimes.com/live/2027/01/01/world/iran-war-trump-strikes/khanna-calls-for-impeachment-articles-against-trump",
-            "source": "nytimes",
-            "sources": [
-              "nytimes"
-            ],
-            "pubDate": "Sat, 02 Jan 2027 01:54:29 +0000",
-            "snippet": "",
-            "isNew": true
-          }
-        ]
-      },
-      {
-        "category_id": "diplomacy",
-        "category_name": "외교/협상",
-        "category_icon": "🤝",
-        "count": 2,
-        "new_count": 2,
-        "articles": [
-          {
-            "title": "Missile alerts issued across Ukraine after New Year ceasefire ends",
-            "link": "https://www.aljazeera.com/news/2027/1/1/missile-alerts-issued-across-ukraine-after-new-year-ceasefire-ends?traffic_source=rss",
-            "source": "aljazeera",
-            "sources": [
-              "aljazeera"
-            ],
-            "pubDate": "Fri, 01 Jan 2027 23:37:25 +0000",
-            "snippet": "Both Russia and Ukraine have accused each other of thousands of violations of the US-brokered ceasefire.",
-            "isNew": true
-          },
-          {
-            "title": "UN peacekeepers begin withdrawal from Lebanon after mandate ends",
-            "link": "https://www.aljazeera.com/news/2027/1/1/un-peacekeepers-begin-phased-withdrawal-from-lebanon-after-mandate-ends?traffic_source=rss",
-            "source": "aljazeera",
-            "sources": [
-              "aljazeera"
-            ],
-            "pubDate": "Fri, 01 Jan 2027 20:18:34 +0000",
-            "snippet": "Since 1978, UNIFIL peacekeepers have acted as a buffer between Israel and Lebanon.",
-            "isNew": true
-          }
-        ]
-      },
-      {
-        "category_id": "economy",
-        "category_name": "경제 영향",
-        "category_icon": "📊",
-        "count": 1,
-        "new_count": 1,
-        "articles": [
-          {
-            "title": "Flydubai co-pilot to stand trial in UAE on hijacking and terrorism charges",
-            "link": "https://www.bbc.co.uk/news/articles/ckwyydy89njyo?at_medium=RSS&at_campaign=rss",
-            "source": "bbc",
-            "sources": [
-              "bbc"
-            ],
-            "pubDate": "Wed, 30 Dec 2026 12:21:22 GMT",
-            "snippet": "The co-pilot is accused of planning to crash the plane, which was flying to Israel with more than 170 people on board.",
-            "isNew": true
           }
         ]
       },
@@ -889,34 +974,14 @@
         "new_count": 1,
         "articles": [
           {
-            "title": "Goma residents cling to hope for 2027 amid persistent insecurity",
-            "link": "https://www.aljazeera.com/video/newsfeed/2027/1/1/goma-residents-cling-to-hope-for-2027-amid-persistent-insecurity?traffic_source=rss",
+            "title": "Children among the dead as US-Israeli strikes hit Iranian homes",
+            "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/children-among-the-dead-as-us-israeli-strikes-hit-iranian-homes?traffic_source=rss",
             "source": "aljazeera",
             "sources": [
               "aljazeera"
             ],
-            "pubDate": "Fri, 01 Jan 2027 20:41:10 +0000",
-            "snippet": "Goma residents welcomed 2027 with hope for peace despite ongoing conflict and a deepening humanitarian crisis.",
-            "isNew": true
-          }
-        ]
-      },
-      {
-        "category_id": "regional",
-        "category_name": "지역 정세",
-        "category_icon": "🌍",
-        "count": 1,
-        "new_count": 1,
-        "articles": [
-          {
-            "title": "Saudi Arabia urges de-escalation.",
-            "link": "https://www.nytimes.com/live/2027/01/01/world/iran-war-trump-strikes/saudi-arabia-urges-de-escalation",
-            "source": "nytimes",
-            "sources": [
-              "nytimes"
-            ],
-            "pubDate": "Sat, 02 Jan 2027 01:50:24 +0000",
-            "snippet": "",
+            "pubDate": "Sat, 02 Jan 2027 07:57:35 +0000",
+            "snippet": "At least three children have been killed in US-Israeli strikes on Iran, including a 1-year-old boy in Bandar Abbas. ",
             "isNew": true
           }
         ]
@@ -926,42 +991,77 @@
       "total_new": 50,
       "by_category": {
         "military": {
-          "count": 30,
+          "count": 33,
           "titles": [
             {
-              "title": "US and Israel attack Iran again: What we know so far",
-              "link": "https://www.aljazeera.com/news/2027/1/2/us-and-israel-attack-iran-again-what-we-know-so-far?traffic_source=rss",
-              "source": "aljazeera"
+              "title": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
+              "link": "https://www.bbc.co.uk/news/articles/cv4gg681zw37o?at_medium=RSS&at_campaign=rss",
+              "source": "bbc"
             },
             {
-              "title": "Massive Strikes and an Unclear End Game",
-              "link": "https://www.nytimes.com/2027/01/01/us/politics/trump-iran-strikes-end-game.html",
+              "title": "What sites have been targeted by the U.S., Israel and Iran?",
+              "link": "https://www.nytimes.com/2027/01/02/world/middleeast/iran-war-us-strikes-israel-targets.html",
               "source": "nytimes"
             },
             {
-              "title": "Eyewitness captures moment US-Israel strike hits Iran",
-              "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/eyewitness-captures-moment-us-israel-strike-hits-iran?traffic_source=rss",
+              "title": "In Iran, Airstrikes Bring a Familiar Sense of Fear and Dread",
+              "link": "https://www.nytimes.com/2027/01/02/world/middleeast/iran-war-us-strikes-mood-iranians.html",
+              "source": "nytimes"
+            },
+            {
+              "title": "World reacts to renewed US-Israeli attacks on Iran",
+              "link": "https://www.aljazeera.com/news/2027/1/2/world-reacts-to-renewed-us-israeli-attacks-on-iran?traffic_source=rss",
               "source": "aljazeera"
             },
             {
-              "title": "US-Israel strikes target Iran’s supreme leader and other officials",
-              "link": "https://www.aljazeera.com/news/2027/1/2/us-israel-strikes-target-irans-supreme-leader-and-other-officials-reports?traffic_source=rss",
+              "title": "What we know about US and Israel's latest strikes on Iran",
+              "link": "https://www.bbc.co.uk/news/articles/ck9ddqxx042do?at_medium=RSS&at_campaign=rss",
+              "source": "bbc"
+            }
+          ]
+        },
+        "regional": {
+          "count": 4,
+          "titles": [
+            {
+              "title": "How fresh attacks on Iran by US and Israel have unfolded",
+              "link": "https://www.bbc.co.uk/news/videos/c699915z3329o?at_medium=RSS&at_campaign=rss",
+              "source": "bbc"
+            },
+            {
+              "title": "Iraq and Lebanon: Is Iran’s regional influence at a turning point?",
+              "link": "https://www.aljazeera.com/news/2027/1/2/iraq-and-lebanon-is-irans-regional-influence-at-a-turning-point?traffic_source=rss",
               "source": "aljazeera"
             },
             {
-              "title": "The incoming chair of the Senate Armed Services Committee criticizes the strikes.",
-              "link": "https://www.nytimes.com/live/2027/01/01/world/iran-war-trump-strikes/the-incoming-chair-of-the-senate-armed-forces-committee-criticizes-the-strikes",
+              "title": "Condemn loudly, act never: Why the US gets away with striking Cuba",
+              "link": "https://www.aljazeera.com/opinions/2027/1/2/condemn-loudly-act-never-why-the-us-gets-away-with-striking-cuba?traffic_source=rss",
+              "source": "aljazeera"
+            },
+            {
+              "title": "Saudi Arabia urges de-escalation.",
+              "link": "https://www.nytimes.com/live/2027/01/01/world/iran-war-trump-strikes/saudi-arabia-urges-de-escalation",
               "source": "nytimes"
             }
           ]
         },
         "politics": {
-          "count": 6,
+          "count": 9,
           "titles": [
             {
-              "title": "Congressional Democrats Vow to Curb Trump’s Use of Military Force",
-              "link": "https://www.nytimes.com/2027/01/01/world/middleeast/iran-war-us-strikes-trump-congress-democrats.html",
+              "title": "America’s military supremacy is exposing the limits of its power",
+              "link": "https://www.aljazeera.com/opinions/2027/1/2/americas-military-supremacy-is-exposing-the-limits-of-its-power?traffic_source=rss",
+              "source": "aljazeera"
+            },
+            {
+              "title": "For Eisenkot, a War He Didn’t Want Has Political Advantages",
+              "link": "https://www.nytimes.com/2027/01/02/world/middleeast/eisenkot-netanyahu-iran-israel-trump.html",
               "source": "nytimes"
+            },
+            {
+              "title": "Who is Mojtaba Khamenei, Iran’s supreme leader amid US-Israeli war?",
+              "link": "https://www.aljazeera.com/features/2027/1/2/who-is-mojtaba-khamenei-a-contender-for-irans-leadership-amid-war?traffic_source=rss",
+              "source": "aljazeera"
             },
             {
               "title": "Trump, in Interview, Says He Wants Victory Over Iran, Not a Deal",
@@ -969,24 +1069,24 @@
               "source": "nytimes"
             },
             {
-              "title": "Trump says he will hold a news conference Saturday morning.",
-              "link": "https://www.nytimes.com/live/2027/01/01/world/iran-war-trump-strikes/trump-to-hold-a-news-conference-saturday-morning",
-              "source": "nytimes"
-            },
+              "title": "Democrats pledge congressional push against new US-Israeli attacks on Iran",
+              "link": "https://www.aljazeera.com/news/2027/1/2/democrats-pledge-congressional-push-against-new-us-israeli-attacks-on-iran?traffic_source=rss",
+              "source": "aljazeera"
+            }
+          ]
+        },
+        "humanitarian": {
+          "count": 1,
+          "titles": [
             {
-              "title": "Trump Declassifies Sensitive Intelligence on Iran",
-              "link": "https://www.nytimes.com/2027/01/01/us/politics/trump-iran-intelligence.html",
-              "source": "nytimes"
-            },
-            {
-              "title": "Khanna calls for impeachment articles against Trump.",
-              "link": "https://www.nytimes.com/live/2027/01/01/world/iran-war-trump-strikes/khanna-calls-for-impeachment-articles-against-trump",
-              "source": "nytimes"
+              "title": "Children among the dead as US-Israeli strikes hit Iranian homes",
+              "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/children-among-the-dead-as-us-israeli-strikes-hit-iranian-homes?traffic_source=rss",
+              "source": "aljazeera"
             }
           ]
         },
         "other": {
-          "count": 9,
+          "count": 3,
           "titles": [
             {
               "title": "Hegseth says intelligence shows Iran’s ‘insatiable appetite for terror.’",
@@ -1002,61 +1102,6 @@
               "title": "The top Democrat on the House Intelligence Committee raises concerns over escalation.",
               "link": "https://www.nytimes.com/live/2027/01/01/world/iran-war-trump-strikes/top-democrat-on-house-intelligence-committee-raises-concerns-over-escalation",
               "source": "nytimes"
-            },
-            {
-              "title": "Iran is under a nearly total internet blackout.",
-              "link": "https://www.nytimes.com/live/2027/01/01/world/iran-war-trump-strikes/iran-is-under-a-nearly-total-internet-blackout",
-              "source": "nytimes"
-            },
-            {
-              "title": "Reports of deaths and injuries begin to surface in Iranian media.",
-              "link": "https://www.nytimes.com/live/2027/01/01/world/iran-war-trump-strikes/reports-of-deaths-and-injuries-begin-to-surface-in-iranian-media",
-              "source": "nytimes"
-            }
-          ]
-        },
-        "regional": {
-          "count": 1,
-          "titles": [
-            {
-              "title": "Saudi Arabia urges de-escalation.",
-              "link": "https://www.nytimes.com/live/2027/01/01/world/iran-war-trump-strikes/saudi-arabia-urges-de-escalation",
-              "source": "nytimes"
-            }
-          ]
-        },
-        "diplomacy": {
-          "count": 2,
-          "titles": [
-            {
-              "title": "Missile alerts issued across Ukraine after New Year ceasefire ends",
-              "link": "https://www.aljazeera.com/news/2027/1/1/missile-alerts-issued-across-ukraine-after-new-year-ceasefire-ends?traffic_source=rss",
-              "source": "aljazeera"
-            },
-            {
-              "title": "UN peacekeepers begin withdrawal from Lebanon after mandate ends",
-              "link": "https://www.aljazeera.com/news/2027/1/1/un-peacekeepers-begin-phased-withdrawal-from-lebanon-after-mandate-ends?traffic_source=rss",
-              "source": "aljazeera"
-            }
-          ]
-        },
-        "humanitarian": {
-          "count": 1,
-          "titles": [
-            {
-              "title": "Goma residents cling to hope for 2027 amid persistent insecurity",
-              "link": "https://www.aljazeera.com/video/newsfeed/2027/1/1/goma-residents-cling-to-hope-for-2027-amid-persistent-insecurity?traffic_source=rss",
-              "source": "aljazeera"
-            }
-          ]
-        },
-        "economy": {
-          "count": 1,
-          "titles": [
-            {
-              "title": "Flydubai co-pilot to stand trial in UAE on hijacking and terrorism charges",
-              "link": "https://www.bbc.co.uk/news/articles/ckwyydy89njyo?at_medium=RSS&at_campaign=rss",
-              "source": "bbc"
             }
           ]
         }
@@ -1150,17 +1195,11 @@
     }
   ],
   "economic_indicators": {
-    "US10Y": {
-      "price": 5.2,
-      "change": 0.14,
-      "changePercent": 2.77,
-      "prev": 5.06
-    },
-    "US2Y": {
-      "price": 4.31,
-      "change": 0,
-      "changePercent": 0,
-      "prev": 4.3
+    "VIX": {
+      "price": 17.69,
+      "change": 0.87,
+      "changePercent": 5.17,
+      "prev": 16.82
     },
     "DXY": {
       "price": 107.45,
@@ -1168,20 +1207,20 @@
       "changePercent": 0.42,
       "prev": 107
     },
-    "VIX": {
-      "price": 17.69,
-      "change": 0.87,
-      "changePercent": 5.17,
-      "prev": 16.82
+    "US2Y": {
+      "price": 4.31,
+      "change": 0,
+      "changePercent": 0,
+      "prev": 4.3
+    },
+    "US10Y": {
+      "price": 5.2,
+      "change": 0.14,
+      "changePercent": 2.77,
+      "prev": 5.06
     },
     "WTI": {
       "price": 95,
-      "change": 0,
-      "changePercent": 0,
-      "fallback": true
-    },
-    "GOLD": {
-      "price": 3100,
       "change": 0,
       "changePercent": 0,
       "fallback": true
@@ -1191,24 +1230,46 @@
       "change": 0,
       "changePercent": 0,
       "fallback": true
+    },
+    "GOLD": {
+      "price": 3100,
+      "change": 0,
+      "changePercent": 0,
+      "fallback": true
     }
   },
   "critical_events": [
     {
-      "id": "capital_attack",
-      "name": "수도 직접 공격/포위",
+      "id": "regime_collapse",
+      "name": "교전국 정권 붕괴/쿠데타",
+      "severity": "critical",
+      "confidence": 0.6666666666666666,
+      "matchCount": 2,
+      "direction": "shorten"
+    },
+    {
+      "id": "unilateral_deescalation",
+      "name": "일방적 전투 축소/자제 선언",
       "severity": "high",
       "confidence": 0.6666666666666666,
       "matchCount": 2,
       "direction": "shorten"
     },
     {
-      "id": "humanitarian_crisis",
-      "name": "대규모 인도주의 위기",
+      "id": "capital_attack",
+      "name": "수도 직접 공격/포위",
       "severity": "high",
+      "confidence": 1,
+      "matchCount": 6,
+      "direction": "shorten"
+    },
+    {
+      "id": "conflict_expansion",
+      "name": "전선 확대/신규 참전국",
+      "severity": "moderate",
       "confidence": 0.6666666666666666,
       "matchCount": 2,
-      "direction": "shorten"
+      "direction": "lengthen"
     },
     {
       "id": "wmd_threat",
